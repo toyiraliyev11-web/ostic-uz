@@ -134,10 +134,40 @@ def base_css():
     return css + extra
 
 
+# Every generated page links to every section, so no page depends on the sitemap alone to be found.
+SITE_LINKS = {
+    "ru": [("/catalog/ru/", "Каталог"), ("/shop/", "Магазин"), ("/articles/ru/", "Статьи"), ("/projects/ru/", "Проекты"),
+           ("/downloads/ru/", "Документы"), ("/o-kompanii.html", "О компании"), ("/voprosy.html", "Частые вопросы")],
+    "uz": [("/catalog/uz/", "Katalog"), ("/shop/?lang=uz", "Do‘kon"), ("/articles/uz/", "Maqolalar"), ("/projects/uz/", "Loyihalar"),
+           ("/downloads/uz/", "Hujjatlar"), ("/ostic-haqida.html", "OSTIC haqida"), ("/savollar.html", "Savol-javob")],
+    "en": [("/catalog/en/", "Catalogue"), ("/shop/?lang=en", "Shop"), ("/articles/en/", "Articles"), ("/projects/en/", "Projects"),
+           ("/downloads/en/", "Documents"), ("/about.html", "About OSTIC"), ("/faq.html", "FAQ")],
+}
+# Brand page -> the guide that explains how to choose that equipment (article slugs from build_extra_pages.ART).
+BRAND_ARTICLE = {"osram": "choosing-led-lighting", "tica": "fan-coil-types",
+                 "salto": "hotel-access-and-room-control", "simon": "hotel-access-and-room-control"}
+RELATED = {"ru": "Полезно знать", "uz": "Foydali ma‘lumot", "en": "Further reading"}
+
+
 def footer_html(lang):
     u = UI[lang]
-    return (f'<footer><div class="wrap">OSTIC · EIGHT DOORS · {esc(u["address"])} · {PHONES} · info@eightdoors.uz · '
+    links = " · ".join(f'<a href="{h}">{esc(t)}</a>' for h, t in SITE_LINKS[lang])
+    return (f'<footer><div class="wrap"><p class="foot-links">{links}</p>'
+            f'OSTIC · EIGHT DOORS · {esc(u["address"])} · {PHONES} · info@eightdoors.uz · '
             f'<a href="{SITE}/?lang={lang}">ostic.uz</a></div></footer>')
+
+
+def related_html(lang, slug):
+    """Links from a brand page to its guide and to the projects / documents pages."""
+    from build_extra_pages import ART  # imported here: build_extra_pages imports this module
+    links = []
+    if slug in BRAND_ARTICLE:
+        a = BRAND_ARTICLE[slug]
+        links.append(f'<a href="/articles/{lang}/{a}.html">{esc(ART[a][lang]["title"])}</a>')
+    nav = dict(SITE_LINKS[lang])
+    links += [f'<a href="/projects/{lang}/">{esc(nav[f"/projects/{lang}/"])}</a>',
+              f'<a href="/downloads/{lang}/">{esc(nav[f"/downloads/{lang}/"])}</a>']
+    return f'<h2>{RELATED[lang]}</h2><ul>' + "".join(f"<li>{l}</li>" for l in links) + "</ul>"
 
 
 def head(lang, title, desc, path, alternates, jsonld):
@@ -234,6 +264,7 @@ def brand_page(lang, slug, data, blocks):
 <div class="cta"><a class="btn primary" href="{open_url}">{u["openCatalog"]}</a><a class="btn" href="tel:+998880669722">{PHONES.split(" · ")[0]}</a></div>
 <h2>{u["assortment"]}: {esc(name)} ({len(items_ld)} {u["series"]})</h2>
 {"".join(series_html)}
+{related_html(lang, slug)}
 <h2>{u["order"]}</h2><p>{u["orderText"]}</p><p class="note">{u["price"]}</p>
 <div class="cta"><a class="btn primary" href="{open_url}">{u["request"]}</a><a class="btn" href="https://t.me/OSTIC_uz">Telegram @OSTIC_uz</a></div>
 <h2>{u["contacts"]}</h2><p>{esc(u["address"])}<br>{PHONES}<br>info@eightdoors.uz<br>{u["hours"]}</p>

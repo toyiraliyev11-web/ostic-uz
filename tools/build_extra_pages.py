@@ -363,6 +363,12 @@ def article(lang, slug):
         if tbl:
             parts.append(table(*tbl))
     parts.append(f'<p class="note">{esc(a["after"])}</p>')
+    brands = [b for b, art in B.BRAND_ARTICLE.items() if art == slug]
+    if brands:  # the guide links back to the catalogue pages of the equipment it explains
+        names = {"osram": "OSRAM / LEDVANCE", "tica": "TICA", "salto": "SALTO", "simon": "SIMON", "viking": "VIKING"}
+        cat = dict(B.SITE_LINKS[lang])[f"/catalog/{lang}/"]
+        parts.append(f'<h2>{B.RELATED[lang]}</h2><ul>' + "".join(
+            f'<li><a href="/catalog/{lang}/{b}.html">{esc(cat)}: {names[b]}</a></li>' for b in brands) + "</ul>")
     parts.append(f'<div class="cta"><a class="btn primary" href="{SITE}/?lang={lang}#tools">{C["calc"]}</a>'
                  f'<a class="btn" href="{SITE}/?lang={lang}#contact">{C["request"]}</a></div>')
     if slug == "choosing-led-lighting":
