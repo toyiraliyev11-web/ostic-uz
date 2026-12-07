@@ -20,6 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_brand_pages as B  # noqa: E402
 from shop_naming import NAMING, nice, slug_text  # noqa: E402
+from shop_image_fit import fit_for  # noqa: E402
 
 API = "https://cloud.osticlinks.uz/api/v1/public"
 DIST, SITE, LANGS, esc = B.DIST, B.SITE, B.LANGS, B.esc
@@ -362,7 +363,9 @@ def main():
     # The interactive shop links each card to its page ({product id: slug}) and titles it with the same rules.
     slugs = json.dumps({p["id"]: slug_of(p) for p in products}, separators=(",", ":"))
     naming = json.dumps({k: v for k, v in NAMING.items() if not k.startswith("_")}, ensure_ascii=False, separators=(",", ":"))
-    for block, data in (("slugs", slugs), ("naming", naming)):
+    # ... and frames each photo on the product ({image id: box}, see tools/shop_image_fit.py).
+    imgfit = json.dumps(fit_for(products), separators=(",", ":"))
+    for block, data in (("slugs", slugs), ("naming", naming), ("imgfit", imgfit)):
         text, n = re.subn(f'<script type="application/json" id="{block}">.*?</script>',
                           lambda _m: f'<script type="application/json" id="{block}">{data}</script>', text, flags=re.S)
         if n != 1:
