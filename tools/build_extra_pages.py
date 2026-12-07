@@ -81,23 +81,17 @@ DOCS = [
      {"ru": "Ассортимент профессиональных светильников LEDVANCE (англ.)", "uz": "LEDVANCE professional yoritgichlar assortimenti (ingl.)", "en": "LEDVANCE professional luminaires assortment"}, "PDF · ledvance.com"),
     ("SALTO", "https://cms.saltosystems.com/sites/default/files/downloads/datasheet-xs4-original-plus-ex6-eng-01-22.pdf",
      {"ru": "SALTO XS4 Original+ — технический паспорт (англ.)", "uz": "SALTO XS4 Original+ — texnik pasport (ingl.)", "en": "SALTO XS4 Original+ datasheet"}, "PDF · saltosystems.com"),
-    ("VIKING", "https://www.vikinggroupinc.com/sites/default/files/migrated/070392_01.pdf",
-     {"ru": "VIKING Model F-1 — сухой клапан, технические данные (англ.)", "uz": "VIKING Model F-1 — quruq klapan, texnik ma’lumot (ingl.)", "en": "VIKING Model F-1 dry valve, technical data"}, "PDF · vikinggroupinc.com"),
-    ("VIKING", "https://www.vikinggroupinc.com/sites/default/files/2025-10/110524.pdf",
-     {"ru": "VIKING VK850 — спринклер для чистых помещений (англ.)", "uz": "VIKING VK850 — toza xonalar uchun sprinkler (ingl.)", "en": "VIKING VK850 cleanroom sprinkler, technical data"}, "PDF · vikinggroupinc.com"),
-    ("VIKING", "https://www.vikinggroupinc.com/sites/default/files/2025-03/042519.pdf",
-     {"ru": "VIKING VK960 / VK962 — оконные спринклеры (англ.)", "uz": "VIKING VK960 / VK962 — deraza sprinklerlari (ingl.)", "en": "VIKING VK960 / VK962 window sprinklers, technical data"}, "PDF · vikinggroupinc.com"),
     ("TICA", "https://tica.ru/catalog/fankoyly/kanalnye-fankoyly/",
      {"ru": "TICA — канальные фанкойлы, каталог и документация (tica.ru)", "uz": "TICA — kanalli fankoyllar, katalog va hujjatlar (tica.ru, rus.)", "en": "TICA duct fan coils, catalogue and documents (tica.ru, Russian)"}, "tica.ru"),
 ]
 DL = {
-    "ru": {"title": "Документы и каталоги: OSRAM, SALTO, VIKING, TICA | OSTIC", "h1": "Документы для проектировщиков",
+    "ru": {"title": "Документы и каталоги: OSRAM, SALTO, TICA | OSTIC", "h1": "Документы для проектировщиков",
            "lead": "Каталоги и технические паспорта производителей, которых мы поставляем. Ссылки ведут на официальные файлы; цены в документах OSTIC не публикуются.",
            "doc": "Документ", "brand": "Бренд", "fmt": "Формат", "simon": "SIMON: каталоги серий M7, M3 и i7 — по запросу."},
-    "uz": {"title": "Hujjatlar va kataloglar: OSRAM, SALTO, VIKING, TICA | OSTIC", "h1": "Loyihachilar uchun hujjatlar",
+    "uz": {"title": "Hujjatlar va kataloglar: OSRAM, SALTO, TICA | OSTIC", "h1": "Loyihachilar uchun hujjatlar",
            "lead": "Biz yetkazib beradigan ishlab chiqaruvchilarning kataloglari va texnik pasportlari. Havolalar rasmiy fayllarga olib boradi; OSTIC hujjatlarida narxlar e’lon qilinmaydi.",
            "doc": "Hujjat", "brand": "Brend", "fmt": "Format", "simon": "SIMON: M7, M3 va i7 seriyalari kataloglari — so‘rov bo‘yicha."},
-    "en": {"title": "Documents and catalogues: OSRAM, SALTO, VIKING, TICA | OSTIC", "h1": "Documents for designers",
+    "en": {"title": "Documents and catalogues: OSRAM, SALTO, TICA | OSTIC", "h1": "Documents for designers",
            "lead": "Catalogues and datasheets from the manufacturers we supply. Links go to the official files; OSTIC documents carry no prices.",
            "doc": "Document", "brand": "Brand", "fmt": "Format", "simon": "SIMON: M7, M3 and i7 series catalogues on request."},
 }
@@ -365,7 +359,7 @@ def article(lang, slug):
     parts.append(f'<p class="note">{esc(a["after"])}</p>')
     brands = [b for b, art in B.BRAND_ARTICLE.items() if art == slug]
     if brands:  # the guide links back to the catalogue pages of the equipment it explains
-        names = {"osram": "OSRAM / LEDVANCE", "tica": "TICA", "salto": "SALTO", "simon": "SIMON", "viking": "VIKING"}
+        names = {"osram": "OSRAM / LEDVANCE", "tica": "TICA", "salto": "SALTO", "simon": "SIMON"}
         cat = dict(B.SITE_LINKS[lang])[f"/catalog/{lang}/"]
         parts.append(f'<h2>{B.RELATED[lang]}</h2><ul>' + "".join(
             f'<li><a href="/catalog/{lang}/{b}.html">{esc(cat)}: {names[b]}</a></li>' for b in brands) + "</ul>")

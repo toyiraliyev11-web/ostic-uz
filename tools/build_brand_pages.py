@@ -23,7 +23,7 @@ DIST = ROOT / "dist"
 SITE = "https://ostic.uz"
 TODAY = "2026-11-25"
 LANGS = ["ru", "uz", "en"]
-BRANDS = ["tica", "osram", "simon", "salto", "viking"]
+BRANDS = ["tica", "osram", "simon", "salto"]
 SEO_PAGE = {"ru": "o-kompanii.html", "uz": "ostic-haqida.html", "en": "about.html"}
 PHONES = "+998 88 066 97 22 · +998 98 007 88 24"
 
@@ -36,7 +36,7 @@ UI = {
         "orderText": "Пришлите спецификацию или задачу — подберём оборудование, посчитаем и согласуем сроки поставки. Поставка со склада в Ташкенте и напрямую от производителя.",
         "catalogue": "Каталог", "title": "{b} в Ташкенте — {cat}: каталог и поставка | OSTIC",
         "h1": "{b} — {cat}: каталог OSTIC в Ташкенте", "hubTitle": "Каталог оборудования по брендам, Ташкент | OSTIC",
-        "hubH1": "Каталог OSTIC: оборудование по брендам", "hubLead": "Пять направлений инженерных систем с единой точкой ответственности: климат, освещение, электрика, контроль доступа и пожаротушение.",
+        "hubH1": "Каталог OSTIC: оборудование по брендам", "hubLead": "Четыре направления инженерных систем с единой точкой ответственности: климат, освещение, электрика и контроль доступа.",
         "series": "серий", "contacts": "Контакты", "hours": "Пн–Сб 09:00–18:00, воскресенье — выходной",
         "address": "г. Ташкент, Алмазарский район, ул. Нурафшон, 51", "home": "OSTIC",
         "suffix": " Каталог серий, артикулы и поставка в Ташкенте.",
@@ -50,7 +50,7 @@ UI = {
         "orderText": "Spetsifikatsiya yoki vazifani yuboring: uskunani tanlaymiz, hisoblaymiz va yetkazib berish muddatini kelishamiz. Toshkentdagi ombordan va to‘g‘ridan-to‘g‘ri ishlab chiqaruvchidan yetkazamiz.",
         "catalogue": "Katalog", "title": "{b} Toshkentda — {cat}: katalog va yetkazib berish | OSTIC",
         "h1": "{b} — {cat}: OSTIC katalogi, Toshkent", "hubTitle": "Brendlar bo‘yicha uskunalar katalogi, Toshkent | OSTIC",
-        "hubH1": "OSTIC katalogi: brendlar bo‘yicha uskunalar", "hubLead": "Muhandislik tizimlarining besh yo‘nalishi, javobgarlik bitta nuqtada: iqlim, yoritish, elektrika, kirish nazorati va yong‘in o‘chirish.",
+        "hubH1": "OSTIC katalogi: brendlar bo‘yicha uskunalar", "hubLead": "Muhandislik tizimlarining to‘rt yo‘nalishi, javobgarlik bitta nuqtada: iqlim, yoritish, elektrika va kirish nazorati.",
         "series": "seriya", "contacts": "Aloqa", "hours": "Du–Sha 09:00–18:00, yakshanba — dam olish kuni",
         "address": "Toshkent sh., Olmazor tumani, Nurafshon ko‘chasi, 51", "home": "OSTIC",
         "suffix": " Seriyalar katalogi, artikullar va Toshkentga yetkazib berish.",
@@ -64,7 +64,7 @@ UI = {
         "orderText": "Send a specification or a brief: we select the equipment, price it and agree delivery times. Supply from the Tashkent warehouse and directly from the manufacturer.",
         "catalogue": "Catalogue", "title": "{b} in Tashkent — {cat}: catalogue and supply | OSTIC",
         "h1": "{b} — {cat}: OSTIC catalogue, Tashkent", "hubTitle": "Equipment catalogue by brand, Tashkent | OSTIC",
-        "hubH1": "OSTIC catalogue: equipment by brand", "hubLead": "Five engineering-system lines with a single point of responsibility: climate, lighting, wiring devices, access control and fire protection.",
+        "hubH1": "OSTIC catalogue: equipment by brand", "hubLead": "Four engineering-system lines with a single point of responsibility: climate, lighting, wiring devices and access control.",
         "series": "ranges", "contacts": "Contacts", "hours": "Mon–Sat 09:00–18:00, Sunday closed",
         "address": "51 Nurafshon Street, Olmazor District, Tashkent, Uzbekistan", "home": "OSTIC",
         "suffix": " Product ranges, article numbers and supply in Tashkent.",
