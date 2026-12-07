@@ -19,6 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_brand_pages as B  # noqa: E402
+from shop_naming import NAMING, nice, slug_text  # noqa: E402
 
 API = "https://cloud.osticlinks.uz/api/v1/public"
 DIST, SITE, LANGS, esc = B.DIST, B.SITE, B.LANGS, B.esc
@@ -31,8 +32,8 @@ T = {
     "ru": {
         "shop": "Магазин", "home": "OSTIC", "sum": "сум", "priceNote": "цена шоурума с НДС", "onRequest": "Цена по запросу",
         "inStock": "В наличии", "stockN": "На складе {n} {u}", "onOrder": "Под заказ", "add": "Добавить в корзину",
-        "call": "Позвонить", "brand": "Бренд", "series": "Серия", "category": "Категория", "code": "Артикул", "unit": "Единица",
-        "related": "Ещё в этой серии", "all": "Все товары", "count": "{n} товаров", "units": {"dona": "шт", "pcs": "шт"},
+        "call": "Позвонить", "brand": "Бренд", "series": "Серия", "category": "Категория", "code": "Артикул", "unit": "Единица", "type": "Тип", "model": "Обозначение",
+        "related": "Похожие товары", "all": "Все товары", "count": "{n} товаров", "units": {"dona": "шт", "pcs": "шт"},
         "pTitle": "{name} — купить в Ташкенте | OSTIC", "pDescPrice": "{brand} {name}, артикул {code}. Цена шоурума {price} сум с НДС. Наличие: {stock}. Склад OSTIC в Ташкенте, доставка по Узбекистану.",
         "pDesc": "{brand} {name}, артикул {code}. Наличие: {stock}. Склад OSTIC в Ташкенте, цена и доставка по запросу.",
         "order": "Как заказать", "orderText": "Добавьте товар в корзину и отправьте заказ: менеджер OSTIC перезвонит, подтвердит цену, сроки и доставку. Или позвоните нам.",
@@ -49,8 +50,8 @@ T = {
     "uz": {
         "shop": "Do'kon", "home": "OSTIC", "sum": "so'm", "priceNote": "shourum narxi, QQS bilan", "onRequest": "Narxi so'rov bo'yicha",
         "inStock": "Omborda bor", "stockN": "Omborda {n} {u}", "onOrder": "Buyurtma asosida", "add": "Savatga qo'shish",
-        "call": "Qo'ng'iroq qilish", "brand": "Brend", "series": "Seriya", "category": "Kategoriya", "code": "Artikul", "unit": "O'lchov",
-        "related": "Shu seriyadan yana", "all": "Barcha mahsulotlar", "count": "{n} ta mahsulot", "units": {"dona": "dona", "pcs": "dona"},
+        "call": "Qo'ng'iroq qilish", "brand": "Brend", "series": "Seriya", "category": "Kategoriya", "code": "Artikul", "unit": "O'lchov", "type": "Turi", "model": "Belgilanishi",
+        "related": "O'xshash mahsulotlar", "all": "Barcha mahsulotlar", "count": "{n} ta mahsulot", "units": {"dona": "dona", "pcs": "dona"},
         "pTitle": "{name} — Toshkentda sotib olish | OSTIC", "pDescPrice": "{brand} {name}, artikul {code}. Shourum narxi {price} so'm, QQS bilan. Mavjudligi: {stock}. Toshkentdagi OSTIC ombori, O'zbekiston bo'ylab yetkazib berish.",
         "pDesc": "{brand} {name}, artikul {code}. Mavjudligi: {stock}. Toshkentdagi OSTIC ombori, narx va yetkazib berish so'rov bo'yicha.",
         "order": "Qanday buyurtma qilinadi", "orderText": "Mahsulotni savatga qo'shib, buyurtmani yuboring: OSTIC menejeri qo'ng'iroq qilib, narx, muddat va yetkazib berishni tasdiqlaydi. Yoki bizga qo'ng'iroq qiling.",
@@ -67,8 +68,8 @@ T = {
     "en": {
         "shop": "Shop", "home": "OSTIC", "sum": "UZS", "priceNote": "showroom price, VAT included", "onRequest": "Price on request",
         "inStock": "In stock", "stockN": "{n} {u} in stock", "onOrder": "Made to order", "add": "Add to cart",
-        "call": "Call", "brand": "Brand", "series": "Series", "category": "Category", "code": "Article", "unit": "Unit",
-        "related": "More in this series", "all": "All products", "count": "{n} products", "units": {"dona": "pcs", "pcs": "pcs"},
+        "call": "Call", "brand": "Brand", "series": "Series", "category": "Category", "code": "Article", "unit": "Unit", "type": "Type", "model": "Designation",
+        "related": "Similar products", "all": "All products", "count": "{n} products", "units": {"dona": "pcs", "pcs": "pcs"},
         "pTitle": "{name} — buy in Tashkent | OSTIC", "pDescPrice": "{brand} {name}, article {code}. Showroom price {price} UZS incl. VAT. Availability: {stock}. OSTIC warehouse in Tashkent, delivery across Uzbekistan.",
         "pDesc": "{brand} {name}, article {code}. Availability: {stock}. OSTIC warehouse in Tashkent, price and delivery on request.",
         "order": "How to order", "orderText": "Add the product to the cart and send the order: an OSTIC manager calls back to confirm the price, lead time and delivery. Or call us.",
@@ -115,9 +116,22 @@ def translit(s):
     return "".join(CYR.get(ch, ch) for ch in s.lower())
 
 
+KNOWN_SLUGS = {}  # slugs already published (read from shop/index.html in main): a product keeps its URL
+
+
 def slug_of(p):
-    base = B.slugify(translit(p["name"]))[:70].strip("-") or "product"
+    if p["id"] in KNOWN_SLUGS:
+        return KNOWN_SLUGS[p["id"]]
+    base = B.slugify(translit(slug_text(p)))[:70].strip("-") or "product"
     return f"{base}-{p['id'][:6]}"
+
+
+def title_of(p, lang):
+    return nice(p, lang)[0]
+
+
+def group_of(p, lang):
+    return nice(p, lang)[1]
 
 
 def section_of(p):
@@ -165,10 +179,11 @@ def crumbs(lang, *parts):
 
 
 def card(p, lang):
-    pic = f'<img src="{esc(img_url(p, "thumb"))}" alt="{esc(p["name"])}" width="320" height="320" loading="lazy" decoding="async">' if p["images"] else f'<span class="ph" aria-hidden="true">{esc(p["brand"][:2].upper())}</span>'
+    name = title_of(p, lang)
+    pic = f'<img src="{esc(img_url(p, "thumb"))}" alt="{esc(name)}" width="320" height="320" loading="lazy" decoding="async">' if p["images"] else f'<span class="ph" aria-hidden="true">{esc(p["brand"][:2].upper())}</span>'
     price = money(p["price"], lang) if p.get("price") else T[lang]["onRequest"]
-    return (f'<a class="pc" href="/shop/{lang}/p/{slug_of(p)}.html">{pic}<div><b>{esc(p["name"])}</b>'
-            f'<small>{esc(p["brand"])}{", " + esc(p["series"]) if p.get("series") else ""}</small>'
+    return (f'<a class="pc" href="/shop/{lang}/p/{slug_of(p)}.html">{pic}<div><b>{esc(name)}</b>'
+            f'<small>{esc(p["brand"])} · {esc(group_of(p, lang))}</small>'
             f'<span class="pr">{esc(price)}</span><small>{esc(stock_text(p, lang))}</small></div></a>')
 
 
@@ -191,13 +206,18 @@ def product_page(p, lang, siblings):
     alternates = {l: f"/shop/{l}/p/{slug}.html" for l in LANGS}
     stock = stock_text(p, lang)
     code = p.get("code") or "—"
-    desc = (u["pDescPrice"] if p.get("price") else u["pDesc"]).format(brand=p["brand"], name=p["name"], code=code, stock=stock,
+    name = title_of(p, lang)
+    desc = (u["pDescPrice"] if p.get("price") else u["pDesc"]).format(brand=p["brand"], name=name, code=code, stock=stock,
                                                                     price=f'{p["price"]:,}'.replace(",", " ") if p.get("price") else "")
-    named = p["name"] if p["brand"].lower() in p["name"].lower() else f'{p["brand"]} {p["name"]}'
+    named = name if p["brand"].lower() in name.lower() else f'{p["brand"]} {name}'
+    if p.get("code") and p["code"].lower() not in named.lower():
+        named += f' {p["code"]}'
     title = u["pTitle"].format(name=named)
     full = img_url(p, "full")
-    product_ld = {"@type": "Product", "@id": f"{SITE}{path}#product", "name": p["name"], "url": f"{SITE}{path}",
+    product_ld = {"@type": "Product", "@id": f"{SITE}{path}#product", "name": named, "url": f"{SITE}{path}",
                   "brand": {"@type": "Brand", "name": p["brand"]}, "description": desc}
+    if p["name"] != name:
+        product_ld["alternateName"] = p["name"]
     if p.get("code"):
         product_ld["sku"] = product_ld["mpn"] = p["code"]
     if p.get("category"):
@@ -214,25 +234,26 @@ def product_page(p, lang, siblings):
             {"@type": "ListItem", "position": 1, "name": "OSTIC", "item": f"{SITE}/?lang={lang}"},
             {"@type": "ListItem", "position": 2, "name": u["shop"], "item": f"{SITE}/shop/?lang={lang}"},
             {"@type": "ListItem", "position": 3, "name": u["sec"][sec][1], "item": f"{SITE}/shop/{lang}/{sec}.html"},
-            {"@type": "ListItem", "position": 4, "name": p["name"], "item": f"{SITE}{path}"}]},
+            {"@type": "ListItem", "position": 4, "name": name, "item": f"{SITE}{path}"}]},
         product_ld]}
-    pic = f'<img src="{esc(full)}" alt="{esc(p["name"])}" width="800" height="800" decoding="async">' if full else f'<span class="ph" style="font:800 48px Manrope;color:rgba(15,34,51,.25)">{esc(p["brand"][:2].upper())}</span>'
+    pic = f'<img src="{esc(full)}" alt="{esc(name)}" width="800" height="800" decoding="async">' if full else f'<span class="ph" style="font:800 48px Manrope;color:rgba(15,34,51,.25)">{esc(p["brand"][:2].upper())}</span>'
     price_html = (f'<p class="price" data-live="price" data-sum="{esc(u["sum"])}">{esc(money(p["price"], lang))}<small>{esc(u["priceNote"])}</small></p>'
                   if p.get("price") else f'<p class="price">{esc(u["onRequest"])}</p>')
     unit_word = u["units"].get((p["unit"] or "dona").lower(), p["unit"])
     stock_html = (f'<p class="stock{"" if p.get("in_stock") else " out"}" data-live="stock" data-in="{esc(u["inStock"])}" '
                   f'data-out="{esc(u["onOrder"])}" data-n="{esc(u["stockN"].format(n="{n}", u=unit_word))}">{esc(stock)}</p>')
     facts = "".join(f"<dt>{esc(u[k])}</dt><dd>{esc(v)}</dd>" for k, v in
-                    (("brand", p["brand"]), ("series", p.get("series")), ("category", p.get("category")), ("code", p.get("code")), ("unit", unit_word)) if v)
+                    (("brand", p["brand"]), ("type", group_of(p, lang)), ("code", p.get("code")),
+                     ("model", p["name"] if p["name"] != name else None), ("unit", unit_word)) if v)
     rel = [s for s in siblings if s["id"] != p["id"]][:8]
     rel_html = f'<h2>{esc(u["related"])}</h2><div class="grid">{"".join(card(s, lang) for s in rel)}</div>' if rel else ""
     add = f"/shop/?lang={lang}&add={p['id']}"
     body = f"""<body data-id="{esc(p['id'])}">
 <main><div class="wrap">
-{crumbs(lang, (u["sec"][sec][1], f"/shop/{lang}/{sec}.html"), (p["name"], None))}
+{crumbs(lang, (u["sec"][sec][1], f"/shop/{lang}/{sec}.html"), (name, None))}
 {secnav(lang, sec)}
 <div class="prod"><div class="pic">{pic}</div><div>
-<p class="k">{esc(p["brand"])}{" · " + esc(p["series"]) if p.get("series") else ""}</p><h1>{esc(p["name"])}</h1>
+<p class="k">{esc(p["brand"])} · {esc(group_of(p, lang))}</p><h1>{esc(name)}</h1>
 {price_html}{stock_html}
 <div class="cta"><a class="btn primary" href="{add}" rel="nofollow">{esc(u["add"])}</a><a class="btn" href="tel:{TEL}">{esc(u["call"])}: {B.PHONES.split(" · ")[0]}</a></div>
 <dl class="facts">{facts}</dl>
@@ -270,7 +291,7 @@ def section_page(lang, sec, products, site_catalog):
                         f'<a class="btn" href="tel:{TEL}">{esc(u["call"])}: {B.PHONES.split(" · ")[0]}</a></div>')
     else:
         for i, p in enumerate(products, 1):
-            items_ld.append({"@type": "ListItem", "position": i, "url": f'{SITE}/shop/{lang}/p/{slug_of(p)}.html', "name": p["name"]})
+            items_ld.append({"@type": "ListItem", "position": i, "url": f'{SITE}/shop/{lang}/p/{slug_of(p)}.html', "name": f'{p["brand"]} {title_of(p, lang)}'})
     jsonld = {"@context": "https://schema.org", "@graph": [
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "OSTIC", "item": f"{SITE}/?lang={lang}"},
@@ -303,15 +324,21 @@ def write_sitemap(pages):
 
 
 def main():
+    shop = OUT / "index.html"
+    text = shop.read_text(encoding="utf-8")
+    m = re.search(r'<script type="application/json" id="slugs">(.*?)</script>', text, flags=re.S)
+    if not m:
+        raise SystemExit("shop/index.html has no slugs block")
+    KNOWN_SLUGS.update(json.loads(m.group(1) or "{}"))
     catalog = fetch_catalog()
     site_catalog = B.load_data()
-    products = sorted(catalog["products"], key=lambda p: (section_of(p), p.get("series") or "", p["name"]))
-    # Inside a section: priced products first (OSRAM, TICA), then by brand, series and name.
-    first = lambda p: (0 if p.get("price") else 1, p["brand"].lower(), p.get("series") or "", p["name"])  # noqa: E731
+    products = sorted(catalog["products"], key=lambda p: (section_of(p), group_of(p, "en"), title_of(p, "en")))
+    # Inside a section: priced products first (OSRAM, TICA), then by brand, group and title.
+    first = lambda p: (0 if p.get("price") else 1, p["brand"].lower(), group_of(p, "en"), title_of(p, "en"))  # noqa: E731
     by_section = {s: sorted((p for p in products if section_of(p) == s), key=first) for s in SECTIONS}
     by_series = {}
     for p in products:
-        by_series.setdefault((section_of(p), p.get("series")), []).append(p)
+        by_series.setdefault((section_of(p), group_of(p, "en")), []).append(p)
     for lang in LANGS:
         for d in (OUT / lang / "p",):
             d.mkdir(parents=True, exist_ok=True)
@@ -325,21 +352,21 @@ def main():
             if lang == "ru":
                 pages.append((path, alts))
         for p in products:
-            path, alts, html = product_page(p, lang, by_series[(section_of(p), p.get("series"))])
+            path, alts, html = product_page(p, lang, by_series[(section_of(p), group_of(p, "en"))])
             (DIST / path.lstrip("/")).write_text(html, encoding="utf-8")
             if lang == "ru":
                 pages.append((path, alts))
     for lang in ("uz", "en"):  # every language version gets its own <url> entry too
         pages += [(a[lang], a) for _, a in list(pages[: len(SECTIONS) + len(products)])]
     write_sitemap(pages)
-    # The interactive shop links each card to its page: {product id: slug}.
-    shop = OUT / "index.html"
-    text = shop.read_text(encoding="utf-8")
+    # The interactive shop links each card to its page ({product id: slug}) and titles it with the same rules.
     slugs = json.dumps({p["id"]: slug_of(p) for p in products}, separators=(",", ":"))
-    text, n = re.subn(r'<script type="application/json" id="slugs">.*?</script>',
-                      lambda _m: f'<script type="application/json" id="slugs">{slugs}</script>', text, flags=re.S)
-    if n != 1:
-        raise SystemExit("shop/index.html has no slugs block")
+    naming = json.dumps({k: v for k, v in NAMING.items() if not k.startswith("_")}, ensure_ascii=False, separators=(",", ":"))
+    for block, data in (("slugs", slugs), ("naming", naming)):
+        text, n = re.subn(f'<script type="application/json" id="{block}">.*?</script>',
+                          lambda _m: f'<script type="application/json" id="{block}">{data}</script>', text, flags=re.S)
+        if n != 1:
+            raise SystemExit(f"shop/index.html has no {block} block")
     shop.write_text(text, encoding="utf-8")
     print(f"{len(products)} products, {len(SECTIONS)} sections, {len(pages)} URLs in shop/sitemap.xml")
 

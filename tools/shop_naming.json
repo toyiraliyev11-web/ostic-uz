@@ -1,0 +1,68 @@
+{
+  "_note": "Readable product titles and filter groups for the shop. Read by tools/build_shop_pages.py, which also embeds this file in shop/index.html (script#naming). 'osramSeries' maps the warehouse series code to a type (a pendant model, PDL in the name, overrides it); unknown series fall back to the English type after the comma in the warehouse name, then to 'luminaire'.",
+  "types": {
+    "lamp": {"ru": "LED-лампа", "uz": "LED lampa", "en": "LED lamp"},
+    "frameless": {"ru": "Безрамочный даунлайт", "uz": "Ramkasiz downlight", "en": "Frameless downlight"},
+    "downlight": {"ru": "Даунлайт", "uz": "Downlight", "en": "Downlight"},
+    "frame": {"ru": "Рамка для накладного монтажа", "uz": "Ustki montaj ramkasi", "en": "Surface-mounting frame"},
+    "spot": {"ru": "Спот", "uz": "Spot", "en": "Spotlight"},
+    "surface": {"ru": "Накладной светильник", "uz": "Ustki yoritgich", "en": "Surface-mounted luminaire"},
+    "pendant": {"ru": "Подвесной светильник", "uz": "Osma yoritgich", "en": "Pendant luminaire"},
+    "ceiling": {"ru": "Потолочный светильник", "uz": "Shift yoritgichi", "en": "Ceiling luminaire"},
+    "panel": {"ru": "LED-панель", "uz": "LED panel", "en": "LED panel"},
+    "bulkhead": {"ru": "Влагозащищённый светильник", "uz": "Namlikka chidamli yoritgich", "en": "Bulkhead luminaire"},
+    "batten": {"ru": "Линейный светильник", "uz": "Chiziqli yoritgich", "en": "Linear luminaire"},
+    "highbay": {"ru": "Промышленный светильник", "uz": "Sanoat yoritgichi", "en": "High-bay luminaire"},
+    "flood": {"ru": "Прожектор", "uz": "Projektor", "en": "Floodlight"},
+    "driver": {"ru": "Блок питания", "uz": "Quvvat bloki", "en": "Power supply"},
+    "strip": {"ru": "Светодиодная лента", "uz": "LED lenta", "en": "LED strip"},
+    "garden": {"ru": "Садово-парковый светильник", "uz": "Bog‘-park yoritgichi", "en": "Garden luminaire"},
+    "luminaire": {"ru": "LED-светильник", "uz": "LED yoritgich", "en": "LED luminaire"}
+  },
+  "osramSeries": {
+    "LDE": "lamp", "LVSTICK": "lamp",
+    "LDVAL DL-FMLS": "frameless",
+    "DL": "downlight", "DL ECO": "downlight", "DL GLASS": "downlight", "DL MS": "downlight", "DLFRADJ": "downlight",
+    "ECOCLASS DL": "downlight", "LV DL SLIM": "downlight",
+    "ECOCLASS DL FRAME": "frame",
+    "SP LITE": "spot", "SP DK": "spot",
+    "SURFSP": "surface", "CL RCMS": "ceiling",
+    "LV PL": "panel", "ECO CLASS PANEL": "panel",
+    "V BLKH": "bulkhead", "ECOCLASSBLKH": "bulkhead",
+    "BATSWECO": "batten", "VAL DP-BT": "batten",
+    "DOME HB": "highbay",
+    "FL ECO": "flood", "FL FLEX": "flood", "FLOODLIGHT S": "flood",
+    "DR P": "driver", "LS P": "strip"
+  },
+  "englishTypes": [
+    ["surface-mounting frame", "frame"], ["downlight", "downlight"], ["spotlight", "spot"], ["pendant", "pendant"], ["surface-mounted", "surface"],
+    ["ceiling", "ceiling"], ["panel", "panel"], ["bulkhead", "bulkhead"], ["batten", "batten"], ["high bay", "highbay"],
+    ["floodlight", "flood"], ["driver", "driver"], ["strip", "strip"], ["garden", "garden"], ["lamp", "lamp"]
+  ],
+  "colours": {
+    "WT": {"ru": "белый", "uz": "oq", "en": "white"},
+    "BK": {"ru": "чёрный", "uz": "qora", "en": "black"},
+    "WD": {"ru": "под дерево", "uz": "yog‘och rang", "en": "wood"},
+    "GY": {"ru": "серый", "uz": "kulrang", "en": "grey"}
+  },
+  "watt": {"ru": "Вт", "uz": "Vt", "en": "W"},
+  "metre": {"ru": "м", "uz": "m", "en": "m"},
+  "tica": [
+    ["Decorative Panel for Cassette Fan Coil Unit", {"ru": "Декоративная панель для кассетного фанкойла", "uz": "Kassetali fankoyl uchun dekorativ panel", "en": "Decorative panel for cassette fan coil"}],
+    ["Cassette Fan Coil Unit", {"ru": "Кассетный фанкойл", "uz": "Kassetali fankoyl", "en": "Cassette fan coil"}],
+    ["Floor-Ceiling Fan Coil Unit", {"ru": "Напольно-потолочный фанкойл", "uz": "Pol-shift fankoyl", "en": "Floor-and-ceiling fan coil"}]
+  ],
+  "groups": {
+    "Kassetali fankoyl": {"ru": "Кассетные фанкойлы", "uz": "Kassetali fankoyllar", "en": "Cassette fan coils"},
+    "Pol-shift fankoyl": {"ru": "Напольно-потолочные фанкойлы", "uz": "Pol-shift fankoyllar", "en": "Floor-and-ceiling fan coils"},
+    "KNX modullar": {"ru": "KNX-модули", "uz": "KNX modullar", "en": "KNX modules"},
+    "iX2": {"ru": "Сенсорные панели KNX", "uz": "KNX sensorli panellar", "en": "KNX touch panels"},
+    "iX3": {"ru": "Сенсорные панели KNX", "uz": "KNX sensorli panellar", "en": "KNX touch panels"},
+    "iX4": {"ru": "Сенсорные панели KNX", "uz": "KNX sensorli panellar", "en": "KNX touch panels"},
+    "iXm": {"ru": "Сенсорные панели KNX", "uz": "KNX sensorli panellar", "en": "KNX touch panels"},
+    "iSwitch+": {"ru": "Кнопочные выключатели KNX", "uz": "KNX tugmali viklyuchatellar", "en": "KNX push-button switches"},
+    "iS1": {"ru": "Контроллеры KNX", "uz": "KNX kontrollerlar", "en": "KNX controllers"},
+    "__simon__": {"ru": "Электроустановочные изделия", "uz": "Elektr furnitura", "en": "Wiring devices"},
+    "__none__": {"ru": "Другое", "uz": "Boshqa", "en": "Other"}
+  }
+}
