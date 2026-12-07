@@ -49,7 +49,7 @@ SHOP = {"ru": "/shop/ru/tica.html", "uz": "/shop/uz/tica.html", "en": "/shop/en/
 
 # ------------------------------------------------------------------ TICA fan coils
 FC = {
-    "brand": "tica", "slug": "tica-fan-coils", "article": "fan-coil-types",
+    "brand": "tica", "slug": "tica-fan-coils", "article": "fan-coil-types", "img": "fancoil-room",
     "series": ["TCR", "TCR-DC", "TFM", "TKM", "TC", "TA / TE", "Valves"],
     "ru": {
         "title": "Фанкойлы TICA в Ташкенте: канальные, кассетные, напольно-потолочные | OSTIC",
@@ -130,7 +130,7 @@ FC = {
 
 # ------------------------------------------------------------------ SALTO hotel locks
 SL = {
-    "brand": "salto", "slug": "salto-hotel-locks", "article": "hotel-access-and-room-control",
+    "brand": "salto", "slug": "salto-hotel-locks", "article": "hotel-access-and-room-control", "img": "salto-door",
     "series": ["XS4 Original+", "XS4 One", "Neo Cylinder", "XS Readers"],
     "ru": {
         "title": "Электронные замки SALTO для гостиниц в Ташкенте | OSTIC",
@@ -275,6 +275,7 @@ def landing(lang, P, catalog):
              f'<p class="k">{esc(T["kicker"])}</p><h1>{esc(T["h1"])}</h1><p class="lead">{esc(T["lead"])}</p>',
              '<ul class="facts">' + "".join(f"<li>{esc(f)}</li>" for f in T["facts"]) + "</ul>",
              cta(lang, T["wa"], shop_btn),
+             E.hero_fig(lang, P["img"]),
              f'<h2>{esc(u["what"])}</h2><ul class="what">' + "".join(f"<li><b>{esc(h)}</b>{esc(d)}</li>" for h, d in T["what"]) + "</ul>",
              f'<h2>{esc(u["range"])}</h2>' + series_html(lang, P["brand"], P["series"], catalog),
              f'<h2>{esc(T["choose"])}</h2>' + choose_table(lang, P["article"])]
@@ -299,7 +300,7 @@ def landing(lang, P, catalog):
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Service", "name": T["h1"], "description": T["desc"], "url": url, "inLanguage": lang,
          "provider": {"@id": f"{SITE}/#organization"}, "areaServed": {"@type": "Country", "name": "Uzbekistan"},
-         "brand": {"@type": "Brand", "name": P["brand"].upper()}},
+         "brand": {"@type": "Brand", "name": P["brand"].upper()}, "image": SITE + E.img_src(P["img"])},
         {"@type": "FAQPage", "inLanguage": lang, "url": url, "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in T["faq"]]},
         {"@type": "BreadcrumbList", "itemListElement": [
@@ -307,18 +308,18 @@ def landing(lang, P, catalog):
             {"@type": "ListItem", "position": 2, "name": u["hub"], "item": f"{SITE}/solutions/{lang}/"},
             {"@type": "ListItem", "position": 3, "name": T["h1"], "item": url}]}]}
     path, alts, html_text = E.page(lang, "solutions", path_tpl, T["title"], T["desc"], ld, "".join(parts))
-    return path, alts, finish(html_text, T["wa"])
+    return path, alts, finish(E.with_img(html_text, P["img"]), T["wa"])
 
 
 def hub(lang):
     u = UI[lang]
-    cards = "".join(f'<a class="card" href="/solutions/{lang}/{P["slug"]}.html"><h3>{esc(P[lang]["h1"])}</h3><p>{esc(P[lang]["desc"])}</p></a>'
-                    for P in PAGES)
+    cards = "".join(f'<a class="card has-img" href="/solutions/{lang}/{P["slug"]}.html">{E.card_img(lang, P["img"])}'
+                    f'<h3>{esc(P[lang]["h1"])}</h3><p>{esc(P[lang]["desc"])}</p></a>' for P in PAGES)
     inner = f'{E.crumbs(lang, u["hub"])}<h1>{esc(u["hub"])}</h1><p class="lead">{esc(u["hubLead"])}</p><div class="hub">{cards}</div>'
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": u["hubTitle"], "inLanguage": lang,
           "url": f"{SITE}/solutions/{lang}/", "isPartOf": {"@id": f"{SITE}/#organization"}}
     path, alts, html_text = E.page(lang, "solutions", "/solutions/{lang}/", u["hubTitle"], u["hubLead"], ld, inner)
-    return path, alts, finish(html_text, {"ru": "Здравствуйте, OSTIC!", "uz": "Assalomu alaykum, OSTIC!", "en": "Hello, OSTIC!"}[lang])
+    return path, alts, finish(E.with_img(html_text), {"ru": "Здравствуйте, OSTIC!", "uz": "Assalomu alaykum, OSTIC!", "en": "Hello, OSTIC!"}[lang])
 
 
 def finish(html_text, wa_text):

@@ -64,6 +64,57 @@ def crumbs(lang, label):
     return f'<p class="crumbs">{home} › {esc(label)}</p>'
 
 
+# ------------------------------------------------------------------ photos
+# Header photos (Unsplash licence, files in dist/assets/hero/). Alt text describes the
+# photo only: none of them shows a product we sell, so none claims to.
+IMG = {
+    "led-sconces": (1600, 1190, {"ru": "Настенные светильники рисуют световой узор на стене",
+                                 "uz": "Devor chiroqlari devorda yorug‘lik naqshini chizadi",
+                                 "en": "Wall lights casting a pattern of light on a wall"}),
+    "hotel-corridor": (1600, 1066, {"ru": "Коридор гостиницы с дверями номеров",
+                                    "uz": "Mehmonxona yo‘lagi va nomer eshiklari",
+                                    "en": "Hotel corridor with guest room doors"}),
+    "fancoil-room": (1600, 1066, {"ru": "Светлая спальня в нейтральных тонах",
+                                  "uz": "Neytral tusdagi yorug‘ yotoqxona",
+                                  "en": "A bright bedroom in neutral tones"}),
+    "salto-door": (1600, 1066, {"ru": "Деревянная дверь гостиничного номера 601",
+                                "uz": "601-mehmonxona nomerining yog‘och eshigi",
+                                "en": "Wooden hotel room door, number 601"}),
+}
+ART_IMG = {"choosing-led-lighting": "led-sconces", "fan-coil-types": "fancoil-room",
+           "hotel-access-and-room-control": "hotel-corridor"}
+IMG_CSS = (".lhero{margin:22px 0 4px}.lhero img{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover;"
+           "border-radius:18px;background:var(--soft)}"
+           ".hub a.card.has-img{display:grid;grid-template-columns:168px minmax(0,1fr);gap:2px 20px;align-items:center}"
+           ".hub a.card.has-img img{grid-row:span 2;width:168px;height:104px;object-fit:cover;border-radius:12px;background:var(--soft)}"
+           ".hub a.card.has-img h3{align-self:end;margin:0}.hub a.card.has-img p{align-self:start;margin:4px 0 0}"
+           "@media (max-width:560px){.lhero img{aspect-ratio:4/3}.hub a.card.has-img{grid-template-columns:96px minmax(0,1fr);gap:2px 14px}"
+           ".hub a.card.has-img img{width:96px;height:72px}}")
+
+
+def img_src(name):
+    return f"/assets/hero/{name}.jpg?v=1"
+
+
+def hero_fig(lang, name):
+    w, h, alt = IMG[name]
+    return (f'<figure class="lhero"><img src="{img_src(name)}" alt="{esc(alt[lang])}" width="{w}" height="{h}" '
+            f'fetchpriority="high" decoding="async"></figure>')
+
+
+def card_img(lang, name):
+    w, h, alt = IMG[name]
+    return f'<img src="{img_src(name)}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async">'
+
+
+def with_img(html_text, name=None):
+    """Adds the photo CSS to a page and, when it has a header photo, uses it as og:image."""
+    html_text = html_text.replace("</style>", IMG_CSS + "</style>", 1)
+    if name:
+        html_text = html_text.replace(f'content="{SITE}/assets/og-cover.jpg"', f'content="{SITE}{img_src(name)}"', 1)
+    return html_text
+
+
 def table(head, rows):
     h = "".join(f"<th>{esc(c)}</th>" for c in head)
     r = "".join("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in row) + "</tr>" for row in rows)
@@ -358,6 +409,8 @@ def article(lang, slug):
     a = ART[slug][lang]
     C = COMMON[lang]
     parts = [f'{crumbs(lang, NAV[lang][3][1])}<h1>{esc(a["title"])}</h1><p class="lead">{esc(a["intro"])}</p>']
+    if slug in ART_IMG:
+        parts.append(hero_fig(lang, ART_IMG[slug]))
     for h, p, tbl in a["sections"]:
         parts.append(f"<h2>{esc(h)}</h2>")
         if p:
@@ -380,18 +433,24 @@ def article(lang, slug):
           "author": {"@type": "Organization", "name": "OSTIC", "url": SITE},
           "publisher": {"@id": f"{SITE}/#organization"},
           "mainEntityOfPage": f"{SITE}/articles/{lang}/{slug}.html"}
-    return page(lang, "articles", "/articles/{lang}/" + slug + ".html", a["title"] + " | OSTIC", a["desc"], ld, "".join(parts))
+    if slug in ART_IMG:
+        ld["image"] = SITE + img_src(ART_IMG[slug])
+    path, alts, html_text = page(lang, "articles", "/articles/{lang}/" + slug + ".html", a["title"] + " | OSTIC", a["desc"], ld, "".join(parts))
+    return path, alts, with_img(html_text, ART_IMG.get(slug))
 
 
 def articles_hub(lang):
     T = AH[lang]
+    art_img = ART_IMG
     cards = "".join(
-        f'<a class="card" href="/articles/{lang}/{s}.html"><h3>{esc(ART[s][lang]["title"])}</h3><p>{esc(ART[s][lang]["desc"])}</p></a>'
+        f'<a class="card{" has-img" if s in art_img else ""}" href="/articles/{lang}/{s}.html">'
+        f'{card_img(lang, art_img[s]) if s in art_img else ""}<h3>{esc(ART[s][lang]["title"])}</h3><p>{esc(ART[s][lang]["desc"])}</p></a>'
         for s in ART)
     inner = f'{crumbs(lang, T["h1"])}<h1>{esc(T["h1"])}</h1><p class="lead">{esc(T["lead"])}</p><div class="hub">{cards}</div>'
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": T["title"], "inLanguage": lang,
           "url": f"{SITE}/articles/{lang}/", "isPartOf": {"@id": f"{SITE}/#organization"}}
-    return page(lang, "articles", "/articles/{lang}/", T["title"], T["lead"], ld, inner)
+    path, alts, html_text = page(lang, "articles", "/articles/{lang}/", T["title"], T["lead"], ld, inner)
+    return path, alts, with_img(html_text)
 
 
 # ------------------------------------------------------------------ outputs
