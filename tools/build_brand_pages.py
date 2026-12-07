@@ -146,6 +146,8 @@ SITE_LINKS = {
 # Brand page -> the guide that explains how to choose that equipment (article slugs from build_extra_pages.ART).
 BRAND_ARTICLE = {"osram": "choosing-led-lighting", "tica": "fan-coil-types",
                  "salto": "hotel-access-and-room-control", "simon": "hotel-access-and-room-control"}
+# Brand page -> its solution landing page (slugs from build_landing_pages.PAGES).
+BRAND_SOLUTION = {"tica": "tica-fan-coils", "salto": "salto-hotel-locks"}
 RELATED = {"ru": "Полезно знать", "uz": "Foydali ma‘lumot", "en": "Further reading"}
 
 
@@ -161,6 +163,10 @@ def related_html(lang, slug):
     """Links from a brand page to its guide and to the projects / documents pages."""
     from build_extra_pages import ART  # imported here: build_extra_pages imports this module
     links = []
+    if slug in BRAND_SOLUTION:  # the landing page for the brand's main use comes first
+        from build_landing_pages import PAGES
+        P = next(x for x in PAGES if x["slug"] == BRAND_SOLUTION[slug])
+        links.append(f'<a href="/solutions/{lang}/{P["slug"]}.html">{esc(P[lang]["h1"])}</a>')
     if slug in BRAND_ARTICLE:
         a = BRAND_ARTICLE[slug]
         links.append(f'<a href="/articles/{lang}/{a}.html">{esc(ART[a][lang]["title"])}</a>')

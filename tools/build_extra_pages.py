@@ -346,6 +346,14 @@ AH = {
 }
 
 
+def sol_links(lang, brands):
+    """Links from a guide to the solution landing pages of the brands it covers."""
+    from build_landing_pages import PAGES  # imported here: build_landing_pages imports this module
+    slugs = [B.BRAND_SOLUTION[b] for b in brands if b in B.BRAND_SOLUTION]
+    return "".join(f'<li><a href="/solutions/{lang}/{P["slug"]}.html">{esc(P[lang]["h1"])}</a></li>'
+                   for P in PAGES if P["slug"] in slugs)
+
+
 def article(lang, slug):
     a = ART[slug][lang]
     C = COMMON[lang]
@@ -362,7 +370,7 @@ def article(lang, slug):
         names = {"osram": "OSRAM / LEDVANCE", "tica": "TICA", "salto": "SALTO", "simon": "SIMON"}
         cat = dict(B.SITE_LINKS[lang])[f"/catalog/{lang}/"]
         parts.append(f'<h2>{B.RELATED[lang]}</h2><ul>' + "".join(
-            f'<li><a href="/catalog/{lang}/{b}.html">{esc(cat)}: {names[b]}</a></li>' for b in brands) + "</ul>")
+            f'<li><a href="/catalog/{lang}/{b}.html">{esc(cat)}: {names[b]}</a></li>' for b in brands) + sol_links(lang, brands) + "</ul>")
     parts.append(f'<div class="cta"><a class="btn primary" href="{SITE}/?lang={lang}#tools">{C["calc"]}</a>'
                  f'<a class="btn" href="{SITE}/?lang={lang}#contact">{C["request"]}</a></div>')
     if slug == "choosing-led-lighting":
