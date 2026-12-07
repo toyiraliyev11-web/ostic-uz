@@ -154,7 +154,21 @@ def stock_text(p, lang):
     return u["inStock"]
 
 
+PHOTOS = json.loads((Path(__file__).resolve().parent / "shop_photos.json").read_text(encoding="utf-8"))["rules"]
+PHOTO_V = 1  # bump when a file in dist/shop/img/ changes
+
+
+def own_photos(p):
+    """The shop's own photos for a product (tools/shop_photos.json), or None: then the platform's are used."""
+    for rule in PHOTOS:
+        if re.search(rule["match"], p["name"], flags=re.I):
+            return rule["photos"]
+    return None
+
+
 def img_url(p, size):
+    if p.get("own"):
+        return f"{SITE}/shop/img/{p['own'][0]}?v={PHOTO_V}"
     return f"{API}/products/{p['id']}/images/{p['images'][0]}?size={size}" if p["images"] else None
 
 
@@ -332,6 +346,9 @@ def main():
         raise SystemExit("shop/index.html has no slugs block")
     KNOWN_SLUGS.update(json.loads(m.group(1) or "{}"))
     catalog = fetch_catalog()
+    for p in catalog["products"]:
+        if own_photos(p):
+            p["own"] = own_photos(p)
     site_catalog = B.load_data()
     products = sorted(catalog["products"], key=lambda p: (section_of(p), group_of(p, "en"), title_of(p, "en")))
     # Inside a section: priced products first (OSRAM, TICA), then by brand, group and title.
@@ -364,8 +381,15 @@ def main():
     slugs = json.dumps({p["id"]: slug_of(p) for p in products}, separators=(",", ":"))
     naming = json.dumps({k: v for k, v in NAMING.items() if not k.startswith("_")}, ensure_ascii=False, separators=(",", ":"))
     # ... and frames each photo on the product ({image id: box}, see tools/shop_image_fit.py).
-    imgfit = json.dumps(fit_for(products), separators=(",", ":"))
-    for block, data in (("slugs", slugs), ("naming", naming), ("imgfit", imgfit)):
+    # Products with the shop's own photos show those instead of the platform's ({product id: [file]}).
+    own = {p["id"]: p["own"] for p in products if p.get("own")}
+    for name in {n for files in own.values() for n in files}:
+        if not (OUT / "img" / name).is_file():
+            raise SystemExit(f"tools/shop_photos.json names dist/shop/img/{name}, which does not exist")
+    photos = json.dumps({"v": PHOTO_V, "by": own}, separators=(",", ":"))
+    imgfit = json.dumps(fit_for([p for p in products if not p.get("own")], OUT / "img", sorted({n for f in own.values() for n in f})),
+                        separators=(",", ":"))
+    for block, data in (("slugs", slugs), ("naming", naming), ("imgfit", imgfit), ("photos", photos)):
         text, n = re.subn(f'<script type="application/json" id="{block}">.*?</script>',
                           lambda _m: f'<script type="application/json" id="{block}">{data}</script>', text, flags=re.S)
         if n != 1:

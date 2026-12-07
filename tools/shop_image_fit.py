@@ -5,7 +5,7 @@ small in the middle of a light grey background. Shown "contain" in a square card
 inside a visible grey box. For each photo this measures the background colour and the box around the product;
 the shop then zooms the card on that box and lifts a light grey background to white, so every card looks the same.
 
-    fit_for(products) -> {image id: [x0, y0, x1, y1, aspect, lift]}
+    fit_for(products, own_dir, own_files) -> {image id or own file name: [x0, y0, x1, y1, aspect, lift]}
         x0..y1   the product box as fractions of the photo (0..1)
         aspect   photo width / height
         lift     brightness factor that turns the background white (1 when it is white already or not plain)
@@ -94,8 +94,9 @@ def measure(data):
     return [round(box[0] / w, 3), round(box[1] / h, 3), round(box[2] / w, 3), round(box[3] / h, 3), round(w / h, 3), lift]
 
 
-def fit_for(products):
-    out = {}
+def fit_for(products, own_dir=None, own_files=()):
+    """Boxes for the platform photos of the given products, and for the shop's own files (keyed by file name)."""
+    out = {name: measure((own_dir / name).read_bytes()) for name in own_files}
     for p in products:
         for image_id in p.get("images") or []:
             try:
