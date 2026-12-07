@@ -14,6 +14,7 @@ Used by tools/build_shop_pages.py, which writes the result into shop/index.html.
 later simply has no entry and is shown as before until the next build.
 """
 import io
+import time
 import urllib.request
 
 from PIL import Image
@@ -63,10 +64,16 @@ def product_box(mask, w, h):
     return (min(q[1] for q in keep), min(q[2] for q in keep), max(q[3] for q in keep) + 1, max(q[4] for q in keep) + 1), total
 
 
-def fetch(product_id, image_id):
+def fetch(product_id, image_id, tries=3):
     url = f"{API}/products/{product_id}/images/{image_id}?size=thumb"
-    with urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=60) as r:
-        return r.read()
+    for n in range(tries):  # the platform sometimes drops a connection: try again before giving up
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=60) as r:
+                return r.read()
+        except OSError:
+            if n == tries - 1:
+                raise
+            time.sleep(1 + n)
 
 
 def measure(data):
@@ -102,5 +109,5 @@ def fit_for(products, own_dir=None, own_files=()):
             try:
                 out[image_id] = measure(fetch(p["id"], image_id))
             except Exception as e:  # one bad photo must not stop the build: it is shown as before
-                print("photo skipped:", p["id"], image_id, e)
+                print("photo skipped:", p["id"], image_id, ascii(e))  # ascii: the Windows console is not UTF-8
     return out
