@@ -1,9 +1,10 @@
 {
-  "_": "Shop photos that replace the platform's own. Each rule: a regular expression on the warehouse name (case-insensitive) and the files in dist/shop/img/ to show instead, first one on the card. Source of every file: the OSTIC LED catalogue 2026 (assets/catalog/OSTIC_LED_Katalog_OSRAM_2026_UZ.pdf). Box shots are left out on purpose: the box says 24 W, 2160 lm, which is wrong for the smaller models. Run tools/build_shop_pages.py after a change.",
+  "_": "Shop photos that replace the platform's own. Each rule: a regular expression on the warehouse name (case-insensitive) and the files in dist/shop/img/ to show instead, first one on the card. Source of each file (see the rule's own source): mostly the OSTIC LED catalogue 2026 (assets/catalog/OSTIC_LED_Katalog_OSRAM_2026_UZ.pdf). Box shots are left out on purpose: the box says 24 W, 2160 lm, which is wrong for the smaller models. Run tools/build_shop_pages.py after a change.",
   "rules": [
     {"match": "^LDVAL DL-FMLS R\\d", "photos": ["frameless-round.jpg"], "source": "catalogue p. 4, Frameless Downlight round"},
     {"match": "^LDVAL DL-FMLS SQ\\d", "photos": ["frameless-square.jpg"], "source": "catalogue p. 5, Frameless Downlight square"},
     {"match": "^V BLKH R\\d", "photos": ["bulkhead-round.jpg", "bulkhead-round-back.jpg"], "source": "catalogue p. 10, LED Value Bulkhead round"},
-    {"match": "^V BLKH RECT", "photos": ["bulkhead-rect.jpg", "bulkhead-rect-back.jpg"], "source": "catalogue p. 11, LED Value Bulkhead rectangular"}
+    {"match": "^V BLKH RECT", "photos": ["bulkhead-rect.jpg", "bulkhead-rect-back.jpg"], "source": "catalogue p. 11, LED Value Bulkhead rectangular"},
+    {"match": "^DL NIGHTLIGHT ", "photos": ["downlight-nightlight.jpg"], "source": "the platform's own DL NIGHTLIGHT photo (the series is not in the catalogue PDF), taken off its black backdrop onto white: near-black pixels turn white, the edge band keeps its brightness as alpha, plus a soft shadow"}
   ]
 }
