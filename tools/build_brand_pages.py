@@ -129,6 +129,7 @@ def base_css():
 .hub a.card:hover h3{text-decoration:underline}
 .langs a{margin-right:6px}
 .sr{position:absolute;left:-9999px}
+.tbl{max-width:100%;overflow-x:auto}.tbl td,.tbl th{overflow-wrap:anywhere}
 @media (max-width:560px){.series{grid-template-columns:72px 1fr}.series img{width:72px;height:72px}}
 """
     return css + extra
