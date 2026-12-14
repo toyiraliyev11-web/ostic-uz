@@ -73,6 +73,60 @@ UI = {
 }
 
 
+# What people type into Google / Yandex for each brand, and how OSTIC stands to it
+# (dealer wording as the home page and the SALTO certificate already state it).
+SEARCH = {
+    "tica": {"ru": ("чиллеры, фанкойлы и VRF", "официальный дилер"),
+             "uz": ("chillerlar, fankoyllar va VRF", "rasmiy diler"),
+             "en": ("chillers, fan coils and VRF", "official dealer")},
+    "osram": {"ru": ("LED-светильники и лампы", "официальный дилер"),
+              "uz": ("LED yoritgichlar va lampalar", "rasmiy diler"),
+              "en": ("LED luminaires and lamps", "official dealer")},
+    "simon": {"ru": ("розетки и выключатели", "официальный дилер"),
+              "uz": ("rozetka va o‘chirgichlar", "rasmiy diler"),
+              "en": ("sockets and switches", "official dealer")},
+    "salto": {"ru": ("электронные замки и контроль доступа", "официальный партнёр"),
+              "uz": ("elektron qulflar va kirish nazorati", "rasmiy hamkor"),
+              "en": ("electronic locks and access control", "official partner")},
+}
+SHOP_PAGE = {"tica": "tica", "osram": "led", "simon": "simon"}  # brand pages that exist in /shop/
+SHOW_PRICES = {"tica", "osram"}  # showroom prices are published only for these two
+FAQ = {
+    "ru": {"title": "{b} в Ташкенте: {kw} — {dealer} | OSTIC", "h1": "{b} в Ташкенте: {kw}",
+           "head": "Частые вопросы",
+           "q1": "Где купить {b} в Ташкенте?",
+           "a1": "В OSTIC — {dealer} {b}. Шоурум: {addr}. Телефоны: {phones}. Работаем {hours}.",
+           "q2": "Есть ли {b} в наличии?",
+           "a2": "Поставляем со склада в Ташкенте и напрямую от производителя.",
+           "a2shop": " Остатки по моделям — в магазине OSTIC: {url}",
+           "q3": "Сколько стоит {b}?",
+           "a3": "Цены указываются в коммерческом предложении под проект и объём: пришлите спецификацию, и мы посчитаем.",
+           "a3shop": " Цены шоурума по моделям опубликованы в магазине OSTIC.",
+           "shop": "Магазин: {b} со склада"},
+    "uz": {"title": "{b} Toshkentda: {kw} — {dealer} | OSTIC", "h1": "{b} Toshkentda: {kw}",
+           "head": "Ko‘p beriladigan savollar",
+           "q1": "Toshkentda {b} qayerdan sotib olish mumkin?",
+           "a1": "OSTIC'da — {b} {dealer}i. Shourum: {addr}. Telefonlar: {phones}. Ish vaqti: {hours}.",
+           "q2": "{b} omborda bormi?",
+           "a2": "Toshkentdagi ombordan va to‘g‘ridan-to‘g‘ri ishlab chiqaruvchidan yetkazib beramiz.",
+           "a2shop": " Modellar bo‘yicha qoldiq — OSTIC do‘konida: {url}",
+           "q3": "{b} qancha turadi?",
+           "a3": "Narxlar loyiha va hajmga qarab tijoriy taklifda beriladi: spetsifikatsiyani yuboring, hisoblab beramiz.",
+           "a3shop": " Modellar bo‘yicha shourum narxlari OSTIC do‘konida e’lon qilingan.",
+           "shop": "Do‘kon: ombordagi {b}"},
+    "en": {"title": "{b} in Tashkent: {kw} — {dealer} | OSTIC", "h1": "{b} in Tashkent: {kw}",
+           "head": "Frequently asked questions",
+           "q1": "Where to buy {b} in Tashkent?",
+           "a1": "From OSTIC, {dealer} for {b}. Showroom: {addr}. Phones: {phones}. Open {hours}.",
+           "q2": "Is {b} in stock?",
+           "a2": "We supply from the Tashkent warehouse and directly from the manufacturer.",
+           "a2shop": " Stock by model is shown in the OSTIC shop: {url}",
+           "q3": "How much does {b} cost?",
+           "a3": "Prices are given in a commercial proposal for the project and volume: send the specification and we will price it.",
+           "a3shop": " Showroom prices by model are published in the OSTIC shop.",
+           "shop": "Shop: {b} from stock"},
+}
+
 def esc(s):
     return html.escape(str(s), quote=True)
 
@@ -234,7 +288,14 @@ def brand_page(lang, slug, data, blocks):
     path = f"/catalog/{lang}/{slug}.html"
     alternates = {l: f"/catalog/{l}/{slug}.html" for l in LANGS}
     meta_desc = (desc_plain[:158].rsplit(" ", 1)[0] + "…" if len(desc_plain) > 160 else desc_plain) + u["suffix"]
-    title = u["title"].format(b=name, cat=cat)
+    kw, dealer = SEARCH[slug][lang]
+    F = FAQ[lang]
+    title = F["title"].format(b=name, kw=kw, dealer=dealer)
+    h1 = F["h1"].format(b=name, kw=kw)
+    shop_url = f"{SITE}/shop/{lang}/{SHOP_PAGE[slug]}.html" if slug in SHOP_PAGE else ""
+    faq = [(F["q1"].format(b=name), F["a1"].format(b=name, dealer=dealer, addr=u["address"], phones=PHONES, hours=u["hours"])),
+           (F["q2"].format(b=name), F["a2"] + (F["a2shop"].format(url=shop_url) if shop_url else "")),
+           (F["q3"].format(b=name), F["a3"] + (F["a3shop"] if slug in SHOW_PRICES else ""))]
     arts = data["articles"] if slug == "osram" else {}
     items_ld, series_html = [], []
     for i, it in enumerate(b["items"], 1):
@@ -259,6 +320,8 @@ def brand_page(lang, slug, data, blocks):
              "inLanguage": lang, "description": meta_desc, "isPartOf": {"@id": f"{SITE}/#organization"},
              "about": {"@type": "Brand", "name": name},
              "mainEntity": {"@type": "ItemList", "numberOfItems": len(items_ld), "itemListElement": items_ld}},
+            {"@type": "FAQPage", "@id": f"{SITE}{path}#faq", "inLanguage": lang, "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
         ],
     }
     open_url = f"{SITE}/?lang={lang}&brand={slug}#catalog"
@@ -266,14 +329,15 @@ def brand_page(lang, slug, data, blocks):
 {nav_html(lang, slug, blocks)}
 <main><div class="wrap">
 <p class="crumbs"><a href="{SITE}/?lang={lang}">OSTIC</a> › <a href="/catalog/{lang}/">{u["catalogue"]}</a> › {esc(name)}</p>
-<p class="k">{esc(cat)}</p><h1>{esc(u["h1"].format(b=name, cat=cat))}</h1>
+<p class="k">{esc(cat)}</p><h1>{esc(h1)}</h1>
 <p class="lead">{esc(desc_plain)}</p>{f'<p class="note">{esc(status)}</p>' if status else ''}
-<div class="cta"><a class="btn primary" href="{open_url}">{u["openCatalog"]}</a><a class="btn" href="tel:+998880669722">{PHONES.split(" · ")[0]}</a></div>
+<div class="cta"><a class="btn primary" href="{open_url}">{u["openCatalog"]}</a>{f'<a class="btn" href="{shop_url}">{esc(F["shop"].format(b=name))}</a>' if shop_url else ""}<a class="btn" href="tel:+998880669722">{PHONES.split(" · ")[0]}</a></div>
 <h2>{u["assortment"]}: {esc(name)} ({len(items_ld)} {u["series"]})</h2>
 {"".join(series_html)}
 {related_html(lang, slug)}
 <h2>{u["order"]}</h2><p>{u["orderText"]}</p><p class="note">{u["price"]}</p>
 <div class="cta"><a class="btn primary" href="{open_url}">{u["request"]}</a><a class="btn" href="https://t.me/OSTIC_uz">Telegram @OSTIC_uz</a></div>
+<h2>{F["head"]}</h2>{"".join(f'<h3>{esc(q)}</h3><p>{esc(a)}</p>' for q, a in faq)}
 <h2>{u["contacts"]}</h2><p>{esc(u["address"])}<br>{PHONES}<br>info@eightdoors.uz<br>{u["hours"]}</p>
 </div></main>
 {footer_html(lang)}
