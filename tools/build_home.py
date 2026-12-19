@@ -137,7 +137,7 @@ H = {
     },
 }
 
-HOME_V = "9"  # bump when assets/home.css or home.js change (ombor.ASSET_V covers ombor.css / ombor.js)
+HOME_V = "10"  # bump when assets/home.css or home.js change (ombor.ASSET_V covers ombor.css / ombor.js)
 ICON, icon = ombor.ICON, ombor.icon
 
 
@@ -284,10 +284,15 @@ CERT_FILES = {"TICA": "tica", "LEDVANCE / OSRAM": "ledvance", "SIMON": "simon", 
 CERT_BRAND = {"TICA": "tica", "LEDVANCE / OSRAM": "osram", "SIMON": "simon", "SALTO": "salto"}
 
 
-def logo_src(slug, prefer_png=False):
-    if prefer_png and (DIST / "assets" / "partners" / f"{slug}.png").is_file():
-        return f"/assets/partners/{slug}.png"
-    return f"/assets/partners/{slug}.svg" if (DIST / "assets" / "partners" / f"{slug}.svg").is_file() else f"/assets/partners/{slug}.png"
+def logo_src(slug, prefer_png=True):
+    """The partner's own logo (assets/partners/<slug>.png, cut from the company's material, trimmed to the mark)."""
+    return f"/assets/partners/{slug}.png?v=2"
+
+
+def logo_size(slug):
+    from PIL import Image
+    with Image.open(DIST / "assets" / "partners" / f"{slug}.png") as im:
+        return im.size
 
 
 def product_card(p, lang):
@@ -410,8 +415,8 @@ def page(lang, products, counts, lead_cfg):
     # projects
     projs = "".join(f'<figure class="proj" data-reveal><img src="/assets/projects/{p["img"]}" alt="{esc(p["name"][lang])}" width="800" height="560" loading="lazy" decoding="async">'
                     f'<figcaption><b>{esc(p["name"][lang])}</b><span>{esc(p["type"][lang])}</span></figcaption></figure>' for p in PROJECTS)
-    logos = "".join(f'<span class="lg"><img src="{logo_src(s)}" alt="{esc(n)}" height="40"></span>' for s, n in CLIENTS)
-    logos_again = "".join(f'<span class="lg" aria-hidden="true"><img src="{logo_src(s)}" alt="" height="40"></span>' for s, _ in CLIENTS)
+    logos = "".join(f'<span class="lg"><img src="{logo_src(s)}" alt="{esc(n)}" width="{logo_size(s)[0]}" height="{logo_size(s)[1]}" loading="lazy"></span>' for s, n in CLIENTS)
+    logos_again = "".join(f'<span class="lg" aria-hidden="true"><img src="{logo_src(s)}" alt="" width="{logo_size(s)[0]}" height="{logo_size(s)[1]}" loading="lazy"></span>' for s, _ in CLIENTS)
 
     # process (a real sequence: numbered)
     steps = "".join(f'<li data-reveal><span class="n">{i}</span><b>{esc(a)}</b><p>{esc(b)}</p></li>' for i, (a, b) in enumerate(t_proc["steps"], 1))
