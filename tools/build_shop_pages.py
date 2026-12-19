@@ -492,7 +492,7 @@ def product_page(p, lang, siblings):
                                 "seller": {"@type": "Organization", "name": "OSTIC", "url": SITE}}
     jsonld = {"@context": "https://schema.org", "@graph": [
         {"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "OSTIC", "item": f"{SITE}/?lang={lang}"},
+            {"@type": "ListItem", "position": 1, "name": "OSTIC", "item": f"{SITE}{ombor.HOME[lang]}"},
             {"@type": "ListItem", "position": 2, "name": u["shop"], "item": f"{SITE}/shop/?lang={lang}"},
             {"@type": "ListItem", "position": 3, "name": u["sec"][sec][1], "item": f"{SITE}/shop/{lang}/{sec}.html"},
             {"@type": "ListItem", "position": 4, "name": name, "item": f"{SITE}{path}"}]},
@@ -569,7 +569,7 @@ def section_page(lang, sec, products, site_catalog):
             items_ld.append({"@type": "ListItem", "position": i, "url": f'{SITE}/shop/{lang}/p/{slug_of(p)}.html', "name": f'{p["brand"]} {title_of(p, lang)}'})
     jsonld = {"@context": "https://schema.org", "@graph": [
         {"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "OSTIC", "item": f"{SITE}/?lang={lang}"},
+            {"@type": "ListItem", "position": 1, "name": "OSTIC", "item": f"{SITE}{ombor.HOME[lang]}"},
             {"@type": "ListItem", "position": 2, "name": u["shop"], "item": f"{SITE}/shop/?lang={lang}"},
             {"@type": "ListItem", "position": 3, "name": h1, "item": f"{SITE}{path}"}]},
         {"@type": "CollectionPage", "url": f"{SITE}{path}", "name": title, "inLanguage": lang, "description": lead,
@@ -654,7 +654,7 @@ def main():
     imgfit = json.dumps(fit_for([p for p in products if not p.get("own")], OUT / "img", sorted({n for f in own.values() for n in f})),
                         separators=(",", ":"))
     # The shared header, footer and their translations (tools/ombor.py), so the shop changes with the rest of the site.
-    chrome = json.dumps({l: {"nav": ombor.nav_links(l, "shop"), "foot": ombor.footer_inner(l), "home": ombor.HOME[l]} for l in LANGS},
+    chrome = json.dumps({l: {"nav": ombor.nav_links(l, "shop"), "foot": ombor.footer_inner(l), "app": ombor.appbar_inner(l), "home": ombor.HOME[l]} for l in LANGS},
                         ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     top = ombor.header("ru", "shop", search_id="q", lang_buttons=True, cart_button_id="openCart").replace(
         f'<a class="o-skip" href="#main">{ombor.TXT["ru"]["skip"]}</a>', '<a class="o-skip" id="skip" href="#grid">Перейти к товарам</a>')

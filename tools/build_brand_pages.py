@@ -1,6 +1,6 @@
 """Builds static, crawlable catalogue pages for ostic.uz.
 
-Reads the catalogue data out of dist/index.html (via tools/dump_catalog.js) and the
+Reads the catalogue data from tools/site_catalog.json and the
 brand descriptions out of the existing SEO pages, then writes:
 
     dist/catalog/<lang>/index.html          hub, one per language
@@ -14,7 +14,6 @@ No prices are written anywhere: the site quotes on request.
 import html
 import json
 import re
-import subprocess
 import sys
 from pathlib import Path
 
@@ -143,9 +142,9 @@ def slugify(s):
 
 
 def load_data():
-    out = subprocess.run(["node", str(ROOT / "tools" / "dump_catalog.js"), str(DIST / "index.html")],
-                         check=True, capture_output=True, encoding="utf-8").stdout
-    return json.loads(out)
+    """Brand series and article numbers of the site catalogue. They lived in the one-page index.html until the home page
+    was rebuilt (2026-12-19); tools/site_catalog.json is that data, taken out once with tools/dump_catalog.js."""
+    return json.loads((ROOT / "tools" / "site_catalog.json").read_text(encoding="utf-8"))
 
 
 def load_seo_blocks():
@@ -172,8 +171,26 @@ def load_seo_blocks():
 def base_css():
     """Page styles on top of /assets/ombor.css (the "Ombor" design): the classes the generated pages use."""
     return """
-main{padding:30px 0 64px}
+main{padding:0 0 64px}
 main .wrap{max-width:980px;margin:0 auto;padding:0 var(--pad)}
+main>.wrap:first-child{padding-top:30px}
+.o-band{background:var(--blue);color:#fff;position:relative;overflow:hidden;padding:30px 0 40px;margin-bottom:34px}
+.o-band::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:var(--sun);right:-150px;top:-210px;opacity:.95;pointer-events:none}
+.o-band::before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;border:26px solid rgba(255,255,255,.12);right:220px;bottom:-90px;pointer-events:none}
+.o-band .wrap{position:relative;z-index:1}
+.o-band h1{color:#fff;max-width:22ch;margin-bottom:12px;animation:o-rise .6s cubic-bezier(.2,.7,.2,1) both}
+.o-band .lead{color:rgba(255,255,255,.9);margin:0;animation:o-rise .6s .08s cubic-bezier(.2,.7,.2,1) both}
+.o-band .crumbs,.o-band .crumbs a{color:rgba(255,255,255,.78)}
+.o-band .k{background:var(--sun);color:var(--deep)}
+@keyframes o-rise{from{opacity:.001;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){.o-band h1,.o-band .lead{animation:none}}
+@media (max-width:640px){.o-band{padding:20px 0 28px;margin-bottom:24px}.o-band::after{width:240px;height:240px;right:-120px;top:-130px}.o-band::before{display:none}}
+.pjs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin:8px 0 10px}
+.pj{margin:0;position:relative;border-radius:var(--r-l);overflow:hidden;aspect-ratio:4/3;background:var(--deep)}
+.pj img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pj:hover img{transform:scale(1.05)}
+.pj figcaption{position:absolute;left:10px;right:10px;bottom:10px;background:#fff;border-radius:var(--r-m);padding:10px 14px;display:grid;gap:2px}
+.pj figcaption b{font-size:16px;line-height:1.3}.pj figcaption span{font-size:13px;color:var(--mute)}
 .crumbs{font-size:14px;color:var(--mute);margin:0 0 16px}.crumbs a{color:var(--mute)}
 .k{display:inline-block;font:700 13px/1 var(--text);color:var(--blue);background:var(--pale);border-radius:999px;padding:7px 12px;margin:0 0 14px}
 h1{font:800 clamp(28px,4.4vw,46px)/1.06 var(--disp);letter-spacing:-.02em;color:var(--deep);margin:0 0 16px;text-wrap:balance}
@@ -339,14 +356,14 @@ def brand_page(lang, slug, data, blocks):
                 {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
         ],
     }
-    open_url = f"{SITE}/?lang={lang}&brand={slug}#catalog"
+    open_url = f"{ombor.HOME[lang]}#contact"
     body = f"""<body>
 {nav_html(lang, slug, blocks)}
 <main><div class="wrap">
-<p class="crumbs"><a href="{SITE}/?lang={lang}">OSTIC</a> › <a href="/catalog/{lang}/">{u["catalogue"]}</a> › {esc(name)}</p>
+<p class="crumbs"><a href="{ombor.HOME[lang]}">OSTIC</a> › <a href="/catalog/{lang}/">{u["catalogue"]}</a> › {esc(name)}</p>
 <p class="k">{esc(cat)}</p><h1>{esc(h1)}</h1>
 <p class="lead">{esc(desc_plain)}</p>{f'<p class="note">{esc(status)}</p>' if status else ''}
-<div class="cta"><a class="btn primary" href="{open_url}">{u["openCatalog"]}</a>{f'<a class="btn" href="{shop_url}">{esc(F["shop"].format(b=name))}</a>' if shop_url else ""}<a class="btn" href="tel:+998880669722">{PHONES.split(" · ")[0]}</a></div>
+<div class="cta">{f'<a class="btn primary" href="{shop_url}">{esc(F["shop"].format(b=name))}</a>' if shop_url else f'<a class="btn primary" href="{open_url}">{u["request"]}</a>'}<a class="btn" href="tel:+998880669722">{PHONES.split(" · ")[0]}</a></div>
 <h2>{u["assortment"]}: {esc(name)} ({len(items_ld)} {u["series"]})</h2>
 {"".join(series_html)}
 {related_html(lang, slug)}
@@ -380,7 +397,7 @@ def hub_page(lang, data, blocks):
     body = f"""<body>
 {nav_html(lang, "", blocks)}
 <main><div class="wrap hub">
-<p class="crumbs"><a href="{SITE}/?lang={lang}">OSTIC</a> › {u["catalogue"]}</p>
+<p class="crumbs"><a href="{ombor.HOME[lang]}">OSTIC</a> › {u["catalogue"]}</p>
 <h1>{esc(u["hubH1"])}</h1><p class="lead">{esc(u["hubLead"])}</p>
 {"".join(cards)}
 <p class="note">{u["price"]}</p>
@@ -443,11 +460,11 @@ def main():
         out_dir = DIST / "catalog" / lang
         out_dir.mkdir(parents=True, exist_ok=True)
         path, page = hub_page(lang, data, blocks)
-        (out_dir / "index.html").write_text(page, encoding="utf-8")
+        (out_dir / "index.html").write_text(ombor.finish(page), encoding="utf-8")
         sitemap_pages.append((path, {l: f"/catalog/{l}/" for l in LANGS}, "0.8"))
         for slug in BRANDS:
             path, alts, page = brand_page(lang, slug, data, blocks)
-            (out_dir / f"{slug}.html").write_text(page, encoding="utf-8")
+            (out_dir / f"{slug}.html").write_text(ombor.finish(page), encoding="utf-8")
             sitemap_pages.append((path, alts, "0.8"))
     update_sitemap(sitemap_pages)
     update_llms(blocks)

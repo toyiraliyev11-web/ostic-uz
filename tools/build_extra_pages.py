@@ -54,7 +54,7 @@ def page(lang, section, path_tpl, title, desc, jsonld, inner):
 
 
 def crumbs(lang, label):
-    home = f'<a href="{SITE}/?lang={lang}">OSTIC</a>'
+    home = f'<a href="{B.ombor.HOME[lang]}">OSTIC</a>'
     return f'<p class="crumbs">{home} › {esc(label)}</p>'
 
 
@@ -183,9 +183,9 @@ def projects_hub(lang, projects):
         status = T["done"] if p["status"] == "done" else T["progress"]
         name = esc(p["name"][lang])
         title = f'<a href="/projects/{lang}/{p["slug"]}.html">{name}</a>' if has_detail(p) else name
-        cards.append(f'<article class="series"><img src="/assets/projects/{p["img"]}" alt="{name}" width="96" height="96" loading="lazy" decoding="async">'
-                     f'<div><h3>{title}</h3><span class="meta">{esc(p["type"][lang])} · {esc(status)}</span></div></article>')
-    inner = (f'{crumbs(lang, NAV[lang][1][1])}<h1>{esc(T["h1"])}</h1><p class="lead">{esc(T["lead"])}</p>{"".join(cards)}'
+        cards.append(f'<figure class="pj" data-reveal><img src="/assets/projects/{p["img"]}" alt="{name}" width="800" height="560" loading="lazy" decoding="async">'
+                     f'<figcaption><b>{title}</b><span>{esc(p["type"][lang])} · {esc(status)}</span></figcaption></figure>')
+    inner = (f'{crumbs(lang, NAV[lang][1][1])}<h1>{esc(T["h1"])}</h1><p class="lead">{esc(T["lead"])}</p><div class="pjs">{"".join(cards)}</div>'
              f'<div class="cta"><a class="btn primary" href="{SITE}/?lang={lang}#contact">{COMMON[lang]["request"]}</a></div>')
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": T["title"], "inLanguage": lang,
           "url": f"{SITE}/projects/{lang}/", "isPartOf": {"@id": f"{SITE}/#organization"},
@@ -449,7 +449,7 @@ def write(path, html_text):
     if path.endswith("/"):
         out = out / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(html_text, encoding="utf-8")
+    out.write_text(B.ombor.finish(html_text), encoding="utf-8")
 
 
 def update_sitemap(entries):

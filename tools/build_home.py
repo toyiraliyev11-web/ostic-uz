@@ -163,7 +163,9 @@ CERT_FILES = {"TICA": "tica", "LEDVANCE / OSRAM": "ledvance", "SIMON": "simon", 
 CERT_BRAND = {"TICA": "tica", "LEDVANCE / OSRAM": "osram", "SIMON": "simon", "SALTO": "salto"}
 
 
-def logo_src(slug):
+def logo_src(slug, prefer_png=False):
+    if prefer_png and (DIST / "assets" / "partners" / f"{slug}.png").is_file():
+        return f"/assets/partners/{slug}.png"
     return f"/assets/partners/{slug}.svg" if (DIST / "assets" / "partners" / f"{slug}.svg").is_file() else f"/assets/partners/{slug}.png"
 
 
@@ -218,7 +220,7 @@ def page(lang, products, counts, lead_cfg):
 <figure class="fl f2"><img src="/shop/img/frameless-round.jpg" alt="" width="400" height="400"></figure>
 <figure class="fl f3"><img src="/shop/img/info/46be92d140.jpg" alt="" width="400" height="400"></figure></div>
 <div class="o-wrap">
-<h1 class="o-h1 hero-in">{esc(h["h1"])}</h1>
+<h1 class="o-h1">{esc(h["h1"])}</h1>
 <p class="o-lead hero-in d1">{esc(h["lead"].format(n=len(products)))}</p>
 <form class="o-bigsearch hero-in d2" role="search" action="/shop/" method="get"><label class="o-sr" for="hq">{esc(h["searchPh"])}</label>
 <input id="hq" name="q" type="search" autocomplete="off" placeholder="{esc(h["searchPh"])}"><input type="hidden" name="lang" value="{lang}">
@@ -242,7 +244,7 @@ def page(lang, products, counts, lead_cfg):
     for name, role, issuer, valid in t_cert["items"]:
         f = CERT_FILES.get(name)
         slug = CERT_BRAND.get(name)
-        certs += (f'<article class="cert" data-reveal><img class="logo" src="{logo_src("osram" if slug == "osram" else slug)}" alt="{esc(name)}" height="34" loading="lazy">'
+        certs += (f'<article class="cert" data-reveal><img class="logo" src="{logo_src(slug, prefer_png=True)}" alt="{esc(name)}" height="34" loading="lazy">'
                   f'<b>{esc(role)}</b><span>{esc(issuer)} · {esc(valid)}</span><div class="links">'
                   + (f'<a href="/assets/certs/{f}.jpg" target="_blank" rel="noopener">{esc(h["certOpen"])}</a>' if f else "")
                   + f'<a href="/catalog/{lang}/{slug}.html">{esc(h["brandPage"])}</a></div></article>')
@@ -459,7 +461,7 @@ def restyle_static_pages():
                  f"{ombor.head_links()}\n<style>{B.base_css()}</style>")
         t = swap(t, "o-top", r"<header>.*?</header>", ombor.header(lang, None, alternates))
         t = swap(t, "o-foot", r"<footer>.*?</footer>", ombor.footer(lang))
-        t = t.replace("<main>", '<main id="main">')
+        t = ombor.finish(t.replace("<main>", '<main id="main">'))
         p.write_text(t, encoding="utf-8")
 
 

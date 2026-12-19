@@ -5,6 +5,7 @@ changes in one place. The styles live in dist/assets/ombor.css, the small script
 """
 
 import html
+import re
 
 SITE = "https://ostic.uz"
 LANGS = ["ru", "uz", "en"]
@@ -26,6 +27,7 @@ def shop_url(lang):
 
 TXT = {
     "ru": {
+        "catalog": "Каталог", "allGoods": "Все товары", "allBrands": "Все бренды", "homeTab": "Главная", "call": "Позвонить",
         "skip": "Перейти к содержанию", "home": "OSTIC — на главную", "menu": "Меню", "cart": "Корзина",
         "search": "Поиск по каталогу", "searchPh": "Артикул, название или бренд", "find": "Найти",
         "nav": [("shop", "Магазин"), ("brands", "Бренды"), ("projects", "Проекты"), ("calc", "Калькулятор"),
@@ -41,6 +43,7 @@ TXT = {
         "legal": "OSTIC · EIGHT DOORS MCHJ", "legal2": "Цены шоурума указаны с НДС. Цены и сроки подтверждает менеджер.",
     },
     "uz": {
+        "catalog": "Katalog", "allGoods": "Barcha mahsulotlar", "allBrands": "Barcha brendlar", "homeTab": "Bosh sahifa", "call": "Qo‘ng‘iroq",
         "skip": "Asosiy qismga o‘tish", "home": "OSTIC — bosh sahifa", "menu": "Menyu", "cart": "Savat",
         "search": "Katalogdan qidirish", "searchPh": "Artikul, nom yoki brend", "find": "Topish",
         "nav": [("shop", "Do‘kon"), ("brands", "Brendlar"), ("projects", "Loyihalar"), ("calc", "Kalkulyator"),
@@ -56,6 +59,7 @@ TXT = {
         "legal": "OSTIC · EIGHT DOORS MCHJ", "legal2": "Shourum narxlari QQS bilan. Narx va muddatni menejer tasdiqlaydi.",
     },
     "en": {
+        "catalog": "Catalogue", "allGoods": "All products", "allBrands": "All brands", "homeTab": "Home", "call": "Call",
         "skip": "Skip to content", "home": "OSTIC — home", "menu": "Menu", "cart": "Cart",
         "search": "Search the catalogue", "searchPh": "Article, name or brand", "find": "Search",
         "nav": [("shop", "Shop"), ("brands", "Brands"), ("projects", "Projects"), ("calc", "Calculator"),
@@ -116,9 +120,34 @@ def lang_switch(lang, alternates, cls, buttons):
     return f'<div class="{cls}" role="group" aria-label="Til / Язык / Language">{btns}</div>'
 
 
+SECTION_KEYS = ["led", "tica", "chillers", "simon", "interra"]  # the order of TXT[lang]["cat"]
+
+
+def catalog_menu(lang, active=None):
+    """The "Catalogue" button and the panel it opens: shop sections with their drawings, and the brand pages."""
+    t = TXT[lang]
+    rows = [(shop_url(lang), "box", t["allGoods"])] + [(h, SEC_ICON[k], x) for (h, x), k in zip(t["cat"], SECTION_KEYS)]
+    links = "".join(f'<a href="{h}"><span class="ci">{icon(ic, "si")}</span><span>{esc(x)}</span></a>' for h, ic, x in rows)
+    links += f'<a class="more" href="/catalog/{lang}/">{esc(t["allBrands"])} →</a>'
+    cur = ' aria-current="page"' if active == "shop" else ""
+    return (f'<div class="o-cat"><button type="button" class="o-catbtn" aria-expanded="false"{cur}>{icon("grid", "si")}'
+            f'<span>{esc(t["catalog"])}</span></button><div class="o-catmenu" hidden>{links}</div></div>')
+
+
 def nav_links(lang, active=None):
-    return "".join(f'<a href="{esc(nav_url(k, lang))}"{" aria-current=\"page\"" if k == active else ""}>{esc(label)}</a>'
-                   for k, label in TXT[lang]["nav"])
+    return catalog_menu(lang, active) + "".join(
+        f'<a href="{esc(nav_url(k, lang))}"{" aria-current=\"page\"" if k == active else ""}>{esc(label)}</a>'
+        for k, label in TXT[lang]["nav"] if k != "shop")
+
+
+def appbar_inner(lang):
+    """The phone's bottom bar: home, catalogue, cart, call."""
+    t = TXT[lang]
+    cart = shop_url(lang) + ("&" if lang != "ru" else "?") + "cart=1"
+    return (f'<a href="{HOME[lang]}">{icon("home", "si")}<span>{esc(t["homeTab"])}</span></a>'
+            f'<a href="{shop_url(lang)}">{icon("grid", "si")}<span>{esc(t["catalog"])}</span></a>'
+            f'<a href="{esc(cart)}" data-cart>{icon("cart", "si")}<span>{esc(t["cart"])}</span><b data-cart-count>0</b></a>'
+            f'<a href="tel:{PHONES[0][0]}">{icon("phone", "si")}<span>{esc(t["call"])}</span></a>')
 
 
 def header(lang, active=None, alternates=None, search=True, cart_href=None, cart_button_id=None, search_id="o-q", lang_buttons=False):
@@ -161,6 +190,7 @@ def footer(lang):
             f'<div><h4>{esc(t["fContact"])}</h4>{tels}<ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li>'
             f'<li>{esc(t["addr"])}</li><li>{esc(t["hours"])}</li><li><a href="{TG}" rel="noopener">Telegram</a> · <a href="{WA}" rel="noopener">WhatsApp</a></li></ul></div>'
             f'</div><div class="legal"><span>© 2026 {esc(t["legal"])}</span><span>{esc(t["legal2"])}</span></div></div></footer>'
+            f'<nav class="o-appbar" aria-label="{esc(t["menu"])}">{appbar_inner(lang)}</nav>'
             f'<nav class="o-msg" aria-label="Telegram / WhatsApp"><a class="tg" href="{TG}" target="_blank" rel="noopener" aria-label="Telegram: OSTIC">{TG_SVG}</a>'
             f'<a class="wa" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp: OSTIC">{WA_SVG}</a></nav>')
 
@@ -173,6 +203,10 @@ def footer_inner(lang):
 
 # ---------------------------------------------------------------- drawings (stroke icons, drawn for this site)
 ICON = {
+    "grid": '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+    "home": '<path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>',
+    "phone": '<path d="M6.5 4h3l1.5 4-2 1.3a11 11 0 0 0 5.7 5.7L16 13l4 1.5v3a2 2 0 0 1-2 2A15 15 0 0 1 4.5 6a2 2 0 0 1 2-2z"/>',
+    "cart": '<path d="M3 4h2l2.2 10.5a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/>',
     "snow": '<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="m9.5 4.5 2.5 2 2.5-2M9.5 19.5l2.5-2 2.5 2"/>',
     "box": '<path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z"/><path d="M4 8.5 12 13l8-4.5M12 13v7"/><path d="m8 6.3 8 4.5"/>',
     "bulb": '<path d="M9 17h6M10 20h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V17h5.2v-1.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/><path d="M12 7v3"/>',
@@ -196,3 +230,26 @@ def icon(name, cls="ic"):
 
 # the shop's sections, each with its drawing
 SEC_ICON = {"all": "box", "led": "bulb", "tica": "fan", "chillers": "snow", "simon": "socket", "interra": "knx"}
+
+
+# ---------------------------------------------------------------- finishing a generated content page
+_BAND = re.compile(
+    r'<main(?: id="main")?><div class="wrap( hub)?">\s*(<p class="crumbs">.*?</p>)?\s*(<p class="k">.*?</p>)?\s*'
+    r'<h1>(.*?)</h1>\s*(<p class="lead">.*?</p>)?', re.S)
+_OLD_HOME = re.compile(r'https://ostic\.uz/\?lang=(ru|uz|en)(?:&amp;|&)brand=(tica|osram|simon|salto)#catalog')
+_OLD_ANCHOR = re.compile(r'https://ostic\.uz/\?lang=(ru|uz|en)(#[a-z-]+)?(?=")')
+_ANCHOR = {"#tools": "#kalkulyator", "#calc": "#kalkulyator", "#showroom": "#shourum", "#ost-book": "#shourum", "#catalog": ""}
+
+
+def finish(page):
+    """Last touch for a generated content page: the blue head band, and links to the old one-page site pointed at the new pages."""
+    page = _OLD_HOME.sub(lambda m: f"/catalog/{m.group(1)}/{m.group(2)}.html", page)
+    page = _OLD_ANCHOR.sub(lambda m: HOME[m.group(1)] + _ANCHOR.get(m.group(2) or "", m.group(2) or ""), page)
+
+    def band(m):
+        hub, crumbs, k, h1, lead = (m.group(i) or "" for i in range(1, 6))
+        return (f'<main id="main"><section class="o-band"><div class="wrap">{crumbs}{k}<h1>{h1}</h1>{lead}</div></section>'
+                f'<div class="wrap{hub}">')
+    if 'class="o-band"' not in page:
+        page = _BAND.sub(band, page, count=1)
+    return page
