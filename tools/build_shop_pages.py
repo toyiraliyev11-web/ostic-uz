@@ -38,6 +38,11 @@ T = {
         "pTitle": "{name} — купить в Ташкенте | OSTIC", "pDescPrice": "{brand} {name}, артикул {code}. Цена шоурума {price} сум с НДС. Наличие: {stock}. Склад OSTIC в Ташкенте, доставка по Узбекистану.",
         "pDesc": "{brand} {name}, артикул {code}. Наличие: {stock}. Склад OSTIC в Ташкенте, цена и доставка по запросу.",
         "order": "Как заказать", "orderText": "Добавьте товар в корзину и отправьте заказ: менеджер OSTIC перезвонит, подтвердит цену, сроки и доставку. Или позвоните нам.",
+        "about": "Описание", "specs": "Характеристики", "docs": "Документы производителя", "photo": "Фото {n}",
+        "src": "Источник: {s}", "srcSeries": "Это данные серии {s}. Характеристики конкретного исполнения уточните у менеджера OSTIC.",
+        "srcDesig": "Характеристики прочитаны из обозначения артикула. Полный паспорт изделия запросите у менеджера OSTIC.",
+        "trust": [("Склад в Ташкенте", "Отгрузка со склада OSTIC"), ("Доставка", "По Ташкенту и всему Узбекистану"),
+                  ("Шоурум", "ул. Нурафшон, 51 · Пн–Сб 09:00–18:00")], "dealer": ("Официальный дилер", "{b} в Узбекистане"),
         "sec": {
             "led": ("LED-освещение OSRAM / LEDVANCE в Ташкенте: лампы, даунлайты, панели", "LED-освещение", "Светодиодные лампы, даунлайты, панели 600×600, линейные и промышленные светильники OSRAM / LEDVANCE и Simon со склада в Ташкенте. Цены шоурума с НДС."),
             "tica": ("Фанкойлы TICA в Ташкенте: кассетные и напольно-потолочные, цена", "Фанкойлы TICA", "Кассетные и напольно-потолочные фанкойлы TICA, панели, пульты и контроллеры со склада OSTIC в Ташкенте. Цены шоурума с НДС."),
@@ -56,6 +61,11 @@ T = {
         "pTitle": "{name} — Toshkentda sotib olish | OSTIC", "pDescPrice": "{brand} {name}, artikul {code}. Shourum narxi {price} so'm, QQS bilan. Mavjudligi: {stock}. Toshkentdagi OSTIC ombori, O'zbekiston bo'ylab yetkazib berish.",
         "pDesc": "{brand} {name}, artikul {code}. Mavjudligi: {stock}. Toshkentdagi OSTIC ombori, narx va yetkazib berish so'rov bo'yicha.",
         "order": "Qanday buyurtma qilinadi", "orderText": "Mahsulotni savatga qo'shib, buyurtmani yuboring: OSTIC menejeri qo'ng'iroq qilib, narx, muddat va yetkazib berishni tasdiqlaydi. Yoki bizga qo'ng'iroq qiling.",
+        "about": "Tavsif", "specs": "Xususiyatlar", "docs": "Ishlab chiqaruvchi hujjatlari", "photo": "Rasm {n}",
+        "src": "Manba: {s}", "srcSeries": "Bu {s} seriyasining ma'lumotlari. Aynan shu variantning xususiyatlarini OSTIC menejeridan so'rang.",
+        "srcDesig": "Xususiyatlar artikul belgisidan olingan. Mahsulotning to'liq pasportini OSTIC menejeridan so'rang.",
+        "trust": [("Toshkentda ombor", "OSTIC omboridan jo'natiladi"), ("Yetkazib berish", "Toshkent va butun O'zbekiston bo'ylab"),
+                  ("Shourum", "Nurafshon ko'chasi, 51 · Du–Sha 09:00–18:00")], "dealer": ("Rasmiy diler", "O'zbekistonda {b}"),
         "sec": {
             "led": ("OSRAM / LEDVANCE LED yoritish Toshkentda: lampalar, downlightlar, panellar", "LED yoritish", "OSRAM / LEDVANCE va Simon LED lampalari, downlightlar, 600×600 panellar, chiziqli va sanoat chiroqlari Toshkentdagi ombordan. QQS bilan shourum narxlari."),
             "tica": ("TICA fankoyllari Toshkentda: kasseta va pol-shift, narxi", "TICA fankoyllari", "TICA kasseta va pol-shift fankoyllari, panellar, pultlar va kontrollerlar Toshkentdagi OSTIC omboridan. QQS bilan shourum narxlari."),
@@ -74,6 +84,11 @@ T = {
         "pTitle": "{name} — buy in Tashkent | OSTIC", "pDescPrice": "{brand} {name}, article {code}. Showroom price {price} UZS incl. VAT. Availability: {stock}. OSTIC warehouse in Tashkent, delivery across Uzbekistan.",
         "pDesc": "{brand} {name}, article {code}. Availability: {stock}. OSTIC warehouse in Tashkent, price and delivery on request.",
         "order": "How to order", "orderText": "Add the product to the cart and send the order: an OSTIC manager calls back to confirm the price, lead time and delivery. Or call us.",
+        "about": "Description", "specs": "Specifications", "docs": "Manufacturer documents", "photo": "Photo {n}",
+        "src": "Source: {s}", "srcSeries": "These are {s} series data. Ask an OSTIC manager for the specifications of this exact version.",
+        "srcDesig": "Specifications are read from the article designation. Ask an OSTIC manager for the full product datasheet.",
+        "trust": [("Stock in Tashkent", "Shipped from the OSTIC warehouse"), ("Delivery", "Tashkent and all of Uzbekistan"),
+                  ("Showroom", "51 Nurafshon St · Mon–Sat 09:00–18:00")], "dealer": ("Official dealer", "{b} in Uzbekistan"),
         "sec": {
             "led": ("OSRAM / LEDVANCE LED lighting in Tashkent: lamps, downlights, panels", "LED lighting", "OSRAM / LEDVANCE and Simon LED lamps, downlights, 600×600 panels, battens and high bays from stock in Tashkent. Showroom prices incl. VAT."),
             "tica": ("TICA fan coil units in Tashkent: cassette and floor-ceiling, prices", "TICA fan coils", "TICA cassette and floor-ceiling fan coil units, panels, remotes and controllers from the OSTIC warehouse in Tashkent. Showroom prices incl. VAT."),
@@ -103,7 +118,20 @@ EXTRA_CSS = """
 dl.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:16px 0}dl.facts dt{color:var(--mute)}dl.facts dd{margin:0;font-weight:600}
 .secnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.secnav a{border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none;font-weight:600;font-size:14px}
 .secnav a[aria-current]{background:var(--navy);color:#fff;border-color:var(--navy)}
-@media (max-width:720px){.prod{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gal{min-width:0}.gal-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:16px;background:#f3f1ec}
+.gal-track::-webkit-scrollbar{display:none}.gal-track figure{flex:0 0 100%;margin:0;aspect-ratio:1/1;scroll-snap-align:center;display:grid;place-items:center}
+.gal-track img{width:100%;height:100%;object-fit:contain}
+.gal-th{display:flex;gap:8px;margin-top:10px;overflow-x:auto}.gal-th button{flex:0 0 64px;height:64px;padding:0;border:2px solid transparent;border-radius:10px;background:#f3f1ec;cursor:pointer;overflow:hidden}
+.gal-th button[aria-current]{border-color:var(--navy)}.gal-th img{width:100%;height:100%;object-fit:contain}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.trust div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}.trust b{display:block;font-size:14px}.trust span{font-size:13px;color:var(--mute)}
+table.spec{width:100%;border-collapse:collapse;margin:8px 0 6px;font-size:15px}table.spec th,table.spec td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.spec th{width:46%;font-weight:600;color:var(--mute)}table.spec tr:nth-child(odd){background:rgba(15,34,51,.03)}
+.src{font-size:13px;color:var(--mute)}.docs{list-style:none;padding:0;margin:8px 0}.docs li{margin:6px 0}.docs a{font-weight:600}
+.info{max-width:860px}.buybar{display:none}
+@media (max-width:720px){.prod{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.buybar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(15,34,51,.08)}
+.buybar b{font:800 17px/1.2 Manrope,system-ui,sans-serif}.buybar .btn{padding:12px 16px}body.has-bar{padding-bottom:76px}}
 """
 
 
@@ -152,6 +180,32 @@ def stock_text(p, lang):
     if p.get("qty"):
         return u["stockN"].format(n=f'{p["qty"]:,}'.replace(",", " "), u=u["units"].get((p["unit"] or "dona").lower(), p["unit"]))
     return u["inStock"]
+
+
+INFO_FILE = Path(__file__).resolve().parent / "product_info.json"
+INFO = json.loads(INFO_FILE.read_text(encoding="utf-8"))["items"] if INFO_FILE.is_file() else []
+INFO_BY_NAME = {i["match"]["name"]: i for i in INFO if i["match"].get("name")}
+INFO_BY_CODE = {i["match"]["code"].upper(): i for i in INFO if i["match"].get("code") and not i["match"].get("name")}
+DEALER_BRANDS = {"tica": "TICA", "osram": "OSRAM / LEDVANCE", "simon": "SIMON"}
+
+
+def info_of(p):
+    """Manufacturer data for a product (tools/product_info.json): matched by the platform name, else by the article."""
+    return INFO_BY_NAME.get(p["name"]) or INFO_BY_CODE.get((p.get("code") or "").strip().upper())
+
+
+def tr(v, lang):
+    return (v.get(lang) or v.get("ru") or "") if isinstance(v, dict) else (v or "")
+
+
+def gallery_of(p):
+    """Every photo of a product, full size: the shop's own or the platform's, then the manufacturer's (dist/shop/img/info/)."""
+    if p.get("own"):
+        pics = [f"{SITE}/shop/img/{n}?v={PHOTO_V}" for n in p["own"]]
+    else:
+        pics = [f"{API}/products/{p['id']}/images/{i}?size=full" for i in p["images"]]
+    info = info_of(p) or {}
+    return pics + [f"{SITE}/shop/img/info/{n}" for n in info.get("images", [])]
 
 
 PHOTOS = json.loads((Path(__file__).resolve().parent / "shop_photos.json").read_text(encoding="utf-8"))["rules"]
@@ -213,6 +267,51 @@ if(st){st.textContent=!p.in_stock?st.getAttribute('data-out'):(p.qty?st.getAttri
 </script>""" % API
 
 
+GALLERY_JS = """<script>
+(function(){var t=document.querySelector('.gal-track');if(!t)return;var b=[].slice.call(document.querySelectorAll('.gal-th button'));
+b.forEach(function(x,i){x.addEventListener('click',function(){t.scrollTo({left:t.clientWidth*i,behavior:'smooth'});});});
+t.addEventListener('scroll',function(){var i=Math.round(t.scrollLeft/t.clientWidth);b.forEach(function(x,j){if(j===i)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current');});},{passive:true});})();
+</script>"""
+
+
+def gallery_html(pics, name, lang):
+    figs, thumbs = [], []
+    for i, src in enumerate(pics):
+        alt = name if i == 0 else f'{name} — {T[lang]["photo"].format(n=i + 1)}'
+        load = 'fetchpriority="high"' if i == 0 else 'loading="lazy"'
+        figs.append(f'<figure><img src="{esc(src)}" alt="{esc(alt)}" width="800" height="800" {load} decoding="async"></figure>')
+        cur = ' aria-current="true"' if i == 0 else ""
+        thumbs.append(f'<button type="button" aria-label="{esc(T[lang]["photo"].format(n=i + 1))}"{cur}><img src="{esc(src)}" alt="" width="64" height="64" loading="lazy"></button>')
+    th = f'<div class="gal-th">{"".join(thumbs)}</div>' if len(pics) > 1 else ""
+    return f'<div class="gal"><div class="gal-track">{"".join(figs)}</div>{th}</div>'
+
+
+def info_section(info, lang):
+    """Description, specifications and documents from the manufacturer (tools/product_info.json); empty without data."""
+    u = T[lang]
+    parts = []
+    about = tr(info.get("summary"), lang)
+    if about:
+        parts.append(f'<h2>{esc(u["about"])}</h2><p>{esc(about)}</p>')
+    if info.get("specs"):
+        rows = "".join(f'<tr><th>{esc(tr(r["label"], lang))}</th><td>{esc(tr(r["value"], lang))}</td></tr>' for r in info["specs"])
+        parts.append(f'<h2>{esc(u["specs"])}</h2><table class="spec">{rows}</table>')
+    src = info.get("source")
+    if src and parts:
+        if info.get("level") == "series":
+            parts.append(f'<p class="src">{esc(u["srcSeries"].format(s=tr(info.get("series_name"), lang) or ""))}</p>')
+        elif info.get("level") == "designation":
+            parts.append(f'<p class="src">{esc(u["srcDesig"])}</p>')
+        title = esc(tr(src.get("title"), lang))
+        link = f'<a href="{esc(src["url"])}" rel="nofollow noopener" target="_blank">{title}</a>' if src.get("url") else title
+        parts.append(f'<p class="src">{u["src"].format(s=link)}</p>')
+    if info.get("docs"):
+        items = "".join(f'<li><a href="{esc(d["url"])}" rel="nofollow noopener" target="_blank">{esc(tr(d["title"], lang))}</a>'
+                        + (f' · PDF, {d["mb"]} MB' if d.get("mb") else "") + "</li>" for d in info["docs"])
+        parts.append(f'<h2>{esc(u["docs"])}</h2><ul class="docs">{items}</ul>')
+    return f'<section class="info">{"".join(parts)}</section>' if parts else ""
+
+
 def product_page(p, lang, siblings):
     u = T[lang]
     sec = section_of(p)
@@ -229,6 +328,9 @@ def product_page(p, lang, siblings):
         named += f' {p["code"]}'
     title = u["pTitle"].format(name=named)
     full = img_url(p, "full")
+    info = info_of(p) or {}
+    pics = gallery_of(p)
+    about = tr(info.get("summary"), lang)
     product_ld = {"@type": "Product", "@id": f"{SITE}{path}#product", "name": named, "url": f"{SITE}{path}",
                   "brand": {"@type": "Brand", "name": p["brand"]}, "description": desc}
     if p["name"] != name:
@@ -237,8 +339,17 @@ def product_page(p, lang, siblings):
         product_ld["sku"] = product_ld["mpn"] = p["code"]
     if p.get("category"):
         product_ld["category"] = p["category"]
-    if full:
-        product_ld["image"] = [full]
+    if pics:
+        product_ld["image"] = pics[:6]
+    if about:
+        product_ld["description"] = about
+    if info.get("ean"):
+        product_ld["gtin13"] = info["ean"]
+    if info.get("order_code"):
+        product_ld["mpn"] = info["order_code"]
+    if info.get("specs"):
+        product_ld["additionalProperty"] = [{"@type": "PropertyValue", "name": tr(r["label"], lang), "value": tr(r["value"], lang)}
+                                            for r in info["specs"]]
     if p.get("price"):
         product_ld["offers"] = {"@type": "Offer", "price": p["price"], "priceCurrency": "UZS", "url": f"{SITE}{path}",
                                 "availability": "https://schema.org/InStock" if p.get("in_stock") else "https://schema.org/PreOrder",
@@ -251,7 +362,7 @@ def product_page(p, lang, siblings):
             {"@type": "ListItem", "position": 3, "name": u["sec"][sec][1], "item": f"{SITE}/shop/{lang}/{sec}.html"},
             {"@type": "ListItem", "position": 4, "name": name, "item": f"{SITE}{path}"}]},
         product_ld]}
-    pic = f'<img src="{esc(full)}" alt="{esc(name)}" width="800" height="800" decoding="async">' if full else f'<span class="ph" style="font:800 48px Manrope;color:rgba(15,34,51,.25)">{esc(p["brand"][:2].upper())}</span>'
+    pic = gallery_html(pics, name, lang) if pics else f'<div class="pic"><span class="ph" style="font:800 48px Manrope;color:rgba(15,34,51,.25)">{esc(p["brand"][:2].upper())}</span></div>'
     price_html = (f'<p class="price" data-live="price" data-sum="{esc(u["sum"])}">{esc(money(p["price"], lang))}<small>{esc(u["priceNote"])}</small></p>'
                   if p.get("price") else f'<p class="price">{esc(u["onRequest"])}</p>')
     unit_word = u["units"].get((p["unit"] or "dona").lower(), p["unit"])
@@ -263,21 +374,31 @@ def product_page(p, lang, siblings):
     rel = [s for s in siblings if s["id"] != p["id"]][:8]
     rel_html = f'<h2>{esc(u["related"])}</h2><div class="grid">{"".join(card(s, lang) for s in rel)}</div>' if rel else ""
     add = f"/shop/?lang={lang}&add={p['id']}"
-    body = f"""<body data-id="{esc(p['id'])}">
+    trust = list(u["trust"])
+    if p["brand"].lower() in DEALER_BRANDS:
+        trust.insert(0, (u["dealer"][0], u["dealer"][1].format(b=DEALER_BRANDS[p["brand"].lower()])))
+    trust_html = '<div class="trust">' + "".join(f"<div><b>{esc(a)}</b><span>{esc(b)}</span></div>" for a, b in trust) + "</div>"
+    info_html = info_section(info, lang)
+    bar_price = money(p["price"], lang) if p.get("price") else u["onRequest"]
+    buybar = f'<div class="buybar"><b>{esc(bar_price)}</b><a class="btn primary" href="{add}" rel="nofollow">{esc(u["add"])}</a></div>'
+    body = f"""<body class="has-bar" data-id="{esc(p['id'])}">
 <main><div class="wrap">
 {crumbs(lang, (u["sec"][sec][1], f"/shop/{lang}/{sec}.html"), (name, None))}
 {secnav(lang, sec)}
-<div class="prod"><div class="pic">{pic}</div><div>
+<div class="prod">{pic}<div>
 <p class="k">{esc(p["brand"])} · {esc(group_of(p, lang))}</p><h1>{esc(name)}</h1>
 {price_html}{stock_html}
 <div class="cta"><a class="btn primary" href="{add}" rel="nofollow">{esc(u["add"])}</a><a class="btn" href="tel:{TEL}">{esc(u["call"])}: {B.PHONES.split(" · ")[0]}</a></div>
+{trust_html}
 <dl class="facts">{facts}</dl>
-<h2>{esc(u["order"])}</h2><p>{esc(u["orderText"])}</p>
 </div></div>
+{info_html}
+<h2>{esc(u["order"])}</h2><p>{esc(u["orderText"])}</p>
 {rel_html}
 </div></main>
 {B.footer_html(lang)}
-{LIVE_JS}
+{buybar}
+{LIVE_JS}{GALLERY_JS if len(pics) > 1 else ""}
 </body>
 </html>
 """
