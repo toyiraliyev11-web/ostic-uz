@@ -137,7 +137,7 @@ H = {
     },
 }
 
-HOME_V = "10"  # bump when assets/home.css or home.js change (ombor.ASSET_V covers ombor.css / ombor.js)
+HOME_V = "13"  # bump when assets/home.css or home.js change (ombor.ASSET_V covers ombor.css / ombor.js)
 ICON, icon = ombor.ICON, ombor.icon
 
 
@@ -209,7 +209,7 @@ ROOM_ART = [
 ]
 ROOM = {
     "ru": {"title": "Номер отеля: свет, климат, управление и замок с одного склада",
-           "lead": "Прокрутите вниз: системы номера включаются по очереди. Все четыре поставляет OSTIC.",
+           "hint": "Прокрутите вниз: системы номера включаются по очереди.", "lead": "Все четыре поставляет OSTIC.",
            "cta": "Отправить спецификацию объекта", "more": "Подробнее", "items": [
         ("OSRAM / LEDVANCE", "Свет в номере", "Лампы, даунлайты и панели LEDVANCE. На складе {n} товаров."),
         ("TICA", "Охлаждение и отопление", "Фанкойл охлаждает и греет номер. {n} моделей TICA на складе."),
@@ -217,7 +217,7 @@ ROOM = {
         ("SALTO", "Замок на двери", "Электронный замок SALTO открывается картой гостя."),
     ]},
     "uz": {"title": "Mehmonxona xonasi: yorug‘lik, iqlim, boshqaruv va qulf bitta ombordan",
-           "lead": "Pastga aylantiring: xonaning tizimlari navbatma-navbat yonadi. To‘rttasini ham OSTIC yetkazadi.",
+           "hint": "Pastga aylantiring: xonaning tizimlari navbatma-navbat yonadi.", "lead": "To‘rttasini ham OSTIC yetkazadi.",
            "cta": "Obyekt spetsifikatsiyasini yuborish", "more": "Batafsil", "items": [
         ("OSRAM / LEDVANCE", "Xonadagi yorug‘lik", "LEDVANCE lampalari, daunlaytlari va panellari. Omborda {n} ta mahsulot."),
         ("TICA", "Sovutish va isitish", "Fankoyl xonani sovutadi va isitadi. Omborda {n} ta TICA modeli."),
@@ -225,7 +225,7 @@ ROOM = {
         ("SALTO", "Eshikdagi qulf", "SALTO elektron qulfi mehmon kartasi bilan ochiladi."),
     ]},
     "en": {"title": "A hotel room: light, climate, control and the lock from one warehouse",
-           "lead": "Scroll down: the room's systems switch on one by one. OSTIC supplies all four.",
+           "hint": "Scroll down: the room's systems switch on one by one.", "lead": "OSTIC supplies all four.",
            "cta": "Send the project specification", "more": "More", "items": [
         ("OSRAM / LEDVANCE", "Light in the room", "LEDVANCE lamps, downlights and panels. {n} products in stock."),
         ("TICA", "Cooling and heating", "A fan coil cools and heats the room. {n} TICA models in stock."),
@@ -260,7 +260,7 @@ def room(lang, counts):
         steps.append(f'<li class="rm-step" data-i="{i + 1}"><span class="rm-b">{esc(brand)}</span><h3>{esc(title)}</h3>'
                      f'<p>{esc(text.replace("{n}", str(num)))}</p><a href="{esc(href.format(l=lang))}">{esc(t["more"])} {icon("arrow", "si")}</a></li>')
     return (f'<section class="rm" id="xona" data-step="4" aria-labelledby="rm-t"><div class="rm-pin"><div class="o-wrap rm-grid">'
-            f'<div class="rm-copy"><h2 class="o-h2" id="rm-t">{esc(t["title"])}</h2><p class="o-lead">{esc(t["lead"])}</p>'
+            f'<div class="rm-copy"><h2 class="o-h2" id="rm-t">{esc(t["title"])}</h2><p class="o-lead"><span class="rm-hint">{esc(t["hint"])} </span>{esc(t["lead"])}</p>'
             f'<ol class="rm-steps">{"".join(steps)}</ol>'
             f'<a class="rm-cta" href="#ariza">{esc(t["cta"])} {icon("arrow", "si")}</a></div>'
             f'<figure class="rm-art" aria-hidden="true">{ROOM_SCENE}<span class="rm-rail"><i></i></span></figure>'
