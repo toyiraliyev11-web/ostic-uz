@@ -163,6 +163,23 @@ main .wrap{max-width:var(--wrap)}
 .pc .pr.ask{white-space:normal}
 .pc .pr.ask{background:none;padding:0;font:600 13px var(--text);color:var(--mute)}
 .pc:hover b{color:var(--blue)}
+.fbar{margin:6px 0 4px;display:grid;gap:12px}
+.fchips{display:flex;flex-wrap:wrap;gap:8px}
+.fchip{border:1.5px solid var(--line);background:#fff;color:var(--deep);border-radius:999px;padding:8px 14px;font:600 14px/1 var(--text);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.fchip i{font-style:normal;color:var(--mute);font-weight:500}
+.fchip:hover{border-color:var(--blue)}
+.fchip[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}.fchip[aria-pressed=true] i{color:rgba(255,255,255,.7)}
+.frow{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:var(--pale);border-radius:var(--r-m);padding:10px 12px}
+.ffind{flex:1 1 260px}.ffind input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:15px var(--text);background:#fff}
+.ffind input:focus,.fsort select:focus{outline:2px solid var(--blue);outline-offset:1px}
+.fstock{display:inline-flex;gap:8px;align-items:center;font-weight:600;font-size:14px;cursor:pointer}.fstock input{width:18px;height:18px;accent-color:var(--blue)}
+.fsort{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--mute)}
+.fsort select{border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;font:600 14px var(--text);color:var(--deep);background:#fff}
+.fnone{background:var(--pale);border-radius:var(--r-m);padding:18px;font-weight:600}
+.fclear{margin-left:8px;border:0;background:none;color:var(--blue);font:600 15px var(--text);cursor:pointer;text-decoration:underline}
+.pc[hidden]{display:none}
+@media (max-width:720px){.fchips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}.fchip{white-space:nowrap;padding:8px 12px}
+.frow{padding:10px;gap:10px}.ffind{flex-basis:100%}.fstock{font-size:13px}.fsort{flex:1;min-width:0}.fsort span{display:none}.fsort select{flex:1;min-width:0}}
 .prod{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:start;margin-top:6px}
 .prod .pic{background:var(--pale);border-radius:var(--r-xl);aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden}
 .prod .pic img{width:100%;height:100%;object-fit:contain}
@@ -243,7 +260,49 @@ def slug_of(p):
 
 
 def title_of(p, lang):
+    """Interra and Simon names in the warehouse are English abbreviations ("10A 1P NO LIGHTABLE PUSH BUTTON CLA");
+    when product_info.json describes the item, the title is built from its type, series, rating and colour there."""
+    if p["brand"].lower() in ("interra", "simon"):
+        t = spec_title(p, lang)
+        if t:
+            code = (p.get("code") or "").strip()
+            return f"{t} · {code}" if code and (lang, t) in TITLE_DUPES else t
     return nice(p, lang)[0]
+
+
+TITLE_DUPES = set()  # (lang, title) shared by several products: main() fills it, title_of adds the article to those
+
+
+def find_title_dupes(products):
+    from collections import Counter
+    for lang in LANGS:
+        c = Counter(spec_title(p, lang) for p in products if p["brand"].lower() in ("interra", "simon"))
+        TITLE_DUPES.update((lang, t) for t, n in c.items() if t and n > 1)
+
+
+def spec_title(p, lang):
+    info = info_of(p)
+    if not info:
+        return None
+    sp = {x["label"]["en"]: x["value"] for x in info.get("specs", []) if isinstance(x.get("label"), dict)}
+    kind = tr(sp.get("Type"), lang) if sp.get("Type") else ""
+    if not kind:
+        return None
+    parts = [kind[:1].upper() + kind[1:]]
+    series = tr(sp.get("Series"), lang) if sp.get("Series") else ""
+    for k in ("Series", "Rated current", "Colour"):
+        if sp.get(k):
+            v = tr(sp[k], lang)
+            if k == "Colour" and series:  # "kulrang Tekla" in a Tekla S44 title: the series is already named
+                v = " ".join(w for w in v.split() if w.lower() not in series.lower().split()) or v
+            if v and v.lower() not in parts[0].lower():
+                parts.append(v)
+    if not sp.get("Colour"):
+        # Simon names carry the finish after the article: "2420610 Babyskin black, 5V, 1 Gang Frame PC"
+        m = re.match(r"^\S+\s+([A-Za-z][A-Za-z ]{1,22}?)\s*,", p["name"])
+        if m:
+            parts.append(m.group(1).strip())
+    return ", ".join(parts)
 
 
 def group_of(p, lang):
@@ -339,7 +398,10 @@ def card(p, lang):
     pic = f'<img src="{esc(img_url(p, "thumb"))}" alt="{esc(name)}" width="320" height="320" loading="lazy" decoding="async">' if p["images"] else f'<span class="ph" aria-hidden="true">{esc(p["brand"][:2].upper())}</span>'
     price = (f'<span class="pr">{esc(money(p["price"], lang))}</span>' if p.get("price")
              else f'<span class="pr ask">{esc(T[lang]["onRequest"])}</span>')
-    return (f'<a class="pc" data-reveal href="/shop/{lang}/p/{slug_of(p)}.html">{pic}<div><small>{esc(p["brand"])} · {esc(group_of(p, lang))}</small>'
+    q = " ".join(x for x in (name, p.get("code") or "", p["brand"], group_of(p, lang)) if x).lower()
+    data = (f' data-g="{esc(group_of(p, lang))}" data-p="{int(p["price"]) if p.get("price") else 0}"'
+            f' data-s="{1 if p.get("in_stock") else 0}" data-q="{esc(q)}"')
+    return (f'<a class="pc" data-reveal{data} href="/shop/{lang}/p/{slug_of(p)}.html">{pic}<div><small>{esc(p["brand"])} · {esc(group_of(p, lang))}</small>'
             f'<b>{esc(name)}</b><small>{esc(stock_text(p, lang))}</small>{price}</div></a>')
 
 
@@ -544,6 +606,74 @@ def product_page(p, lang, siblings):
     return path, alternates, page_head(lang, title, desc, path, alternates, jsonld, full) + body
 
 
+# Filter bar on a section page: one chip per product group (with its count), "in stock only", a search box inside the
+# section and sorting by price. The page works without it (all products listed); SECTION_JS wires it up.
+FILTER = {
+    "ru": {"all": "Все", "stock": "Только в наличии", "find": "Поиск в разделе", "sort": "Сортировка", "none": "Ничего не найдено.",
+           "clear": "Сбросить фильтры", "groups": "Тип товара",
+           "sorts": [("rec", "Рекомендуемые"), ("cheap", "Сначала дешёвые"), ("dear", "Сначала дорогие"), ("name", "По названию")]},
+    "uz": {"all": "Hammasi", "stock": "Faqat omborda bor", "find": "Bo‘lim ichida qidirish", "sort": "Saralash", "none": "Hech narsa topilmadi.",
+           "clear": "Filtrlarni tozalash", "groups": "Mahsulot turi",
+           "sorts": [("rec", "Tavsiya etilgan"), ("cheap", "Avval arzonlari"), ("dear", "Avval qimmatlari"), ("name", "Nomi bo‘yicha")]},
+    "en": {"all": "All", "stock": "In stock only", "find": "Search this section", "sort": "Sort", "none": "Nothing found.",
+           "clear": "Clear filters", "groups": "Product type",
+           "sorts": [("rec", "Recommended"), ("cheap", "Cheapest first"), ("dear", "Most expensive first"), ("name", "By name")]},
+}
+
+
+def filter_bar(lang, products):
+    f, u = FILTER[lang], T[lang]
+    groups = {}
+    for p in products:
+        g = group_of(p, lang)
+        groups[g] = groups.get(g, 0) + 1
+    chips = [f'<button type="button" class="fchip" aria-pressed="true" data-g="">{esc(f["all"])} <i>{len(products)}</i></button>']
+    if len(groups) > 1:
+        chips += [f'<button type="button" class="fchip" aria-pressed="false" data-g="{esc(g)}">{esc(g)} <i>{n}</i></button>'
+                  for g, n in sorted(groups.items(), key=lambda x: -x[1])]
+    sorts = "".join(f'<option value="{k}">{esc(v)}</option>' for k, v in f["sorts"])
+    return (f'<div class="fbar" hidden data-count="{esc(u["count"])}">'
+            f'<div class="fchips" role="group" aria-label="{esc(f["groups"])}">{"".join(chips)}</div>'
+            f'<div class="frow"><label class="ffind"><span class="o-sr">{esc(f["find"])}</span>'
+            f'<input type="search" placeholder="{esc(f["find"])}" autocomplete="off"></label>'
+            f'<label class="fstock"><input type="checkbox"> {esc(f["stock"])}</label>'
+            f'<label class="fsort"><span>{esc(f["sort"])}</span><select aria-label="{esc(f["sort"])}">{sorts}</select></label></div></div>'
+            f'<p class="fnone" hidden>{esc(f["none"])} <button type="button" class="fclear">{esc(f["clear"])}</button></p>')
+
+
+SECTION_JS = """<script>
+(function(){var bar=document.querySelector('.fbar'),grid=document.querySelector('.grid');if(!bar||!grid)return;
+var cards=[].slice.call(grid.querySelectorAll('.pc')),chips=[].slice.call(bar.querySelectorAll('.fchip')),
+find=bar.querySelector('input[type=search]'),stock=bar.querySelector('input[type=checkbox]'),sort=bar.querySelector('select'),
+note=document.querySelector('.note'),none=document.querySelector('.fnone'),tpl=bar.getAttribute('data-count'),g='';
+cards.forEach(function(c,i){c._i=i;});
+function apply(push){var q=find.value.trim().toLowerCase(),only=stock.checked,n=0,words=q?q.split(/\\s+/):[];
+cards.forEach(function(c){var ok=(!g||c.getAttribute('data-g')===g)&&(!only||c.getAttribute('data-s')==='1');
+if(ok&&words.length){var t=c.getAttribute('data-q');for(var k=0;k<words.length;k++){if(t.indexOf(words[k])<0){ok=false;break;}}}
+c.hidden=!ok;if(ok){n++;c.classList.add('o-in');}});
+var s=sort.value,list=cards.slice();
+if(s==='cheap'||s==='dear'){list.sort(function(a,b){var x=+a.getAttribute('data-p'),y=+b.getAttribute('data-p');
+if(!x!==!y)return x?-1:1;return s==='cheap'?x-y:y-x||a._i-b._i;});}
+else if(s==='name'){list.sort(function(a,b){return a.querySelector('b').textContent.localeCompare(b.querySelector('b').textContent);});}
+else{list.sort(function(a,b){return a._i-b._i;});}
+list.forEach(function(c){grid.appendChild(c);});
+if(note)note.textContent=tpl.replace('{n}',n);none.hidden=n>0;
+if(push!==false&&history.replaceState){var u=new URL(location.href);
+[['t',g],['q',find.value.trim()],['s',s==='rec'?'':s],['stock',only?'1':'']].forEach(function(kv){if(kv[1])u.searchParams.set(kv[0],kv[1]);else u.searchParams.delete(kv[0]);});
+history.replaceState(null,'',u);}}
+function pick(v){g=v;chips.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-g')===g?'true':'false');});}
+chips.forEach(function(b){b.addEventListener('click',function(){pick(b.getAttribute('data-g'));apply();});});
+var tm;find.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(apply,120);});
+stock.addEventListener('change',apply);sort.addEventListener('change',apply);
+document.querySelector('.fclear').addEventListener('click',function(){pick('');find.value='';stock.checked=false;sort.value='rec';apply();});
+var P=new URLSearchParams(location.search);
+if(P.get('t')&&chips.some(function(b){return b.getAttribute('data-g')===P.get('t');}))pick(P.get('t'));
+if(P.get('q'))find.value=P.get('q');if(P.get('stock')==='1')stock.checked=true;
+if(P.get('s')&&sort.querySelector('option[value="'+P.get('s')+'"]'))sort.value=P.get('s');
+bar.hidden=false;apply(false);})();
+</script>"""
+
+
 def section_page(lang, sec, products, site_catalog):
     u = T[lang]
     title, h1, lead = u["sec"][sec]
@@ -574,7 +704,8 @@ def section_page(lang, sec, products, site_catalog):
             {"@type": "ListItem", "position": 3, "name": h1, "item": f"{SITE}{path}"}]},
         {"@type": "CollectionPage", "url": f"{SITE}{path}", "name": title, "inLanguage": lang, "description": lead,
          "mainEntity": {"@type": "ItemList", "numberOfItems": len(items_ld), "itemListElement": items_ld}}]}
-    grid = f'<p class="note">{esc(u["count"].format(n=len(products)))}</p><div class="grid">{"".join(card(p, lang) for p in products)}</div>' if products else ""
+    grid = (f'{filter_bar(lang, products)}<p class="note" aria-live="polite">{esc(u["count"].format(n=len(products)))}</p>'
+            f'<div class="grid">{"".join(card(p, lang) for p in products)}</div>') if products else ""
     body = f"""<body>
 {ombor.header(lang, "shop", alternates)}
 <main id="main"><div class="sec-head"><div class="wrap">
@@ -587,6 +718,7 @@ def section_page(lang, sec, products, site_catalog):
 </div></main>
 {ombor.footer(lang)}
 {PAGE_JS}
+{SECTION_JS if products else ""}
 </body>
 </html>
 """
@@ -614,6 +746,7 @@ def main():
         if own_photos(p):
             p["own"] = own_photos(p)
     site_catalog = B.load_data()
+    find_title_dupes(catalog["products"])
     products = sorted(catalog["products"], key=lambda p: (section_of(p), group_of(p, "en"), title_of(p, "en")))
     # Inside a section: priced products first (OSRAM, TICA), then by brand, group and title.
     first = lambda p: (0 if p.get("price") else 1, p["brand"].lower(), group_of(p, "en"), title_of(p, "en"))  # noqa: E731
@@ -662,7 +795,10 @@ def main():
         text, n = re.subn(f"<!--{mark}-->.*?<!--/{mark}-->", lambda _m: f"<!--{mark}-->{html_part}<!--/{mark}-->", text, flags=re.S)
         if n != 1:
             raise SystemExit(f"shop/index.html has no {mark} block")
-    for block, data in (("chrome", chrome), ("slugs", slugs), ("naming", naming), ("imgfit", imgfit), ("photos", photos)):
+    titles = json.dumps({p["id"]: {l: title_of(p, l) for l in LANGS} for p in products
+                         if p["brand"].lower() in ("interra", "simon") and spec_title(p, "ru")},
+                        ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    for block, data in (("chrome", chrome), ("slugs", slugs), ("naming", naming), ("imgfit", imgfit), ("photos", photos), ("titles", titles)):
         text, n = re.subn(f'<script type="application/json" id="{block}">.*?</script>',
                           lambda _m: f'<script type="application/json" id="{block}">{data}</script>', text, flags=re.S)
         if n != 1:
