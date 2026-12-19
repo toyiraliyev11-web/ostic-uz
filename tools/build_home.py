@@ -137,7 +137,7 @@ H = {
     },
 }
 
-HOME_V = "16"  # bump when assets/home.css or home.js change (ombor.ASSET_V covers ombor.css / ombor.js)
+HOME_V = "17"  # bump when assets/home.css or home.js change (ombor.ASSET_V covers ombor.css / ombor.js)
 ICON, icon = ombor.ICON, ombor.icon
 
 
@@ -545,7 +545,7 @@ def page(lang, products, counts, lead_cfg):
     pics = [("lounge", 0), ("simon", 1), ("tica", 2), ("access", 3)]
     show_pics = "".join(f'<figure data-reveal><img src="/assets/showroom/{f}.jpg" alt="{esc(t_show["items"][i][0])}" width="640" height="480" loading="lazy" decoding="async">'
                         f'<figcaption><b>{esc(t_show["items"][i][0])}</b> {esc(t_show["items"][i][1])}</figcaption></figure>' for f, i in pics)
-    show = f"""<section class="o-sec deep" id="shourum"><div class="o-wrap showroom">
+    show = f"""<section class="o-sec sky" id="shourum"><div class="o-wrap showroom">
 <div><h2 class="o-h2">{esc(t_show["title"])}</h2><p class="o-lead">{esc(t_show["lead"])}</p>
 <p class="addr">{icon("pin")}<span><b>{esc(t_show["addr"])}</b><br>{esc(t_show["addrVal"])}</span></p>
 <form class="o-form book lead-form" id="bookForm" data-kind="visit" data-req="{esc(t_show["bookReq"])}" data-sunday="{esc(t_show["errSunday"])}" data-nodate="{esc(t_show["errDate"])}" novalidate>
