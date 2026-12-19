@@ -137,7 +137,7 @@ H = {
     },
 }
 
-HOME_V = "14"  # bump when assets/home.css or home.js change (ombor.ASSET_V covers ombor.css / ombor.js)
+HOME_V = "15"  # bump when assets/home.css or home.js change (ombor.ASSET_V covers ombor.css / ombor.js)
 ICON, icon = ombor.ICON, ombor.icon
 
 
@@ -295,6 +295,90 @@ def room(lang, counts):
             f'<a class="rm-cta" href="#ariza">{esc(t["cta"])} {icon("arrow", "si")}</a></div>'
             f'<figure class="rm-art" aria-hidden="true">{ROOM_SCENE}<span class="rm-rail"><i></i></span></figure>'
             f'</div></div></section>')
+
+
+# ---------------------------------------------------------------- where the light goes: a pinned stepper in the manner of korzinka.uz/go
+# A navy disc grows over the page, then one place at a time: a pill on the left lights up, the photo in the middle changes,
+# a second photo and a real product from the warehouse float out beside it, the heading on the right changes.
+# Photos: LEDVANCE application pictures (05_LEDVANCE_and_Partner, partner use; OSTIC is a LEDVANCE distributor),
+# cropped to 4:3 in assets/apps/. They show LEDVANCE projects, so the copy says so and never calls them OSTIC's.
+# (key, icon svg, main photo, floating photo, product id)
+AP_ART = [
+    ("office", '<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/>', "office-1", "office-2", "bb64ef8f-a44a-45a9-99c6-57e52171147d"),
+    ("industry", '<path d="M3 20V10l5 3V10l5 3V6h3l1 14z"/><path d="M3 20h18"/>', "industry-1", "industry-2", "b40cd547-7cab-4908-81ee-81c28c844634"),
+    ("retail", '<path d="M4 9h16l-1-4H5z"/><path d="M5 9v11h14V9"/><path d="M10 20v-5h4v5"/>', "retail-1", "retail-2", "21414a9d-f26a-47c3-8928-10dc19964b12"),
+    ("school", '<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>', "school-1", "school-2", "8210d6a8-32be-4879-b28b-001d64b7a027"),
+    ("health", '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>', "health-1", "health-2", "cd9a4bb6-cb43-454a-b248-9834653ec358"),
+    ("sport", '<circle cx="12" cy="12" r="8"/><path d="M12 4v16M4.5 9.5c4 1.5 11 1.5 15 0M4.5 14.5c4-1.5 11-1.5 15 0"/>', "sport-1", "sport-2", "147787f5-7865-4825-bdec-faf19d9cad51"),
+    ("street", '<path d="M9 21V5a2 2 0 0 1 2-2h5"/><path d="M14 3h5l-1 3h-3z"/><path d="M6 21h6"/>', "street-1", "street-2", "3e7b57aa-d7d0-402b-80ed-3728cc3479b0"),
+]
+AP = {
+    "ru": {"title": "От офиса до стадиона: свет для любого объекта",
+           "hint": "Прокрутите вниз: направления открываются по очереди.", "lead": "На фото объекты LEDVANCE.",
+           "more": "Смотреть товары", "items": [
+        ("Офис", "Офис и бизнес-центр", "LED-панели, даунлайты и линейные светильники для рабочих мест, коридоров и ресепшена."),
+        ("Склад и цех", "Склад и производство", "Хайбеи для высоких потолков, светильники IP65 для влажных и пыльных помещений."),
+        ("Магазин", "Магазин и шоурум", "Споты и даунлайты для витрин и торгового зала."),
+        ("Школа и вуз", "Школа и университет", "Линейные светильники и LED-панели для классов и аудиторий."),
+        ("Клиника", "Клиника и больница", "Даунлайты и панели для палат и коридоров, светильники IP44 для влажных помещений."),
+        ("Спорт", "Спортплощадка и зал", "Прожекторы для полей и кортов, хайбеи для спортзала."),
+        ("Улица", "Улица, двор и парковка", "Уличные и садовые светильники, прожекторы и светильники IP65."),
+    ]},
+    "uz": {"title": "Ofisdan stadiongacha: har bir obyekt uchun yorug‘lik",
+           "hint": "Pastga aylantiring: yo‘nalishlar navbatma-navbat ochiladi.", "lead": "Suratlarda LEDVANCE obyektlari.",
+           "more": "Mahsulotlarni ko‘rish", "items": [
+        ("Ofis", "Ofis va biznes-markaz", "Ish joyi, koridor va qabulxona uchun LED panellar, daunlaytlar va chiziqli chiroqlar."),
+        ("Ombor va sex", "Ombor va ishlab chiqarish", "Baland shiftlar uchun haybey chiroqlar, nam va changli xonalar uchun IP65 chiroqlar."),
+        ("Do‘kon", "Do‘kon va shourum", "Vitrina va savdo zali uchun spotlar va daunlaytlar."),
+        ("Maktab va OTM", "Maktab va universitet", "Sinf va auditoriyalar uchun chiziqli chiroqlar va LED panellar."),
+        ("Klinika", "Klinika va shifoxona", "Palata va koridorlar uchun daunlayt va panellar, nam xonalar uchun IP44 chiroqlar."),
+        ("Sport", "Sport maydoni va zal", "Maydon va kortlar uchun projektorlar, sport zali uchun haybey chiroqlar."),
+        ("Ko‘cha", "Ko‘cha, hovli va avtoturargoh", "Ko‘cha va bog‘ chiroqlari, projektorlar va IP65 chiroqlar."),
+    ]},
+    "en": {"title": "From the office to the stadium: light for every site",
+           "hint": "Scroll down: the applications open one by one.", "lead": "The photos show LEDVANCE projects.",
+           "more": "See the products", "items": [
+        ("Office", "Office and business centre", "LED panels, downlights and linear luminaires for desks, corridors and reception."),
+        ("Warehouse", "Warehouse and factory", "High-bays for tall ceilings, IP65 luminaires for damp and dusty rooms."),
+        ("Shop", "Shop and showroom", "Spotlights and downlights for the window and the sales floor."),
+        ("School", "School and university", "Linear luminaires and LED panels for classrooms and lecture halls."),
+        ("Clinic", "Clinic and hospital", "Downlights and panels for wards and corridors, IP44 luminaires for damp rooms."),
+        ("Sport", "Sports ground and hall", "Floodlights for pitches and courts, high-bays for the gym."),
+        ("Street", "Street, yard and car park", "Street and garden luminaires, floodlights and IP65 luminaires."),
+    ]},
+}
+
+
+def apps(lang, products):
+    t, h = AP[lang], H[lang]
+    by_id = {p["id"]: p for p in products}
+    n = len(AP_ART)
+    pills, slides = [], []
+    for i, ((pill, head, text), (key, svg, main, flo, pid)) in enumerate(zip(t["items"], AP_ART)):
+        ic = (f'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
+              f'stroke-linejoin="round" aria-hidden="true">{svg}</svg>')
+        cur = ' aria-selected="true"' if i == 0 else ' aria-selected="false"'
+        pills.append(f'<button type="button" role="tab" class="ap-pill" data-i="{i + 1}" aria-controls="ap-{key}"{cur}>{ic}<span>{esc(pill)}</span></button>')
+        prod = ""
+        p = by_id.get(pid)
+        if p and p["images"]:
+            name = S.title_of(p, lang)
+            price = (f'{p["price"]:,}'.replace(",", " ") + " " + S.T[lang]["sum"]) if p.get("price") else h["askPrice"]
+            prod = (f'<a class="ap-prod" href="/shop/{lang}/p/{S.slug_of(p)}.html"><img src="{esc(S.img_url(p, "thumb"))}" alt="" '
+                    f'width="96" height="96" loading="lazy" decoding="async"><span><b>{esc(name)}</b><small>{esc(price)}</small></span></a>')
+        slides.append(
+            f'<article class="ap-s" id="ap-{key}" data-i="{i + 1}" role="tabpanel" aria-label="{esc(head)}">'
+            f'<div class="ap-stage"><span class="ap-ring" aria-hidden="true"></span>'
+            f'<figure class="ap-main"><img src="/assets/apps/{main}.webp?v=1" alt="{esc(head)}" width="1200" height="900" loading="lazy" decoding="async"></figure>'
+            f'<figure class="ap-float" aria-hidden="true"><img src="/assets/apps/{flo}-s.webp?v=1" alt="" width="600" height="450" loading="lazy" decoding="async"></figure>'
+            f'{prod}</div>'
+            f'<div class="ap-copy"><h3>{esc(head)}</h3><p>{esc(text)}</p>'
+            f'<a class="ap-link" href="/shop/{lang}/led.html">{esc(t["more"])} {icon("arrow", "si")}</a></div></article>')
+    return (f'<section class="ap" id="qollanish" data-step="1" style="--n:{n}" aria-labelledby="ap-t">'
+            f'<div class="ap-pin"><span class="ap-disc" aria-hidden="true"></span>'
+            f'<div class="o-wrap ap-head"><h2 class="ap-title" id="ap-t">{esc(t["title"])}</h2><p class="ap-lead"><span class="ap-hint">{esc(t["hint"])} </span>{esc(t["lead"])}</p></div>'
+            f'<div class="o-wrap ap-grid"><div class="ap-pills" role="tablist" aria-label="{esc(t["title"])}">{"".join(pills)}</div>'
+            f'<div class="ap-slides">{"".join(slides)}</div></div></div></section>')
 
 
 # ---------------------------------------------------------------- calculator: luminaires as in the earlier page, linked to shop products
@@ -519,6 +603,7 @@ def page(lang, products, counts, lead_cfg):
 <main id="main">
 {hero}
 <div class="o-wrap"><nav class="o-tiles" aria-label="{esc(h_["popAll"])}">{tiles}</nav></div>
+{apps(lang, products)}
 <section class="o-sec"><div class="o-wrap">
 <div class="o-sechead" data-reveal><div><h2 class="o-h2">{esc(h_["popTitle"])}</h2><p class="o-lead">{esc(h_["popLead"])}</p></div><a class="o-more" href="{ombor.shop_url(lang)}">{esc(h_["popAll"])} →</a></div>
 <div class="o-grid">{shelf}</div></div></section>
