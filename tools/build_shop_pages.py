@@ -27,7 +27,7 @@ API = "https://cloud.osticlinks.uz/api/v1/public"
 DIST, SITE, LANGS, esc = B.DIST, B.SITE, B.LANGS, B.esc
 OUT = DIST / "shop"
 TODAY = __import__("datetime").date.today().isoformat()
-TEL = "+998880669722"
+TEL = "+998980078824"
 
 SECTIONS = ["led", "tica", "chillers", "simon", "interra"]
 T = {
