@@ -175,7 +175,7 @@ SLIDES = {
 # Hero facts row and the one request form (specification or a call back). Facts only: status from the certificates,
 # prices as the shop shows them, the showroom's address and hours.
 ASK = {
-    "ru": {"facts": [("check", "Официальный дилер TICA, OSRAM / LEDVANCE и SIMON, партнёр SALTO"), ("box", "Цены шоурума с НДС прямо на сайте"),
+    "ru": {"facts": [("check", "Официальный дилер TICA, OSRAM / LEDVANCE и SIMON, партнёр SALTO"),
                      ("pin", "Шоурум: ул. Нурафшон, 51 · Пн–Сб 9:00–18:00")],
            "title": "Пришлите спецификацию или задачу — посчитаем цену",
            "lead": "Для проектировщиков, подрядчиков и закупщиков. Нет файла — оставьте имя и телефон, менеджер перезвонит и уточнит задачу.",
@@ -183,7 +183,7 @@ ASK = {
                      ("Считаем", "Подбираем позиции по складу и каталогам брендов и считаем цену."),
                      ("Получаете КП", "Коммерческое предложение; поставку подстраиваем под график монтажа.")],
            "file": "Файл спецификации — если есть", "ways": "Или напишите и позвоните сами", "calcTabs": ["Свет", "Охлаждение"]},
-    "uz": {"facts": [("check", "TICA, OSRAM / LEDVANCE va SIMON rasmiy dileri, SALTO hamkori"), ("box", "Shourum narxlari QQS bilan, to‘g‘ridan-to‘g‘ri saytda"),
+    "uz": {"facts": [("check", "TICA, OSRAM / LEDVANCE va SIMON rasmiy dileri, SALTO hamkori"),
                      ("pin", "Shourum: Nurafshon ko‘chasi, 51 · Du–Sha 9:00–18:00")],
            "title": "Spetsifikatsiya yoki vazifani yuboring — narxini hisoblaymiz",
            "lead": "Loyihachilar, pudratchilar va xaridorlar uchun. Fayl bo‘lmasa, ism va telefonni qoldiring — menejer qo‘ng‘iroq qilib, vazifani aniqlashtiradi.",
@@ -191,7 +191,7 @@ ASK = {
                      ("Hisoblaymiz", "Pozitsiyalarni ombor va brend kataloglaridan tanlab, narxini hisoblaymiz."),
                      ("Taklif olasiz", "Tijorat taklifi; yetkazib berishni montaj jadvalingizga moslaymiz.")],
            "file": "Spetsifikatsiya fayli — bo‘lsa", "ways": "Yoki o‘zingiz yozing va qo‘ng‘iroq qiling", "calcTabs": ["Yorug‘lik", "Sovutish"]},
-    "en": {"facts": [("check", "Official dealer of TICA, OSRAM / LEDVANCE and SIMON, SALTO partner"), ("box", "Showroom prices with VAT, right on the site"),
+    "en": {"facts": [("check", "Official dealer of TICA, OSRAM / LEDVANCE and SIMON, SALTO partner"),
                      ("pin", "Showroom: 51 Nurafshon St · Mon–Sat 9:00–18:00")],
            "title": "Send a specification or a task — we price it",
            "lead": "For designers, contractors and buyers. No file? Leave your name and phone, and a manager calls back to clarify the task.",
