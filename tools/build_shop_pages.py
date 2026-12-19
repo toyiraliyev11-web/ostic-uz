@@ -19,6 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_brand_pages as B  # noqa: E402
+import ombor  # noqa: E402
 from shop_naming import NAMING, nice, slug_text  # noqa: E402
 from shop_image_fit import fit_for  # noqa: E402
 
@@ -31,6 +32,17 @@ TEL = "+998880669722"
 SECTIONS = ["led", "tica", "chillers", "simon", "interra"]
 T = {
     "ru": {
+        "tSpecs": "Характеристики", "tAbout": "Описание", "tDocs": "Документы", "tDelivery": "Доставка и оплата",
+        "delivery": ["После заказа менеджер OSTIC перезванивает в рабочее время и подтверждает цену, наличие и срок.",
+                     "Стоимость доставки зависит от объёма и адреса: её называем вместе с подтверждением заказа.",
+                     "Способ оплаты и документы для юрлица менеджер согласует при подтверждении заказа.",
+                     "Шоурум: Ташкент, ул. Нурафшон, 51 · Пн–Сб 09:00–18:00."],
+        "quickTitle": "Заказ в один клик", "quickHint": "Оставьте телефон: менеджер перезвонит и оформит заказ.", "quickSend": "Заказать",
+        "quickDone": "Заказ принят. Менеджер позвонит в рабочее время.", "quickComment": "Заказ в один клик", "phone": "Телефон",
+        "needPhoneQ": "Введите номер телефона: по нему менеджер подтвердит заказ.", "failed": "Не отправилось: нет связи с сервером. Попробуйте через минуту или позвоните.",
+        "needTitle": "Не нашли нужный товар?", "needText": "Напишите артикул или что нужно: если этого нет на складе, привезём под заказ.",
+        "needPh": "Например: Simon 82, белая розетка, 20 шт.", "needSend": "Отправить в WhatsApp", "needMsg": "Здравствуйте! Ищу на ostic.uz:",
+        "sticker": "сум", "toShop": "Весь магазин",
         "shop": "Магазин", "home": "OSTIC", "sum": "сум", "priceNote": "цена шоурума с НДС", "onRequest": "Цена по запросу",
         "inStock": "В наличии", "stockN": "На складе {n} {u}", "onOrder": "Под заказ", "add": "Добавить в корзину",
         "call": "Позвонить", "brand": "Бренд", "series": "Серия", "category": "Категория", "code": "Артикул", "unit": "Единица", "type": "Тип", "model": "Обозначение",
@@ -54,6 +66,17 @@ T = {
         "request": "Запросить подбор чиллера",
     },
     "uz": {
+        "tSpecs": "Xususiyatlar", "tAbout": "Tavsif", "tDocs": "Hujjatlar", "tDelivery": "Yetkazish va to'lov",
+        "delivery": ["Buyurtmadan keyin OSTIC menejeri ish vaqtida qo'ng'iroq qilib, narx, mavjudlik va muddatni tasdiqlaydi.",
+                     "Yetkazish narxi hajm va manzilga bog'liq: uni buyurtmani tasdiqlashda aytamiz.",
+                     "To'lov usuli va yuridik shaxs uchun hujjatlarni menejer buyurtmani tasdiqlashda kelishadi.",
+                     "Shourum: Toshkent, Nurafshon ko'chasi, 51 · Du–Sha 09:00–18:00."],
+        "quickTitle": "Bir klikda buyurtma", "quickHint": "Telefon raqamingizni qoldiring: menejer qo'ng'iroq qilib, buyurtmani rasmiylashtiradi.", "quickSend": "Buyurtma berish",
+        "quickDone": "Buyurtma qabul qilindi. Menejer ish vaqtida qo'ng'iroq qiladi.", "quickComment": "Bir klikda buyurtma", "phone": "Telefon",
+        "needPhoneQ": "Telefon raqamini yozing: menejer shu raqam orqali buyurtmani tasdiqlaydi.", "failed": "Yuborilmadi: server bilan aloqa yo'q. Bir daqiqadan so'ng urinib ko'ring yoki qo'ng'iroq qiling.",
+        "needTitle": "Kerakli mahsulot topilmadimi?", "needText": "Artikul yoki nima kerakligini yozing: omborda bo'lmasa, buyurtma asosida olib kelamiz.",
+        "needPh": "Masalan: Simon 82, oq rozetka, 20 dona", "needSend": "WhatsApp'ga yuborish", "needMsg": "Assalomu alaykum! ostic.uz saytida qidiryapman:",
+        "sticker": "so'm", "toShop": "Butun do'kon",
         "shop": "Do'kon", "home": "OSTIC", "sum": "so'm", "priceNote": "shourum narxi, QQS bilan", "onRequest": "Narxi so'rov bo'yicha",
         "inStock": "Omborda bor", "stockN": "Omborda {n} {u}", "onOrder": "Buyurtma asosida", "add": "Savatga qo'shish",
         "call": "Qo'ng'iroq qilish", "brand": "Brend", "series": "Seriya", "category": "Kategoriya", "code": "Artikul", "unit": "O'lchov", "type": "Turi", "model": "Belgilanishi",
@@ -77,6 +100,17 @@ T = {
         "request": "Chiller tanlashni so'rash",
     },
     "en": {
+        "tSpecs": "Specifications", "tAbout": "Description", "tDocs": "Documents", "tDelivery": "Delivery and payment",
+        "delivery": ["After you order, an OSTIC manager calls back during working hours to confirm the price, availability and lead time.",
+                     "Delivery cost depends on volume and address: we give it when we confirm the order.",
+                     "The manager agrees the payment method and company paperwork when confirming the order.",
+                     "Showroom: 51 Nurafshon St, Tashkent · Mon–Sat 09:00–18:00."],
+        "quickTitle": "One-click order", "quickHint": "Leave your phone number: a manager calls back and places the order.", "quickSend": "Order",
+        "quickDone": "Order received. A manager calls you during working hours.", "quickComment": "One-click order", "phone": "Phone",
+        "needPhoneQ": "Enter a phone number: a manager calls it to confirm the order.", "failed": "Not sent: the server could not be reached. Try again in a minute or call us.",
+        "needTitle": "Can't find what you need?", "needText": "Write the article or what you need: if it is not in stock, we bring it in to order.",
+        "needPh": "For example: Simon 82, white socket, 20 pcs", "needSend": "Send via WhatsApp", "needMsg": "Hello! I am looking on ostic.uz for:",
+        "sticker": "UZS", "toShop": "Whole shop",
         "shop": "Shop", "home": "OSTIC", "sum": "UZS", "priceNote": "showroom price, VAT included", "onRequest": "Price on request",
         "inStock": "In stock", "stockN": "{n} {u} in stock", "onOrder": "Made to order", "add": "Add to cart",
         "call": "Call", "brand": "Brand", "series": "Series", "category": "Category", "code": "Article", "unit": "Unit", "type": "Type", "model": "Designation",
@@ -104,34 +138,87 @@ CHILLER_SERIES = ["TASFV", "TCA-XH / TCAV", "TASF / TASD", "TWSF / TWCF"]
 CYR = dict(zip("абвгдеёжзийклмнопрстуфхцчшщъыьэюяўқғҳ", "a b v g d e yo zh z i y k l m n o p r s t u f kh ts ch sh sch  y  e yu ya o q g h".split(" ")))
 
 EXTRA_CSS = """
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin:18px 0}
-.pc{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit}
-.pc img,.pc .ph{width:100%;aspect-ratio:1/1;object-fit:contain;background:#f3f1ec;display:block}
-.pc .ph{display:grid;place-items:center;font:800 26px/1 Manrope,system-ui,sans-serif;color:rgba(15,34,51,.25)}
-.pc div{padding:10px 12px 12px}.pc b{display:block;font-size:14px;line-height:1.35}.pc small{display:block;color:var(--mute);margin-top:4px}
-.pc .pr{font-weight:800;margin-top:6px}.pc:hover b{text-decoration:underline}
-.prod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
-.prod .pic{background:#f3f1ec;border-radius:16px;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden}
+main .wrap{max-width:var(--wrap)}
+.sec-head{background:var(--blue);color:#fff;margin:-30px 0 26px;padding:24px 0 28px;position:relative;overflow:hidden}
+.sec-head::after{content:"";position:absolute;right:-120px;top:-150px;width:380px;height:380px;border-radius:50%;background:var(--sun)}
+.sec-head .wrap{position:relative;z-index:1}
+.sec-head h1{color:#fff;max-width:20ch}.sec-head .lead{color:rgba(255,255,255,.88)}
+.sec-head .crumbs,.sec-head .crumbs a{color:rgba(255,255,255,.85)}
+.secnav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.secnav a{background:rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:7px 14px;text-decoration:none;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:7px;transition:background .15s}
+.secnav .si{width:17px;height:17px;flex:none}
+.secnav a:hover .si{animation:o-wig .4s ease}
+@keyframes o-wig{50%{transform:rotate(-14deg) scale(1.15)}}
+.secnav a:hover{background:rgba(255,255,255,.28);color:#fff}
+.secnav a[aria-current]{background:#fff;color:var(--deep)}
+.secnav.light a{background:var(--pale);color:var(--deep)}.secnav.light a[aria-current]{background:var(--deep);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:18px 0}
+.pc{display:flex;flex-direction:column;background:var(--pale);border-radius:var(--r-l);padding:10px;text-decoration:none;color:inherit;position:relative;transition:transform .18s}
+.pc:hover{transform:translateY(-3px)}
+.pc img,.pc .ph{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff;border-radius:var(--r-m);display:block;padding:8px}
+.pc .ph{display:grid;place-items:center;font:800 28px/1 var(--disp);color:#c9d6ea}
+.pc div{padding:10px 4px 4px;display:flex;flex-direction:column;gap:4px;flex:1}.pc b{font-size:15px;font-weight:600;line-height:1.35}
+.pc small{display:block;color:var(--mute);font-size:13px}
+.pc .pr{align-self:flex-start;margin-top:auto;font:800 clamp(13px,3.6vw,15px)/1.1 var(--disp);background:var(--sun);border-radius:10px;padding:6px 9px;white-space:nowrap}
+.pc .pr.ask{white-space:normal}
+.pc .pr.ask{background:none;padding:0;font:600 13px var(--text);color:var(--mute)}
+.pc:hover b{color:var(--blue)}
+.prod{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:start;margin-top:6px}
+.prod .pic{background:var(--pale);border-radius:var(--r-xl);aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden}
 .prod .pic img{width:100%;height:100%;object-fit:contain}
-.price{font:800 28px/1.2 Manrope,system-ui,sans-serif;margin:10px 0 2px}.price small{display:block;font:600 13px/1.4 Manrope,system-ui,sans-serif;color:var(--mute)}
-.stock{font-weight:700;color:#1F7A4D}.stock.out{color:#8A5A00}
-dl.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:16px 0}dl.facts dt{color:var(--mute)}dl.facts dd{margin:0;font-weight:600}
-.secnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.secnav a{border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none;font-weight:600;font-size:14px}
-.secnav a[aria-current]{background:var(--navy);color:#fff;border-color:var(--navy)}
-.gal{min-width:0}.gal-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:16px;background:#f3f1ec}
+.chip{display:inline-block;background:var(--pale);color:var(--blue);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;margin:0 0 12px}
+.prod h1{font-size:clamp(26px,3.4vw,38px)}
+.pricebox{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:14px 0 4px}
+.price{position:relative;font:800 clamp(24px,3vw,32px)/1 var(--disp);background:var(--sun);border-radius:18px;padding:14px 18px;margin:0;transform:rotate(-1.5deg)}
+.price small{display:block;font:600 12px/1.3 var(--text);margin-top:6px;transform:none}
+.price.ask{background:var(--pale);font:700 18px var(--text);transform:none}
+.stock{font-weight:700;color:var(--ok);display:flex;align-items:center;gap:8px;margin:0}.stock::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.stock.out{color:#8A5A00}
+.prod .cta .o-btn{padding:15px 24px}
+.quick{margin-top:16px;background:var(--pale);border-radius:var(--r-l);padding:16px}
+.quick b{display:block;font-weight:700}.quick p{margin:4px 0 10px;font-size:14px;color:var(--mute)}
+.quick .q-row{display:grid;grid-template-columns:1fr auto;gap:8px}
+.quick input{border:2px solid transparent;border-radius:999px;padding:12px 16px;font-size:16px;background:#fff;min-width:0;color:var(--deep)}
+.quick input:focus{outline:none;border-color:var(--blue)}.quick input[aria-invalid="true"]{border-color:var(--err)}
+.quick button{border:0;border-radius:999px;background:var(--deep);color:#fff;font-weight:700;padding:0 18px;cursor:pointer}
+.quick button:hover{background:var(--blue)}.quick button[disabled]{opacity:.6}
+.quick .q-err{color:var(--err);font-size:13px;font-weight:600;margin:6px 0 0}
+.quick.ok{background:var(--t3)}
+dl.facts{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0 0 18px;font-size:15px}dl.facts dt{color:var(--mute)}dl.facts dd{margin:0;font-weight:600}
+.gal{min-width:0}.gal-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:var(--r-xl);background:var(--pale)}
 .gal-track::-webkit-scrollbar{display:none}.gal-track figure{flex:0 0 100%;margin:0;aspect-ratio:1/1;scroll-snap-align:center;display:grid;place-items:center}
-.gal-track img{width:100%;height:100%;object-fit:contain}
-.gal-th{display:flex;gap:8px;margin-top:10px;overflow-x:auto}.gal-th button{flex:0 0 64px;height:64px;padding:0;border:2px solid transparent;border-radius:10px;background:#f3f1ec;cursor:pointer;overflow:hidden}
-.gal-th button[aria-current]{border-color:var(--navy)}.gal-th img{width:100%;height:100%;object-fit:contain}
-.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
-.trust div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}.trust b{display:block;font-size:14px}.trust span{font-size:13px;color:var(--mute)}
-table.spec{width:100%;border-collapse:collapse;margin:8px 0 6px;font-size:15px}table.spec th,table.spec td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-table.spec th{width:46%;font-weight:600;color:var(--mute)}table.spec tr:nth-child(odd){background:rgba(15,34,51,.03)}
-.src{font-size:13px;color:var(--mute)}.docs{list-style:none;padding:0;margin:8px 0}.docs li{margin:6px 0}.docs a{font-weight:600}
-.info{max-width:860px}.buybar{display:none}
-@media (max-width:720px){.prod{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.buybar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(15,34,51,.08)}
-.buybar b{font:800 17px/1.2 Manrope,system-ui,sans-serif}.buybar .btn{padding:12px 16px}body.has-bar{padding-bottom:76px}}
+.gal-track img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.gal-th{display:flex;gap:8px;margin-top:10px;overflow-x:auto}.gal-th button{flex:0 0 66px;height:66px;padding:0;border:2px solid transparent;border-radius:14px;background:var(--pale);cursor:pointer;overflow:hidden}
+.gal-th button[aria-current]{border-color:var(--blue)}.gal-th img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0 0}
+.trust div{border-radius:var(--r-m);padding:12px 14px;background:var(--t2)}.trust div:nth-child(2){background:var(--t3)}.trust div:nth-child(3){background:var(--t1)}.trust div:nth-child(4){background:var(--t5)}
+.trust b{display:block;font-size:14px}.trust span{font-size:13px;color:#33415e}
+.tabs{margin:44px 0 0}
+.tablist{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin-bottom:20px}
+.tablist button{border:0;background:none;padding:12px 16px;font:700 16px var(--text);color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tablist button[aria-selected="true"]{color:var(--deep);border-color:var(--sun)}
+.tablist button:hover{color:var(--deep)}
+.tabs .panel{max-width:900px}
+.tabs .panel > h2{font-size:22px;margin:28px 0 10px}
+.js .tabs .panel > h2.tabh{position:absolute;left:-9999px}
+table.spec{width:100%;border-collapse:collapse;margin:0 0 6px;font-size:15px;background:#fff}table.spec th,table.spec td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.spec th{width:46%;font-weight:600;color:var(--mute)}table.spec tr:nth-child(odd){background:var(--pale)}
+.src{font-size:13px;color:var(--mute)}.docs{list-style:none;padding:0;margin:8px 0;display:grid;gap:8px}
+.docs li{background:var(--pale);border-radius:var(--r-m);padding:12px 14px}.docs a{font-weight:700}
+ul.deliv{padding:0;list-style:none;display:grid;gap:10px}ul.deliv li{background:var(--pale);border-radius:var(--r-m);padding:12px 16px;font-size:16px}
+.need{margin:48px 0 8px;background:var(--t1);border-radius:var(--r-xl);padding:26px;display:grid;grid-template-columns:1fr 1.3fr;gap:24px;align-items:center}
+.need h2{margin:0;font-size:clamp(21px,2.4vw,28px)}.need p{margin:8px 0 0;color:#4a3a12;font-size:16px}
+.need form{display:grid;grid-template-columns:1fr 200px;gap:10px}
+.need input{border:0;border-radius:14px;padding:14px;font-size:16px;background:#fff;color:var(--deep);min-width:0}
+.need .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
+.series{grid-template-columns:96px 1fr}
+.buybar{display:none}
+@media (max-width:860px){.prod{grid-template-columns:1fr;gap:20px}.need{grid-template-columns:1fr;padding:20px}.need form{grid-template-columns:1fr}}
+@media (max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pc{padding:7px;border-radius:16px}.pc b{font-size:14px}
+.sec-head{margin-top:-30px;padding:18px 0 22px}.sec-head::after{width:240px;height:240px;right:-120px;top:-120px}
+.tablist{flex-wrap:nowrap;overflow-x:auto}.tablist button{white-space:nowrap;padding:10px 12px;font-size:15px}
+.buybar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:95;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -8px 24px rgba(3,17,58,.12)}
+.buybar b{font:800 17px/1.2 var(--disp)}body.has-bar{padding-bottom:76px}}
 """
 
 
@@ -233,16 +320,16 @@ def page_head(lang, title, desc, path, alternates, jsonld, image=None):
     return h.replace("</style>", EXTRA_CSS + "</style>", 1)
 
 
-def secnav(lang, current):
-    links = [f'<a href="/shop/?lang={lang}">{esc(T[lang]["all"])}</a>']
+def secnav(lang, current, light=False):
+    links = [f'<a href="/shop/?lang={lang}">{ombor.icon("box", "si")}<span>{esc(T[lang]["all"])}</span></a>']
     for s in SECTIONS:
         cur = ' aria-current="page"' if s == current else ""
-        links.append(f'<a href="/shop/{lang}/{s}.html"{cur}>{esc(T[lang]["sec"][s][1])}</a>')
-    return f'<nav class="secnav" aria-label="{esc(T[lang]["shop"])}">{"".join(links)}</nav>'
+        links.append(f'<a href="/shop/{lang}/{s}.html"{cur}>{ombor.icon(ombor.SEC_ICON[s], "si")}<span>{esc(T[lang]["sec"][s][1])}</span></a>')
+    return f'<nav class="secnav{" light" if light else ""}" aria-label="{esc(T[lang]["shop"])}">{"".join(links)}</nav>'
 
 
 def crumbs(lang, *parts):
-    items = [f'<a href="{SITE}/?lang={lang}">OSTIC</a>', f'<a href="/shop/?lang={lang}">{esc(T[lang]["shop"])}</a>']
+    items = [f'<a href="{ombor.HOME[lang]}">OSTIC</a>', f'<a href="{ombor.shop_url(lang)}">{esc(T[lang]["shop"])}</a>']
     items += [f'<a href="{href}">{esc(name)}</a>' if href else esc(name) for name, href in parts]
     return f'<p class="crumbs">{" › ".join(items)}</p>'
 
@@ -250,10 +337,10 @@ def crumbs(lang, *parts):
 def card(p, lang):
     name = title_of(p, lang)
     pic = f'<img src="{esc(img_url(p, "thumb"))}" alt="{esc(name)}" width="320" height="320" loading="lazy" decoding="async">' if p["images"] else f'<span class="ph" aria-hidden="true">{esc(p["brand"][:2].upper())}</span>'
-    price = money(p["price"], lang) if p.get("price") else T[lang]["onRequest"]
-    return (f'<a class="pc" href="/shop/{lang}/p/{slug_of(p)}.html">{pic}<div><b>{esc(name)}</b>'
-            f'<small>{esc(p["brand"])} · {esc(group_of(p, lang))}</small>'
-            f'<span class="pr">{esc(price)}</span><small>{esc(stock_text(p, lang))}</small></div></a>')
+    price = (f'<span class="pr">{esc(money(p["price"], lang))}</span>' if p.get("price")
+             else f'<span class="pr ask">{esc(T[lang]["onRequest"])}</span>')
+    return (f'<a class="pc" data-reveal href="/shop/{lang}/p/{slug_of(p)}.html">{pic}<div><small>{esc(p["brand"])} · {esc(group_of(p, lang))}</small>'
+            f'<b>{esc(name)}</b><small>{esc(stock_text(p, lang))}</small>{price}</div></a>')
 
 
 LIVE_JS = """<script>
@@ -286,30 +373,78 @@ def gallery_html(pics, name, lang):
     return f'<div class="gal"><div class="gal-track">{"".join(figs)}</div>{th}</div>'
 
 
-def info_section(info, lang):
-    """Description, specifications and documents from the manufacturer (tools/product_info.json); empty without data."""
+def info_tabs(info, lang, facts_html, p):
+    """Tabs: specifications (the facts and the manufacturer's table), description, documents, delivery and payment.
+    Without a script every panel shows, one after another, each with its heading."""
     u = T[lang]
-    parts = []
-    about = tr(info.get("summary"), lang)
-    if about:
-        parts.append(f'<h2>{esc(u["about"])}</h2><p>{esc(about)}</p>')
+    tabs = []
+    specs = facts_html
     if info.get("specs"):
         rows = "".join(f'<tr><th>{esc(tr(r["label"], lang))}</th><td>{esc(tr(r["value"], lang))}</td></tr>' for r in info["specs"])
-        parts.append(f'<h2>{esc(u["specs"])}</h2><table class="spec">{rows}</table>')
+        specs += f'<table class="spec">{rows}</table>'
     src = info.get("source")
-    if src and parts:
+    note = ""
+    if src and (info.get("specs") or info.get("summary")):
         if info.get("level") == "series":
-            parts.append(f'<p class="src">{esc(u["srcSeries"].format(s=tr(info.get("series_name"), lang) or ""))}</p>')
+            note += f'<p class="src">{esc(u["srcSeries"].format(s=tr(info.get("series_name"), lang) or ""))}</p>'
         elif info.get("level") == "designation":
-            parts.append(f'<p class="src">{esc(u["srcDesig"])}</p>')
+            note += f'<p class="src">{esc(u["srcDesig"])}</p>'
         title = esc(tr(src.get("title"), lang))
         link = f'<a href="{esc(src["url"])}" rel="nofollow noopener" target="_blank">{title}</a>' if src.get("url") else title
-        parts.append(f'<p class="src">{u["src"].format(s=link)}</p>')
+        note += f'<p class="src">{u["src"].format(s=link)}</p>'
+    tabs.append(("specs", u["tSpecs"], specs + note))
+    about = tr(info.get("summary"), lang)
+    if about:
+        tabs.append(("about", u["tAbout"], f"<p>{esc(about)}</p>"))
     if info.get("docs"):
         items = "".join(f'<li><a href="{esc(d["url"])}" rel="nofollow noopener" target="_blank">{esc(tr(d["title"], lang))}</a>'
                         + (f' · PDF, {d["mb"]} MB' if d.get("mb") else "") + "</li>" for d in info["docs"])
-        parts.append(f'<h2>{esc(u["docs"])}</h2><ul class="docs">{items}</ul>')
-    return f'<section class="info">{"".join(parts)}</section>' if parts else ""
+        tabs.append(("docs", u["tDocs"], f'<ul class="docs">{items}</ul>'))
+    deliv = "".join(f"<li>{esc(x)}</li>" for x in u["delivery"])
+    tabs.append(("delivery", u["tDelivery"], f'<p>{esc(u["orderText"])}</p><ul class="deliv">{deliv}</ul>'))
+    btns = "".join(f'<button type="button" role="tab" id="tab-{k}" aria-controls="pn-{k}" aria-selected="{str(i == 0).lower()}"'
+                   f'{"" if i == 0 else " tabindex=\"-1\""}>{esc(label)}</button>' for i, (k, label, _) in enumerate(tabs))
+    panels = "".join(f'<section class="panel" role="tabpanel" id="pn-{k}" aria-labelledby="tab-{k}"><h2 class="tabh">{esc(label)}</h2>{body}</section>'
+                     for k, label, body in tabs)
+    return f'<div class="tabs"><div class="tablist" role="tablist">{btns}</div>{panels}</div>'
+
+
+def quick_html(lang):
+    u = T[lang]
+    return (f'<form class="quick" id="quick" novalidate><b>{esc(u["quickTitle"])}</b><p>{esc(u["quickHint"])}</p>'
+            f'<div class="q-row"><input type="tel" autocomplete="tel" value="+998 " aria-label="{esc(u["phone"])}">'
+            f'<button type="submit">{esc(u["quickSend"])}</button></div><p class="q-err" role="alert"></p></form>')
+
+
+def need_html(lang):
+    u = T[lang]
+    return (f'<section class="need" aria-labelledby="needT"><div><h2 id="needT">{esc(u["needTitle"])}</h2><p>{esc(u["needText"])}</p></div>'
+            f'<form id="needForm" data-msg="{esc(u["needMsg"])}" data-phone="{esc(u["phone"])}" novalidate>'
+            f'<input id="needWhat" autocomplete="off" placeholder="{esc(u["needPh"])}" aria-label="{esc(u["needTitle"])}">'
+            f'<input id="needPhone" type="tel" autocomplete="tel" value="+998 " aria-label="{esc(u["phone"])}">'
+            f'<div class="acts"><button class="o-btn" type="submit">{esc(u["needSend"])}</button>'
+            f'<a class="o-btn line" href="https://t.me/OSTIC_uz" target="_blank" rel="noopener">Telegram</a>'
+            f'<a class="o-btn line" href="tel:+998980078824">+998 98 007 88 24</a></div></form></section>')
+
+
+PAGE_JS = """<script>
+document.documentElement.classList.add('js');
+(function(){var tl=document.querySelector('.tablist');if(tl){var bs=[].slice.call(tl.querySelectorAll('[role=tab]'));
+function pick(b,focus){bs.forEach(function(x){var on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});if(focus)b.focus();}
+bs.forEach(function(b,i){b.addEventListener('click',function(){pick(b);});b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();pick(bs[(i+d+bs.length)%%bs.length],true);}});});
+pick(bs[0]);}
+var q=document.getElementById('quick');if(q){q.addEventListener('submit',function(e){e.preventDefault();var inp=q.querySelector('input'),btn=q.querySelector('button'),err=q.querySelector('.q-err'),ph=inp.value.trim();
+if((ph.match(/\\d/g)||[]).length<9){inp.setAttribute('aria-invalid','true');err.textContent=q.getAttribute('data-need');inp.focus();return;}
+inp.removeAttribute('aria-invalid');btn.disabled=true;err.textContent='';
+fetch('%s/orders',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({phone:ph,comment:q.getAttribute('data-comment'),lang:document.documentElement.lang,website:'',items:[{product_id:document.body.getAttribute('data-id'),qty:1}]})})
+.then(function(r){return r.json().catch(function(){return {};}).then(function(b){return {s:r.status,b:b};});})
+.then(function(r){btn.disabled=false;if(r.s===201||(r.b&&r.b.duplicate)){q.className='quick ok';q.innerHTML='<b role=status></b>';q.firstChild.textContent=q.getAttribute('data-done');return;}err.textContent=q.getAttribute('data-fail');})
+.catch(function(){btn.disabled=false;err.textContent=q.getAttribute('data-fail');});});}
+var n=document.getElementById('needForm');if(n){n.addEventListener('submit',function(e){e.preventDefault();var w=document.getElementById('needWhat'),ph=document.getElementById('needPhone').value.trim();
+if(!w.value.trim()){w.focus();return;}var t=n.getAttribute('data-msg')+'\\n'+w.value.trim()+((ph.match(/\\d/g)||[]).length>=9?'\\n'+n.getAttribute('data-phone')+': '+ph:'');
+window.open('https://wa.me/998980078824?text='+encodeURIComponent(t),'_blank','noopener');});}
+})();
+</script>""" % API
 
 
 def product_page(p, lang, siblings):
@@ -362,9 +497,9 @@ def product_page(p, lang, siblings):
             {"@type": "ListItem", "position": 3, "name": u["sec"][sec][1], "item": f"{SITE}/shop/{lang}/{sec}.html"},
             {"@type": "ListItem", "position": 4, "name": name, "item": f"{SITE}{path}"}]},
         product_ld]}
-    pic = gallery_html(pics, name, lang) if pics else f'<div class="pic"><span class="ph" style="font:800 48px Manrope;color:rgba(15,34,51,.25)">{esc(p["brand"][:2].upper())}</span></div>'
+    pic = gallery_html(pics, name, lang) if pics else f'<div class="pic"><span class="ph" style="font:800 56px var(--disp);color:#c9d6ea">{esc(p["brand"][:2].upper())}</span></div>'
     price_html = (f'<p class="price" data-live="price" data-sum="{esc(u["sum"])}">{esc(money(p["price"], lang))}<small>{esc(u["priceNote"])}</small></p>'
-                  if p.get("price") else f'<p class="price">{esc(u["onRequest"])}</p>')
+                  if p.get("price") else f'<p class="price ask">{esc(u["onRequest"])}</p>')
     unit_word = u["units"].get((p["unit"] or "dona").lower(), p["unit"])
     stock_html = (f'<p class="stock{"" if p.get("in_stock") else " out"}" data-live="stock" data-in="{esc(u["inStock"])}" '
                   f'data-out="{esc(u["onOrder"])}" data-n="{esc(u["stockN"].format(n="{n}", u=unit_word))}">{esc(stock)}</p>')
@@ -378,27 +513,31 @@ def product_page(p, lang, siblings):
     if p["brand"].lower() in DEALER_BRANDS:
         trust.insert(0, (u["dealer"][0], u["dealer"][1].format(b=DEALER_BRANDS[p["brand"].lower()])))
     trust_html = '<div class="trust">' + "".join(f"<div><b>{esc(a)}</b><span>{esc(b)}</span></div>" for a, b in trust) + "</div>"
-    info_html = info_section(info, lang)
+    tabs_html = info_tabs(info, lang, f'<dl class="facts">{facts}</dl>', p)
+    quick = quick_html(lang).replace('<form class="quick" id="quick" novalidate>',
+                                     f'<form class="quick" id="quick" novalidate data-need="{esc(u["needPhoneQ"])}" data-comment="{esc(u["quickComment"])}" '
+                                     f'data-done="{esc(u["quickDone"])}" data-fail="{esc(u["failed"])}">')
     bar_price = money(p["price"], lang) if p.get("price") else u["onRequest"]
-    buybar = f'<div class="buybar"><b>{esc(bar_price)}</b><a class="btn primary" href="{add}" rel="nofollow">{esc(u["add"])}</a></div>'
+    buybar = f'<div class="buybar"><b>{esc(bar_price)}</b><a class="o-btn sun" href="{add}" rel="nofollow">{esc(u["add"])}</a></div>'
     body = f"""<body class="has-bar" data-id="{esc(p['id'])}">
-<main><div class="wrap">
+{ombor.header(lang, "shop", alternates)}
+<main id="main"><div class="wrap">
 {crumbs(lang, (u["sec"][sec][1], f"/shop/{lang}/{sec}.html"), (name, None))}
-{secnav(lang, sec)}
 <div class="prod">{pic}<div>
-<p class="k">{esc(p["brand"])} · {esc(group_of(p, lang))}</p><h1>{esc(name)}</h1>
-{price_html}{stock_html}
-<div class="cta"><a class="btn primary" href="{add}" rel="nofollow">{esc(u["add"])}</a><a class="btn" href="tel:{TEL}">{esc(u["call"])}: {B.PHONES.split(" · ")[0]}</a></div>
+<p class="chip">{esc(p["brand"])} · {esc(group_of(p, lang))}</p><h1>{esc(name)}</h1>
+<div class="pricebox">{price_html}{stock_html}</div>
+<div class="cta"><a class="o-btn sun" href="{add}" rel="nofollow">{esc(u["add"])}</a><a class="o-btn line" href="tel:{TEL}">{esc(u["call"])}: {B.PHONES.split(" · ")[0]}</a></div>
+{quick}
 {trust_html}
-<dl class="facts">{facts}</dl>
 </div></div>
-{info_html}
-<h2>{esc(u["order"])}</h2><p>{esc(u["orderText"])}</p>
+{tabs_html}
 {rel_html}
+{need_html(lang)}
+{secnav(lang, sec, light=True)}
 </div></main>
-{B.footer_html(lang)}
+{ombor.footer(lang)}
 {buybar}
-{LIVE_JS}{GALLERY_JS if len(pics) > 1 else ""}
+{LIVE_JS}{GALLERY_JS if len(pics) > 1 else ""}{PAGE_JS}
 </body>
 </html>
 """
@@ -423,7 +562,7 @@ def section_page(lang, sec, products, site_catalog):
                           f'<div><h3>{esc(it["title"][lang])}</h3><span class="meta">TICA · {esc(it["series"])} · {esc(it["meta"])}</span>'
                           f'<p>{esc(it["desc"][lang])}</p><p class="note">{esc(u["onOrder"])}, {esc(u["onRequest"].lower())}</p></div></article>')
         chiller_html = (f'<p>{esc(u["chillerLead"])}</p>{"".join(blocks)}'
-                        f'<div class="cta"><a class="btn primary" href="{SITE}/?lang={lang}#contact">{esc(u["request"])}</a>'
+                        f'<div class="cta"><a class="btn primary" href="{ombor.HOME[lang]}#ariza">{esc(u["request"])}</a>'
                         f'<a class="btn" href="tel:{TEL}">{esc(u["call"])}: {B.PHONES.split(" · ")[0]}</a></div>')
     else:
         for i, p in enumerate(products, 1):
@@ -437,13 +576,17 @@ def section_page(lang, sec, products, site_catalog):
          "mainEntity": {"@type": "ItemList", "numberOfItems": len(items_ld), "itemListElement": items_ld}}]}
     grid = f'<p class="note">{esc(u["count"].format(n=len(products)))}</p><div class="grid">{"".join(card(p, lang) for p in products)}</div>' if products else ""
     body = f"""<body>
-<main><div class="wrap">
+{ombor.header(lang, "shop", alternates)}
+<main id="main"><div class="sec-head"><div class="wrap">
 {crumbs(lang, (h1, None))}
-{secnav(lang, sec)}
 <h1>{esc(h1)}</h1><p class="lead">{esc(lead)}</p>
+{secnav(lang, sec)}
+</div></div><div class="wrap">
 {chiller_html}{grid}
+{need_html(lang)}
 </div></main>
-{B.footer_html(lang)}
+{ombor.footer(lang)}
+{PAGE_JS}
 </body>
 </html>
 """
@@ -510,7 +653,16 @@ def main():
     photos = json.dumps({"v": PHOTO_V, "by": own}, separators=(",", ":"))
     imgfit = json.dumps(fit_for([p for p in products if not p.get("own")], OUT / "img", sorted({n for f in own.values() for n in f})),
                         separators=(",", ":"))
-    for block, data in (("slugs", slugs), ("naming", naming), ("imgfit", imgfit), ("photos", photos)):
+    # The shared header, footer and their translations (tools/ombor.py), so the shop changes with the rest of the site.
+    chrome = json.dumps({l: {"nav": ombor.nav_links(l, "shop"), "foot": ombor.footer_inner(l), "home": ombor.HOME[l]} for l in LANGS},
+                        ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    top = ombor.header("ru", "shop", search_id="q", lang_buttons=True, cart_button_id="openCart").replace(
+        f'<a class="o-skip" href="#main">{ombor.TXT["ru"]["skip"]}</a>', '<a class="o-skip" id="skip" href="#grid">Перейти к товарам</a>')
+    for mark, html_part in (("o-top", top), ("o-foot", ombor.footer("ru"))):
+        text, n = re.subn(f"<!--{mark}-->.*?<!--/{mark}-->", lambda _m: f"<!--{mark}-->{html_part}<!--/{mark}-->", text, flags=re.S)
+        if n != 1:
+            raise SystemExit(f"shop/index.html has no {mark} block")
+    for block, data in (("chrome", chrome), ("slugs", slugs), ("naming", naming), ("imgfit", imgfit), ("photos", photos)):
         text, n = re.subn(f'<script type="application/json" id="{block}">.*?</script>',
                           lambda _m: f'<script type="application/json" id="{block}">{data}</script>', text, flags=re.S)
         if n != 1:

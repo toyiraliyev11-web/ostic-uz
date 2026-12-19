@@ -41,14 +41,8 @@ COMMON = {
 
 
 def nav(lang, section, path_for):
-    links = "".join(
-        f'<a href="/{key}/{lang}/"{" aria-current=\"page\"" if key == section else ""}>{esc(label)}</a>'
-        for key, label in NAV[lang])
-    sw = " · ".join(
-        (f"<strong>{l.upper()}</strong>" if l == lang else f'<a href="{path_for(l)}" hreflang="{l}">{l.upper()}</a>')
-        for l in LANGS)
-    return (f'<header><div class="wrap"><a class="logo" href="{SITE}/?lang={lang}">OSTIC<span>Engineering Solutions</span></a>'
-            f'<nav>{links}<span class="langs">{sw}</span></nav></div></header>')
+    active = {"projects": "projects", "articles": "articles", "catalog": "brands"}.get(section)
+    return B.ombor.header(lang, active, {l: path_for(l) for l in LANGS})
 
 
 def page(lang, section, path_tpl, title, desc, jsonld, inner):
@@ -84,12 +78,8 @@ IMG = {
 ART_IMG = {"choosing-led-lighting": "led-sconces", "fan-coil-types": "fancoil-room",
            "hotel-access-and-room-control": "hotel-corridor"}
 IMG_CSS = (".lhero{margin:22px 0 4px}.lhero img{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover;"
-           "border-radius:18px;background:var(--soft)}"
-           ".hub a.card.has-img{display:grid;grid-template-columns:168px minmax(0,1fr);gap:2px 20px;align-items:center}"
-           ".hub a.card.has-img img{grid-row:span 2;width:168px;height:104px;object-fit:cover;border-radius:12px;background:var(--soft)}"
-           ".hub a.card.has-img h3{align-self:end;margin:0}.hub a.card.has-img p{align-self:start;margin:4px 0 0}"
-           "@media (max-width:560px){.lhero img{aspect-ratio:4/3}.hub a.card.has-img{grid-template-columns:96px minmax(0,1fr);gap:2px 14px}"
-           ".hub a.card.has-img img{width:96px;height:72px}}")
+           "border-radius:24px;background:var(--pale)}"
+           "@media (max-width:560px){.lhero img{aspect-ratio:4/3;border-radius:18px}}")
 
 
 def img_src(name):

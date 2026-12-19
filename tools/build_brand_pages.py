@@ -18,6 +18,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ombor  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 SITE = "https://ostic.uz"
@@ -167,26 +170,50 @@ def load_seo_blocks():
 
 
 def base_css():
-    s = (DIST / "about.html").read_text(encoding="utf-8")
-    css = re.search(r"<style>(.*?)</style>", s, re.S).group(1)
-    extra = """
-.crumbs{font-size:14px;color:var(--mute);margin:0 0 18px}.crumbs a{color:var(--mute)}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 0}
-.btn{display:inline-block;padding:12px 20px;border-radius:999px;font:700 15px/1 Manrope,system-ui,sans-serif;text-decoration:none;border:1px solid var(--navy)}
-.btn.primary{background:var(--navy);color:#fff}
-.series{display:grid;grid-template-columns:96px 1fr;gap:6px 18px;padding:18px 0;border-bottom:1px solid var(--line)}
-.series img{width:96px;height:96px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;grid-row:1 / span 2}
-.series .meta{font:600 12px/1.4 Manrope,system-ui,sans-serif;color:var(--gold);letter-spacing:.06em}
+    """Page styles on top of /assets/ombor.css (the "Ombor" design): the classes the generated pages use."""
+    return """
+main{padding:30px 0 64px}
+main .wrap{max-width:980px;margin:0 auto;padding:0 var(--pad)}
+.crumbs{font-size:14px;color:var(--mute);margin:0 0 16px}.crumbs a{color:var(--mute)}
+.k{display:inline-block;font:700 13px/1 var(--text);color:var(--blue);background:var(--pale);border-radius:999px;padding:7px 12px;margin:0 0 14px}
+h1{font:800 clamp(28px,4.4vw,46px)/1.06 var(--disp);letter-spacing:-.02em;color:var(--deep);margin:0 0 16px;text-wrap:balance}
+h2{font:700 clamp(21px,2.6vw,28px)/1.18 var(--disp);letter-spacing:-.015em;color:var(--deep);margin:44px 0 14px}
+h3{font:700 18px/1.3 var(--text);color:var(--deep);margin:0 0 4px}
+p,li{font-size:17px;line-height:1.65}
+.lead{font-size:19px;color:#33415e;max-width:64ch}
+.note{background:var(--pale);border-radius:var(--r-m);padding:14px 16px;font-size:15px;color:#33415e}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{width:34%;color:var(--mute);font-weight:600}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:999px;font:700 15px/1.1 var(--text);text-decoration:none;
+  background:var(--pale);color:var(--deep);border:0}
+.btn:hover{background:#dfe9f8;color:var(--deep)}
+.btn.primary{background:var(--sun);color:var(--deep)}.btn.primary:hover{background:var(--sun-d)}
+.btn.tg{background:#229ED9;color:#fff}.btn.wa{background:#25D366;color:#073}
+.series{display:grid;grid-template-columns:96px 1fr;gap:6px 18px;padding:16px;margin:0 0 12px;background:var(--pale);border-radius:var(--r-l)}
+.series img{width:96px;height:96px;object-fit:contain;background:#fff;border-radius:var(--r-m);grid-row:1 / span 2}
+.series .meta{font:700 12px/1.4 var(--text);color:var(--blue)}
 .series p{margin:4px 0 0}.series .tbl{grid-column:1 / -1;overflow-x:auto}
-.series table{font-size:14px;margin-top:6px}.series th{width:auto;font-size:13px}
-.hub a.card{display:block;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
-.hub a.card:hover h3{text-decoration:underline}
-.langs a{margin-right:6px}
+.series table{font-size:14px;margin-top:6px;background:#fff;border-radius:var(--r-s)}.series th{width:auto;font-size:13px}
+.hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:18px}
+.hub a.card{display:block;padding:18px;background:var(--pale);border-radius:var(--r-l);text-decoration:none;color:inherit;transition:transform .15s}
+.hub a.card:hover{transform:translateY(-3px)}
+.hub a.card:hover h3{color:var(--blue)}
+.hub a.card img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:var(--r-m);margin-bottom:12px;display:block}
+.hub a.card p{font-size:15px;color:#33415e;margin:6px 0 0}
+.brand{padding:16px 0;border-bottom:1px solid var(--line)}
+.brand .cat{font:700 12px/1 var(--text);color:var(--blue)}
+.brand p{margin:6px 0 0}.brand .st{color:var(--deep);font-weight:600}
+ol.steps{padding-left:22px}ol.steps li{margin:6px 0}
+dl.faq dt{font:700 18px/1.35 var(--text);color:var(--deep);margin-top:26px}
+dl.faq dd{margin:6px 0 0}
+ul.facts{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+ul.facts li{background:var(--t3);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
 .sr{position:absolute;left:-9999px}
 .tbl{max-width:100%;overflow-x:auto}.tbl td,.tbl th{overflow-wrap:anywhere}
-@media (max-width:560px){.series{grid-template-columns:72px 1fr}.series img{width:72px;height:72px}}
+@media (max-width:560px){th{width:40%}.series{grid-template-columns:72px 1fr;padding:12px}.series img{width:72px;height:72px}}
 """
-    return css + extra
 
 
 # Every generated page links to every section, so no page depends on the sitemap alone to be found.
@@ -207,11 +234,7 @@ RELATED = {"ru": "Полезно знать", "uz": "Foydali ma‘lumot", "en": 
 
 
 def footer_html(lang):
-    u = UI[lang]
-    links = " · ".join(f'<a href="{h}">{esc(t)}</a>' for h, t in SITE_LINKS[lang])
-    return (f'<footer><div class="wrap"><p class="foot-links">{links}</p>'
-            f'OSTIC · EIGHT DOORS · {esc(u["address"])} · {PHONES} · info@eightdoors.uz · '
-            f'<a href="{SITE}/?lang={lang}">ostic.uz</a></div></footer>')
+    return ombor.footer(lang)
 
 
 def related_html(lang, slug):
@@ -246,8 +269,7 @@ def head(lang, title, desc, path, alternates, jsonld):
 <meta property="og:type" content="website"><meta property="og:site_name" content="OSTIC">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}/assets/og-cover.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+{ombor.head_links()}
 <style>{base_css()}</style>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False, indent=1)}</script>
 </head>
@@ -255,15 +277,8 @@ def head(lang, title, desc, path, alternates, jsonld):
 
 
 def nav_html(lang, current_slug, blocks):
-    links = "".join(
-        f'<a href="/catalog/{lang}/{s}.html"{" aria-current=\"page\"" if s == current_slug else ""}>{esc(blocks[lang][s]["name"])}</a>'
-        for s in BRANDS)
-    sw = " · ".join(
-        (f"<strong>{l.upper()}</strong>" if l == lang else
-         f'<a href="/catalog/{l}/{current_slug + ".html" if current_slug else ""}" hreflang="{l}">{l.upper()}</a>')
-        for l in LANGS)
-    return (f'<header><div class="wrap"><a class="logo" href="{SITE}/?lang={lang}">OSTIC<span>Engineering Solutions</span></a>'
-            f'<nav>{links}<span class="langs">{sw}</span></nav></div></header>')
+    alternates = {l: f"/catalog/{l}/{current_slug + '.html' if current_slug else ''}" for l in LANGS}
+    return ombor.header(lang, "brands", alternates)
 
 
 def article_table(lang, fams):

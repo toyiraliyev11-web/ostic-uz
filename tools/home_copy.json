@@ -1,0 +1,624 @@
+{
+ "_note": "Texts of the home page sections taken over from the earlier home page (copy() in index.html, 2026-12). tools/build_home.py reads them.",
+ "ru": {
+  "lineup": {
+   "kicker": "Направления",
+   "title": "Четыре бренда — один поставщик.",
+   "lead": "Оборудование производителей, с которыми у нас прямые соглашения. Нажмите — откроется направление или раздел каталога.",
+   "more": "Подробнее",
+   "items": [
+    [
+     "TICA",
+     "Чиллеры, VRF и фанкойлы"
+    ],
+    [
+     "OSRAM",
+     "Трек, даунлайты и линейный свет"
+    ],
+    [
+     "SIMON",
+     "Выключатели, розетки и умный дом"
+    ],
+    [
+     "SALTO",
+     "Электронные замки и доступ"
+    ]
+   ]
+  },
+  "certs": {
+   "kicker": "Официальный статус",
+   "title": "Мы поставляем как авторизованный дилер.",
+   "lead": "Дистрибьюторские соглашения с производителями — это гарантия, сервис и оригинальные комплектующие, а не серый импорт.",
+   "items": [
+    [
+     "TICA",
+     "Стратегический партнёр",
+     "Nanjing TICA Climate Solutions",
+     "действует до 31.12.2026"
+    ],
+    [
+     "LEDVANCE / OSRAM",
+     "Дистрибьютор: регион и проектный канал",
+     "LEDVANCE Limited",
+     "2026"
+    ],
+    [
+     "SIMON",
+     "Official Project Dealer",
+     "Simon Asia Pacific",
+     "№ SIMONUZ2607 · до 31.12.2027"
+    ],
+    [
+     "SALTO",
+     "Official Partner: сертифицированный партнёр платформ Salto",
+     "SALTO Systems S.L.",
+     "выдан 23.11.2026 · срок 2 года"
+    ]
+   ],
+   "issued": "Выдан",
+   "valid": "Срок",
+   "view": "Открыть"
+  },
+  "process": {
+   "kicker": "Как мы работаем",
+   "title": "От первого запроса до объекта под нагрузкой.",
+   "lead": "Четыре шага, одинаковые для любого направления — меняется только предмет расчёта.",
+   "steps": [
+    [
+     "Запрос и техзадание",
+     "Уточняем тип объекта, сроки и бюджет, определяем состав направлений."
+    ],
+    [
+     "Расчёт и подбор",
+     "Нагрузки, светорасчёт или объём покрытия — и спецификация оборудования под них."
+    ],
+    [
+     "Поставка",
+     "Заказ, документы и логистика под график монтажа."
+    ],
+    [
+     "Запуск и сопровождение",
+     "Шефмонтаж, наладка, пуск — дальше регламентное обслуживание."
+    ]
+   ]
+  },
+  "showroom": {
+   "kicker": "Шоурум",
+   "title": "Приходите и посмотрите вживую.",
+   "lead": "Шоурум в Ташкенте: рабочие стенды по каждому направлению — выключатели можно нажать, светильники включить, образцы покрытий взять в руки.",
+   "items": [
+    [
+     "Зона приёма",
+     "Переговорная для обсуждения спецификаций"
+    ],
+    [
+     "SIMON",
+     "Стена электроустановочных изделий — все серии и рамки"
+    ],
+    [
+     "TICA",
+     "Климат: настенные, кассетные блоки и наружные агрегаты"
+    ],
+    [
+     "Умный замок",
+     "Электронные замки и контроль доступа"
+    ]
+   ],
+   "addr": "Адрес",
+   "addrVal": "Ташкент, ул. Нурафшон, 51 · Пн–Сб 09:00–18:00",
+   "area": "Направлений на стендах",
+   "areaVal": "3",
+   "cta": "Записаться на визит",
+   "route": "Как добраться:",
+   "bookDate": "Дата",
+   "bookTime": "Время",
+   "bookName": "Имя",
+   "bookPhone": "Телефон",
+   "bookSend": "Записаться",
+   "bookDone": "Спасибо! Мы позвоним, чтобы подтвердить визит.",
+   "errDate": "Выберите дату визита.",
+   "errSunday": "В воскресенье шоурум закрыт, выберите другой день.",
+   "errPhone": "Укажите телефон, чтобы мы подтвердили визит.",
+   "bookReq": "Визит в шоурум: {when}",
+   "note": "На изображениях — визуализации проекта интерьера шоурума."
+  },
+  "tools": {
+   "kicker": "Калькуляторы",
+   "title": "Быстрая оценка до запроса.",
+   "lead": "Ориентировочный расчёт за минуту. Точный светорасчёт и расчёт тепловых нагрузок делаем по проекту.",
+   "lightTitle": "Сколько нужно светильников",
+   "area": "Площадь, м²",
+   "room": "Помещение",
+   "lum": "Светильник OSRAM / LEDVANCE",
+   "pcs": "шт.",
+   "power": "Общая мощность",
+   "lightNote": "Метод коэффициента использования: КИ 0,6, коэффициент запаса 0,8. Результат зависит от высоты, отражений и расстановки.",
+   "lightCta": "Запросить светорасчёт",
+   "coolTitle": "Какая нужна холодопроизводительность",
+   "height": "Высота потолка, м",
+   "coolRoom": "Тип помещения",
+   "kw": "кВт холода",
+   "solution": "Типовое решение",
+   "coolNote": "Оценка по удельной нагрузке {w} Вт/м² при высоте 3 м. Не заменяет расчёт теплопритоков.",
+   "coolCta": "Запросить расчёт климата",
+   "rooms": {
+    "office": "Офис · 500 лк",
+    "corridor": "Коридор · 100 лк",
+    "hotel": "Номер отеля · 150 лк",
+    "retail": "Торговый зал · 300 лк",
+    "classroom": "Класс · 300 лк",
+    "warehouse": "Склад · 200 лк",
+    "parking": "Паркинг · 75 лк"
+   },
+   "coolRooms": {
+    "office": "Офис",
+    "hotel": "Гостиница",
+    "retail": "Торговля",
+    "restaurant": "Ресторан",
+    "residential": "Жильё"
+   },
+   "sol": {
+    "small": "фанкойлы или внутренние блоки VRF",
+    "mid": "VRF-система TICA TIMS-X",
+    "large": "чиллер и фанкойлы TICA"
+   },
+   "lightReq": "Светорасчёт (оценка с сайта): {room}, {area} м². Светильник {lum} ({code}). Оценка: {count} шт, {watts} Вт.",
+   "coolReq": "Расчёт климата (оценка с сайта): {room}, {area} м², потолок {h} м. Оценка: {kw} кВт холода, решение: {sol}."
+  },
+  "contact": {
+   "kicker": "Начать проект",
+   "title": "Обсудим задачу и подготовим решение.",
+   "sub": "Отправьте краткое описание проекта — команда OSTIC свяжется с вами для уточнения требований.",
+   "phone": "Телефон",
+   "mail": "Почта",
+   "office": "Офис",
+   "officeVal": "Ташкент, ул. Нурафшон, 51",
+   "formTitle": "Краткий запрос",
+   "formNoteShort": "Расскажите о задаче",
+   "formNote": "Имя, телефон и направление — остальное по желанию.",
+   "optional": "(по желанию)",
+   "more": "Компания, почта, город — по желанию",
+   "name": "Имя",
+   "namePh": "Как к вам обращаться",
+   "dir": "Направление",
+   "proj": "О проекте",
+   "projPh": "Тип объекта, город, сроки и задача",
+   "submit": "Отправить запрос",
+   "privacy": "Мы используем данные только для ответа на ваш запрос."
+  },
+  "form": {
+   "needBrief": "Опишите задачу хотя бы одним предложением — так мы ответим по существу.",
+   "needContact": "Укажите имя и телефон — по ним менеджер свяжется с вами.",
+   "sentTitle": "Заявка отправлена",
+   "sentBody": "Спасибо! Мы получили ваш запрос и свяжемся с вами в ближайшее время.",
+   "retry": "Открыть WhatsApp ещё раз",
+   "again": "Составить новый запрос"
+  },
+  "partners": {
+   "clientsRow": "Кому поставляли",
+   "company": "Компания",
+   "companyPh": "Название организации",
+   "phone": "Телефон",
+   "phonePh": "+998 __ ___ __ __",
+   "email": "Почта",
+   "emailPh": "name@company.uz",
+   "loc": "Локация объекта",
+   "locPh": "Город, район или адрес"
+  },
+  "dirs": null
+ },
+ "uz": {
+  "lineup": {
+   "kicker": "Yo‘nalishlar",
+   "title": "To‘rt brend — bitta yetkazib beruvchi.",
+   "lead": "Biz bilan to‘g‘ridan-to‘g‘ri shartnomaga ega ishlab chiqaruvchilar uskunasi. Bosing — yo‘nalish yoki katalog bo‘limi ochiladi.",
+   "more": "Batafsil",
+   "items": [
+    [
+     "TICA",
+     "Chillerlar, VRF va fankoyllar"
+    ],
+    [
+     "OSRAM",
+     "Trek, daunlayt va chiziqli yorug‘lik"
+    ],
+    [
+     "SIMON",
+     "Kalitlar, rozetkalar va aqlli uy"
+    ],
+    [
+     "SALTO",
+     "Elektron qulflar va kirish nazorati"
+    ]
+   ]
+  },
+  "certs": {
+   "kicker": "Rasmiy maqom",
+   "title": "Biz avtorizatsiyalangan diler sifatida yetkazib beramiz.",
+   "lead": "Ishlab chiqaruvchilar bilan distribyutorlik shartnomalari — bu kafolat, servis va original butlovchi qismlar, kulrang import emas.",
+   "items": [
+    [
+     "TICA",
+     "Strategik hamkor",
+     "Nanjing TICA Climate Solutions",
+     "31.12.2026 gacha amal qiladi"
+    ],
+    [
+     "LEDVANCE / OSRAM",
+     "Distribyutor: mintaqa va loyiha kanali",
+     "LEDVANCE Limited",
+     "2026"
+    ],
+    [
+     "SIMON",
+     "Official Project Dealer",
+     "Simon Asia Pacific",
+     "№ SIMONUZ2607 · 31.12.2027 gacha"
+    ],
+    [
+     "SALTO",
+     "Official Partner: Salto platformalari bo‘yicha sertifikatlangan hamkor",
+     "SALTO Systems S.L.",
+     "berilgan 23.11.2026 · muddati 2 yil"
+    ]
+   ],
+   "issued": "Bergan",
+   "valid": "Muddat",
+   "view": "Ochish"
+  },
+  "process": {
+   "kicker": "Qanday ishlaymiz",
+   "title": "Birinchi so‘rovdan yuklama ostidagi obyektgacha.",
+   "lead": "To‘rt qadam — har qanday yo‘nalish uchun bir xil, faqat hisob predmeti o‘zgaradi.",
+   "steps": [
+    [
+     "So‘rov va texnik topshiriq",
+     "Obyekt turi, muddat va byudjetni aniqlaymiz, yo‘nalishlar tarkibini belgilaymiz."
+    ],
+    [
+     "Hisob va tanlash",
+     "Yuklama, yorug‘lik yoki qoplama hajmi hisobi — va shunga mos uskuna spetsifikatsiyasi."
+    ],
+    [
+     "Yetkazib berish",
+     "Buyurtma, hujjatlar va logistika — montaj jadvaliga moslab."
+    ],
+    [
+     "Ishga tushirish va qo‘llab-quvvatlash",
+     "Shef-montaj, sozlash, ishga tushirish — keyin reglament bo‘yicha xizmat."
+    ]
+   ]
+  },
+  "showroom": {
+   "kicker": "Shourum",
+   "title": "Kelib, jonli ko‘ring.",
+   "lead": "Toshkentdagi shourum: har bir yo‘nalish bo‘yicha ishlaydigan stendlar — kalitlarni bosib, chiroqlarni yoqib, pol qoplamalari namunalarini qo‘lga olib ko‘rish mumkin.",
+   "items": [
+    [
+     "Qabul zonasi",
+     "Spetsifikatsiyalarni muhokama qilish uchun muzokara joyi"
+    ],
+    [
+     "SIMON",
+     "Elektr o‘rnatish buyumlari devori — barcha seriyalar va ramkalar"
+    ],
+    [
+     "TICA",
+     "Iqlim: devoriy, kasseta bloklari va tashqi agregatlar"
+    ],
+    [
+     "Aqlli qulf",
+     "Elektron qulflar va kirish nazorati"
+    ]
+   ],
+   "addr": "Manzil",
+   "addrVal": "Toshkent, Nurafshon ko‘chasi, 51 · Du–Sha 09:00–18:00",
+   "area": "Stenddagi yo‘nalishlar",
+   "areaVal": "3",
+   "cta": "Tashrifga yozilish",
+   "route": "Qanday borish mumkin:",
+   "bookDate": "Sana",
+   "bookTime": "Vaqt",
+   "bookName": "Ism",
+   "bookPhone": "Telefon",
+   "bookSend": "Yozilish",
+   "bookDone": "Rahmat! Tashrifni tasdiqlash uchun qo‘ng‘iroq qilamiz.",
+   "errDate": "Tashrif sanasini tanlang.",
+   "errSunday": "Yakshanba kuni shourum yopiq, boshqa kunni tanlang.",
+   "errPhone": "Tashrifni tasdiqlashimiz uchun telefon raqamini yozing.",
+   "bookReq": "Shourumga tashrif: {when}",
+   "note": "Tasvirlarda — shourum interyeri loyihasining vizualizatsiyalari."
+  },
+  "tools": {
+   "kicker": "Kalkulyatorlar",
+   "title": "So‘rovdan oldin tezkor baho.",
+   "lead": "Bir daqiqada taxminiy hisob. Aniq yoritish hisobi va issiqlik yuklamasi hisobini loyiha bo‘yicha qilamiz.",
+   "lightTitle": "Nechta yoritgich kerak",
+   "area": "Maydon, m²",
+   "room": "Xona",
+   "lum": "OSRAM / LEDVANCE yoritgichi",
+   "pcs": "dona",
+   "power": "Umumiy quvvat",
+   "lightNote": "Foydalanish koeffitsienti usuli: FK 0,6, zaxira koeffitsienti 0,8. Natija balandlik, aks etish va joylashuvga bog‘liq.",
+   "lightCta": "Yoritish hisobini so‘rash",
+   "coolTitle": "Qancha sovutish quvvati kerak",
+   "height": "Shift balandligi, m",
+   "coolRoom": "Xona turi",
+   "kw": "kVt sovutish",
+   "solution": "Odatiy yechim",
+   "coolNote": "3 m balandlikda {w} Vt/m² solishtirma yuklama bo‘yicha baho. Issiqlik kirishi hisobini almashtirmaydi.",
+   "coolCta": "Iqlim hisobini so‘rash",
+   "rooms": {
+    "office": "Ofis · 500 lk",
+    "corridor": "Yo‘lak · 100 lk",
+    "hotel": "Mehmonxona xonasi · 150 lk",
+    "retail": "Savdo zali · 300 lk",
+    "classroom": "Sinf · 300 lk",
+    "warehouse": "Ombor · 200 lk",
+    "parking": "Parking · 75 lk"
+   },
+   "coolRooms": {
+    "office": "Ofis",
+    "hotel": "Mehmonxona",
+    "retail": "Savdo",
+    "restaurant": "Restoran",
+    "residential": "Uy-joy"
+   },
+   "sol": {
+    "small": "fankoyllar yoki VRF ichki bloklari",
+    "mid": "TICA TIMS-X VRF tizimi",
+    "large": "TICA chilleri va fankoyllar"
+   },
+   "lightReq": "Yoritish hisobi (saytdagi baho): {room}, {area} m². Yoritgich {lum} ({code}). Baho: {count} dona, {watts} Vt.",
+   "coolReq": "Iqlim hisobi (saytdagi baho): {room}, {area} m², shift {h} m. Baho: {kw} kVt sovutish, yechim: {sol}."
+  },
+  "contact": {
+   "kicker": "Loyihani boshlash",
+   "title": "Vazifani muhokama qilib, yechim tayyorlaymiz.",
+   "sub": "Loyihaning qisqacha tavsifini yuboring — OSTIC jamoasi talablarni aniqlashtirish uchun bog‘lanadi.",
+   "phone": "Telefon",
+   "mail": "Pochta",
+   "office": "Ofis",
+   "officeVal": "Toshkent, Nurafshon ko‘chasi, 51",
+   "formTitle": "Qisqa so‘rov",
+   "formNoteShort": "Vazifa haqida gapiring",
+   "formNote": "Ism, telefon va yo‘nalish — qolgani ixtiyoriy.",
+   "optional": "(ixtiyoriy)",
+   "more": "Kompaniya, pochta, shahar — ixtiyoriy",
+   "name": "Ism",
+   "namePh": "Sizga qanday murojaat qilaylik",
+   "dir": "Yo‘nalish",
+   "proj": "Loyiha haqida",
+   "projPh": "Obyekt turi, shahar, muddat va vazifa",
+   "submit": "So‘rovni yuborish",
+   "privacy": "Ma’lumotlardan faqat so‘rovingizga javob berish uchun foydalanamiz."
+  },
+  "form": {
+   "needBrief": "Vazifani hech bo‘lmasa bir jumlada yozing — shunda mazmunan javob beramiz.",
+   "needContact": "Ism va telefon raqamini yozing — menejer shu orqali bog‘lanadi.",
+   "sentTitle": "So‘rov yuborildi",
+   "sentBody": "Rahmat! So‘rovingiz qabul qilindi, tez orada siz bilan bog‘lanamiz.",
+   "retry": "WhatsApp’ni qayta ochish",
+   "again": "Yangi so‘rov tuzish"
+  },
+  "partners": {
+   "clientsRow": "Kimlarga yetkazganmiz",
+   "company": "Kompaniya",
+   "companyPh": "Tashkilot nomi",
+   "phone": "Telefon",
+   "phonePh": "+998 __ ___ __ __",
+   "email": "Pochta",
+   "emailPh": "name@company.uz",
+   "loc": "Obyekt joylashuvi",
+   "locPh": "Shahar, tuman yoki manzil"
+  },
+  "dirs": null
+ },
+ "en": {
+  "lineup": {
+   "kicker": "Directions",
+   "title": "Four brands, one supplier.",
+   "lead": "Equipment from manufacturers we hold direct agreements with. Tap one for its direction or its catalogue section.",
+   "more": "Read more",
+   "items": [
+    [
+     "TICA",
+     "Chillers, VRF and fan coils"
+    ],
+    [
+     "OSRAM",
+     "Track, downlights and linear light"
+    ],
+    [
+     "SIMON",
+     "Switches, sockets and smart home"
+    ],
+    [
+     "SALTO",
+     "Electronic locks and access"
+    ]
+   ]
+  },
+  "certs": {
+   "kicker": "Authorised status",
+   "title": "We supply as an authorised dealer.",
+   "lead": "Distribution agreements with the manufacturers mean warranty, service and genuine parts — not grey imports.",
+   "items": [
+    [
+     "TICA",
+     "Strategic partner",
+     "Nanjing TICA Climate Solutions",
+     "valid to 31.12.2026"
+    ],
+    [
+     "LEDVANCE / OSRAM",
+     "Distributor: region and project channel",
+     "LEDVANCE Limited",
+     "2026"
+    ],
+    [
+     "SIMON",
+     "Official Project Dealer",
+     "Simon Asia Pacific",
+     "No. SIMONUZ2607 · to 31.12.2027"
+    ],
+    [
+     "SALTO",
+     "Official Partner, certified for Salto platforms",
+     "SALTO Systems S.L.",
+     "issued 23.11.2026 · valid 2 years"
+    ]
+   ],
+   "issued": "Issued by",
+   "valid": "Validity",
+   "view": "Open"
+  },
+  "process": {
+   "kicker": "How we work",
+   "title": "From the first enquiry to a facility under load.",
+   "lead": "Four steps, identical for every direction — only the subject of the calculation changes.",
+   "steps": [
+    [
+     "Enquiry and brief",
+     "We pin down facility type, schedule and budget, and which directions are in scope."
+    ],
+    [
+     "Calculation and selection",
+     "Loads, photometrics or covering volume — and the equipment specification that follows."
+    ],
+    [
+     "Supply",
+     "Ordering, documentation and logistics aligned to the install schedule."
+    ],
+    [
+     "Start-up and support",
+     "Supervised install, balancing, commissioning — then scheduled maintenance."
+    ]
+   ]
+  },
+  "showroom": {
+   "kicker": "Showroom",
+   "title": "Come and see it working.",
+   "lead": "Our Tashkent showroom: a live stand for every direction — press the switches, turn the fittings on, handle the flooring samples.",
+   "items": [
+    [
+     "Reception lounge",
+     "A place to sit down over a specification"
+    ],
+    [
+     "SIMON",
+     "Wiring accessories wall — every series and frame"
+    ],
+    [
+     "TICA",
+     "Climate: wall units, cassettes and outdoor plant"
+    ],
+    [
+     "Smart lock",
+     "Electronic locks and access control"
+    ]
+   ],
+   "addr": "Address",
+   "addrVal": "Nurafshon st. 51, Tashkent · Mon–Sat 09:00–18:00",
+   "area": "Directions on stand",
+   "areaVal": "3",
+   "cta": "Book a visit",
+   "route": "Directions:",
+   "bookDate": "Date",
+   "bookTime": "Time",
+   "bookName": "Name",
+   "bookPhone": "Phone",
+   "bookSend": "Book the visit",
+   "bookDone": "Thank you! We will call to confirm the visit.",
+   "errDate": "Choose a date for the visit.",
+   "errSunday": "The showroom is closed on Sunday, please pick another day.",
+   "errPhone": "Enter a phone number so we can confirm the visit.",
+   "bookReq": "Showroom visit: {when}",
+   "note": "Images are visualisations of the showroom interior design."
+  },
+  "tools": {
+   "kicker": "Calculators",
+   "title": "A quick estimate before you ask.",
+   "lead": "A rough figure in a minute. The exact lighting calculation and heat-load calculation are done per project.",
+   "lightTitle": "How many luminaires you need",
+   "area": "Area, m²",
+   "room": "Room",
+   "lum": "OSRAM / LEDVANCE luminaire",
+   "pcs": "pcs",
+   "power": "Total power",
+   "lightNote": "Utilisation factor method: UF 0.6, maintenance factor 0.8. The result depends on height, reflectances and layout.",
+   "lightCta": "Request a lighting calculation",
+   "coolTitle": "How much cooling capacity you need",
+   "height": "Ceiling height, m",
+   "coolRoom": "Room type",
+   "kw": "kW of cooling",
+   "solution": "Typical solution",
+   "coolNote": "Estimate from a specific load of {w} W/m² at 3 m ceiling height. It does not replace a heat-gain calculation.",
+   "coolCta": "Request a climate calculation",
+   "rooms": {
+    "office": "Office · 500 lx",
+    "corridor": "Corridor · 100 lx",
+    "hotel": "Hotel room · 150 lx",
+    "retail": "Sales floor · 300 lx",
+    "classroom": "Classroom · 300 lx",
+    "warehouse": "Warehouse · 200 lx",
+    "parking": "Car park · 75 lx"
+   },
+   "coolRooms": {
+    "office": "Office",
+    "hotel": "Hotel",
+    "retail": "Retail",
+    "restaurant": "Restaurant",
+    "residential": "Residential"
+   },
+   "sol": {
+    "small": "fan coils or VRF indoor units",
+    "mid": "TICA TIMS-X VRF system",
+    "large": "TICA chiller and fan coils"
+   },
+   "lightReq": "Lighting calculation (estimate from the site): {room}, {area} m². Luminaire {lum} ({code}). Estimate: {count} pcs, {watts} W.",
+   "coolReq": "Climate calculation (estimate from the site): {room}, {area} m², ceiling {h} m. Estimate: {kw} kW of cooling, solution: {sol}."
+  },
+  "contact": {
+   "kicker": "Start a project",
+   "title": "Let's scope the task and prepare a solution.",
+   "sub": "Send a short project brief — the OSTIC team will reach out to clarify requirements.",
+   "phone": "Phone",
+   "mail": "Email",
+   "office": "Office",
+   "officeVal": "Tashkent, Nurafshon st. 51",
+   "formTitle": "Quick brief",
+   "formNoteShort": "Tell us about the task",
+   "formNote": "Name, phone and direction — the rest is optional.",
+   "optional": "(optional)",
+   "more": "Company, email, city — optional",
+   "name": "Name",
+   "namePh": "How should we address you",
+   "dir": "Direction",
+   "proj": "About the project",
+   "projPh": "Facility type, city, timeline and task",
+   "submit": "Send request",
+   "privacy": "We use your details only to respond to your request."
+  },
+  "form": {
+   "needBrief": "Describe the task in at least one sentence — that way we can answer properly.",
+   "needContact": "Enter your name and phone — the manager will use them to reach you.",
+   "sentTitle": "Request sent",
+   "sentBody": "Thank you! We have received your request and will get back to you shortly.",
+   "retry": "Open WhatsApp again",
+   "again": "Write a new request"
+  },
+  "partners": {
+   "clientsRow": "Who we supplied",
+   "company": "Company",
+   "companyPh": "Organisation name",
+   "phone": "Phone",
+   "phonePh": "+998 __ ___ __ __",
+   "email": "Email",
+   "emailPh": "name@company.uz",
+   "loc": "Site location",
+   "locPh": "City, district or address"
+  },
+  "dirs": null
+ }
+}
