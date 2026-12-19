@@ -137,7 +137,7 @@ H = {
     },
 }
 
-HOME_V = "8"  # bump when assets/home.css or home.js change (ombor.ASSET_V covers ombor.css / ombor.js)
+HOME_V = "9"  # bump when assets/home.css or home.js change (ombor.ASSET_V covers ombor.css / ombor.js)
 ICON, icon = ombor.ICON, ombor.icon
 
 

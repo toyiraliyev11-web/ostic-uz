@@ -139,7 +139,7 @@ CYR = dict(zip("абвгдеёжзийклмнопрстуфхцчшщъыьэю
 
 EXTRA_CSS = """
 main .wrap{max-width:var(--wrap)}
-.sec-head{background:var(--blue);color:#fff;margin:-30px 0 26px;padding:24px 0 28px;position:relative;overflow:hidden}
+.sec-head{background:var(--deep);color:#fff;margin:-30px 0 26px;padding:24px 0 28px;position:relative;overflow:hidden}
 .sec-head::after{content:"";position:absolute;right:-120px;top:-150px;width:380px;height:380px;border-radius:50%;background:var(--sun)}
 .sec-head .wrap{position:relative;z-index:1}
 .sec-head h1{color:#fff;max-width:20ch}.sec-head .lead{color:rgba(255,255,255,.88)}
@@ -153,13 +153,13 @@ main .wrap{max-width:var(--wrap)}
 .secnav a[aria-current]{background:#fff;color:var(--deep)}
 .secnav.light a{background:var(--pale);color:var(--deep)}.secnav.light a[aria-current]{background:var(--deep);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:18px 0}
-.pc{display:flex;flex-direction:column;background:var(--pale);border-radius:var(--r-l);padding:10px;text-decoration:none;color:inherit;position:relative;transition:transform .18s}
+.pc{display:flex;flex-direction:column;background:#fff;box-shadow:inset 0 0 0 1px var(--line);border-radius:var(--r-l);padding:10px;text-decoration:none;color:inherit;position:relative;transition:transform .18s}
 .pc:hover{transform:translateY(-3px)}
-.pc img,.pc .ph{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff;border-radius:var(--r-m);display:block;padding:8px}
+.pc img{mix-blend-mode:multiply}.pc img,.pc .ph{width:100%;aspect-ratio:1/1;object-fit:contain;background:var(--pale);border-radius:var(--r-m);display:block;padding:8px}
 .pc .ph{display:grid;place-items:center;font:800 28px/1 var(--disp);color:#c9d6ea}
 .pc div{padding:10px 4px 4px;display:flex;flex-direction:column;gap:4px;flex:1}.pc b{font-size:15px;font-weight:600;line-height:1.35}
 .pc small{display:block;color:var(--mute);font-size:13px}
-.pc .pr{align-self:flex-start;margin-top:auto;font:800 clamp(13px,3.6vw,15px)/1.1 var(--disp);background:var(--sun);border-radius:10px;padding:6px 9px;white-space:nowrap}
+.pc .pr{align-self:flex-start;margin-top:auto;font:800 clamp(13px,3.6vw,15px)/1.1 var(--disp)}
 .pc .pr.ask{white-space:normal}
 .pc .pr.ask{background:none;padding:0;font:600 13px var(--text);color:var(--mute)}
 .pc:hover b{color:var(--blue)}

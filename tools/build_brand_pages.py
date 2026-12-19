@@ -174,7 +174,7 @@ def base_css():
 main{padding:0 0 64px}
 main .wrap{max-width:980px;margin:0 auto;padding:0 var(--pad)}
 main>.wrap:first-child{padding-top:30px}
-.o-band{background:var(--blue);color:#fff;position:relative;overflow:hidden;padding:30px 0 40px;margin-bottom:34px}
+.o-band{background:var(--deep);color:#fff;position:relative;overflow:hidden;padding:30px 0 40px;margin-bottom:34px}
 .o-band::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:var(--sun);right:-150px;top:-210px;opacity:.95;pointer-events:none}
 .o-band::before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;border:26px solid rgba(255,255,255,.12);right:220px;bottom:-90px;pointer-events:none}
 .o-band .wrap{position:relative;z-index:1}

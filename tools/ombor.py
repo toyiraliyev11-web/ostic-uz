@@ -9,7 +9,7 @@ import re
 
 SITE = "https://ostic.uz"
 LANGS = ["ru", "uz", "en"]
-ASSET_V = "2"  # bump when ombor.css / ombor.js change, so browsers fetch them again
+ASSET_V = "3"  # bump when ombor.css / ombor.js change, so browsers fetch them again
 HOME = {"ru": "/", "uz": "/uz/", "en": "/en/"}
 PHONES = [("+998880669722", "+998 88 066 97 22"), ("+998980078824", "+998 98 007 88 24")]
 EMAIL = "info@eightdoors.uz"
@@ -87,7 +87,7 @@ def nav_url(key, lang):
 def head_links():
     """Fonts, the shared stylesheet and script (deferred). Put inside <head>."""
     return ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-            '<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">'
+            '<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@600;700;800&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">'
             f'<link rel="stylesheet" href="/assets/ombor.css?v={ASSET_V}">'
             f'<script src="/assets/ombor.js?v={ASSET_V}" defer></script>'
             '<link rel="icon" href="/assets/ostic-icon.png">')
@@ -96,6 +96,8 @@ def head_links():
 SEARCH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
 CART_SVG = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/>'
             '<circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg>')
+CHAT_SVG = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">'
+            '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>')
 MENU_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
 TG_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.5c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5zM9.8 14.6l-.4 3.9-1.5-4.6 10-6.3c.5-.3.9-.1.5.2z"/></svg>')
 WA_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/>'
@@ -191,7 +193,7 @@ def footer(lang):
             f'<li>{esc(t["addr"])}</li><li>{esc(t["hours"])}</li><li><a href="{TG}" rel="noopener">Telegram</a> · <a href="{WA}" rel="noopener">WhatsApp</a></li></ul></div>'
             f'</div><div class="legal"><span>© 2026 {esc(t["legal"])}</span><span>{esc(t["legal2"])}</span></div></div></footer>'
             f'<nav class="o-appbar" aria-label="{esc(t["menu"])}">{appbar_inner(lang)}</nav>'
-            f'<nav class="o-msg" aria-label="Telegram / WhatsApp"><a class="tg" href="{TG}" target="_blank" rel="noopener" aria-label="Telegram: OSTIC">{TG_SVG}</a>'
+            f'<nav class="o-msg" aria-label="Telegram / WhatsApp"><button type="button" class="o-msgt" aria-expanded="false" aria-label="Telegram / WhatsApp">{CHAT_SVG}</button><a class="tg" href="{TG}" target="_blank" rel="noopener" aria-label="Telegram: OSTIC">{TG_SVG}</a>'
             f'<a class="wa" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp: OSTIC">{WA_SVG}</a></nav>')
 
 
