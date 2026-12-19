@@ -137,7 +137,7 @@ H = {
     },
 }
 
-HOME_V = "13"  # bump when assets/home.css or home.js change (ombor.ASSET_V covers ombor.css / ombor.js)
+HOME_V = "14"  # bump when assets/home.css or home.js change (ombor.ASSET_V covers ombor.css / ombor.js)
 ICON, icon = ombor.ICON, ombor.icon
 
 
@@ -172,6 +172,36 @@ SLIDES = {
 }
 
 
+# Hero facts row and the one request form (specification or a call back). Facts only: status from the certificates,
+# prices as the shop shows them, the showroom's address and hours.
+ASK = {
+    "ru": {"facts": [("check", "Официальный дилер TICA, OSRAM / LEDVANCE и SIMON, партнёр SALTO"), ("box", "Цены шоурума с НДС прямо на сайте"),
+                     ("pin", "Шоурум: ул. Нурафшон, 51 · Пн–Сб 9:00–18:00")],
+           "title": "Пришлите спецификацию или задачу — посчитаем цену",
+           "lead": "Для проектировщиков, подрядчиков и закупщиков. Нет файла — оставьте имя и телефон, менеджер перезвонит и уточнит задачу.",
+           "steps": [("Присылаете", "Спецификацию, проект или просто список — файлом или парой слов."),
+                     ("Считаем", "Подбираем позиции по складу и каталогам брендов и считаем цену."),
+                     ("Получаете КП", "Коммерческое предложение; поставку подстраиваем под график монтажа.")],
+           "file": "Файл спецификации — если есть", "ways": "Или напишите и позвоните сами", "calcTabs": ["Свет", "Охлаждение"]},
+    "uz": {"facts": [("check", "TICA, OSRAM / LEDVANCE va SIMON rasmiy dileri, SALTO hamkori"), ("box", "Shourum narxlari QQS bilan, to‘g‘ridan-to‘g‘ri saytda"),
+                     ("pin", "Shourum: Nurafshon ko‘chasi, 51 · Du–Sha 9:00–18:00")],
+           "title": "Spetsifikatsiya yoki vazifani yuboring — narxini hisoblaymiz",
+           "lead": "Loyihachilar, pudratchilar va xaridorlar uchun. Fayl bo‘lmasa, ism va telefonni qoldiring — menejer qo‘ng‘iroq qilib, vazifani aniqlashtiradi.",
+           "steps": [("Yuborasiz", "Spetsifikatsiya, loyiha yoki oddiy ro‘yxat — fayl yoki bir necha so‘z."),
+                     ("Hisoblaymiz", "Pozitsiyalarni ombor va brend kataloglaridan tanlab, narxini hisoblaymiz."),
+                     ("Taklif olasiz", "Tijorat taklifi; yetkazib berishni montaj jadvalingizga moslaymiz.")],
+           "file": "Spetsifikatsiya fayli — bo‘lsa", "ways": "Yoki o‘zingiz yozing va qo‘ng‘iroq qiling", "calcTabs": ["Yorug‘lik", "Sovutish"]},
+    "en": {"facts": [("check", "Official dealer of TICA, OSRAM / LEDVANCE and SIMON, SALTO partner"), ("box", "Showroom prices with VAT, right on the site"),
+                     ("pin", "Showroom: 51 Nurafshon St · Mon–Sat 9:00–18:00")],
+           "title": "Send a specification or a task — we price it",
+           "lead": "For designers, contractors and buyers. No file? Leave your name and phone, and a manager calls back to clarify the task.",
+           "steps": [("You send", "A specification, a drawing set or just a list: a file or a few words."),
+                     ("We price it", "We match the items to our stock and the brand catalogues and work out the price."),
+                     ("You get a quote", "A commercial offer; delivery is planned around your installation schedule.")],
+           "file": "Specification file, if you have one", "ways": "Or write and call us yourself", "calcTabs": ["Light", "Cooling"]},
+}
+
+
 def slider(lang, counts):
     t = SLIDES[lang]
     n = len(t["items"])
@@ -190,7 +220,7 @@ def slider(lang, counts):
             f'<div class="hs-art"><img class="hs-photo" src="/assets/hero/{photo}.jpg?v=1" alt="" width="1600" height="1066"{load} decoding="async">'
             f'<span class="hs-sun" aria-hidden="true"></span>{card}</div></div>')
         dots.append(f'<button type="button" class="hs-dot" aria-label="{esc(t["go"])} {i + 1}"{" aria-current=\"true\"" if first else ""}></button>')
-    return (f'<section class="hs" aria-roledescription="carousel" aria-label="{esc(t["label"])}">'
+    return (f'<section class="hs o-rise" style="--d:.34s" aria-roledescription="carousel" aria-label="{esc(t["label"])}">'
             f'<div class="hs-track" tabindex="-1">{"".join(slides)}</div>'
             f'<div class="hs-nav"><button type="button" class="hs-arr prev" aria-label="{esc(t["prev"])}">{icon("arrow", "si")}</button>'
             f'<div class="hs-dots">{"".join(dots)}</div>'
@@ -336,18 +366,20 @@ def page(lang, products, counts, lead_cfg):
     h, c = H[lang], COPY[lang]
     home = ombor.HOME[lang]
     alternates = dict(ombor.HOME)
-    t_tools, t_cert, t_proc, t_show, t_cont = c["tools"], c["certs"], c["process"], c["showroom"], c["contact"]
+    t_tools, t_cert, t_show, t_cont = c["tools"], c["certs"], c["showroom"], c["contact"]
 
     # hero
     chips = "".join(f'<a href="/shop/?lang={lang}&amp;q={esc(q)}">{esc(q)}</a>' for q in h["chips"])
+    a = ASK[lang]
+    facts = "".join(f'<li>{icon(ic, "fi")}<span>{esc(t)}</span></li>' for ic, t in a["facts"])
     hero = f"""<section class="o-hero home-hero">
 <div class="o-wrap">
-<h1 class="o-h1">{esc(h["h1"])}</h1>
-<p class="o-lead">{esc(h["lead"].format(n=len(products)))}</p>
-<form class="o-bigsearch" role="search" action="/shop/" method="get"><label class="o-sr" for="hq">{esc(h["searchPh"])}</label>
+<h1 class="o-h1 o-rise">{esc(h["h1"])}</h1>
+<ul class="hfacts o-rise" style="--d:.12s">{facts}</ul>
+<form class="o-bigsearch o-rise" style="--d:.2s" role="search" action="/shop/" method="get"><label class="o-sr" for="hq">{esc(h["searchPh"])}</label>
 <input id="hq" name="q" type="search" autocomplete="off" placeholder="{esc(h["searchPh"])}"><input type="hidden" name="lang" value="{lang}">
 <button type="submit">{esc(h["find"])}</button></form>
-<div class="o-quick">{chips}</div>
+<div class="o-quick o-rise" style="--d:.26s">{chips}</div>
 {slider(lang, counts)}
 </div></section>"""
 
@@ -377,8 +409,9 @@ def page(lang, products, counts, lead_cfg):
     lum_opts = "".join(f'<option value="{k}">{esc(lbl)}</option>' for k, lbl, *_ in CALC_LUMS)
     cool_opts = "".join(f'<option value="{k}">{esc(v)}</option>' for k, v in t_tools["coolRooms"].items())
     calc = f"""<section class="o-sec pale" id="kalkulyator"><div class="o-wrap">
-<div class="o-sechead"><div><h2 class="o-h2">{esc(h["calcTitle"])}</h2><p class="o-lead">{esc(h["calcLead"])}</p></div></div>
-<div class="calcs">
+<div class="o-sechead" data-reveal><div><h2 class="o-h2">{esc(h["calcTitle"])}</h2><p class="o-lead">{esc(h["calcLead"])}</p></div></div>
+<div class="calc-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="0">{icon("bulb", "si")}{esc(a["calcTabs"][0])}</button><button type="button" role="tab" aria-selected="false" data-tab="1">{icon("fan", "si")}{esc(a["calcTabs"][1])}</button></div>
+<div class="calcs" data-show="0">
 <form class="calc" id="calcLight" data-reveal><span class="cic">{icon("bulb")}</span><h3 class="o-h3">{esc(t_tools["lightTitle"])}</h3>
 <div class="o-form"><div class="row"><label>{esc(t_tools["area"])}<input name="area" type="number" min="1" max="100000" value="50" inputmode="decimal"></label>
 <label>{esc(t_tools["room"])}<select name="room">{room_opts}</select></label></div>
@@ -397,29 +430,32 @@ def page(lang, products, counts, lead_cfg):
 <a class="o-btn line" href="#contact" data-dir="0">{esc(t_tools["coolCta"])}</a></div></form>
 </div></div></section>"""
 
-    # specification form
-    spec = f"""<section class="o-sec" id="ariza"><div class="o-wrap spec">
-<div class="spec-art" data-reveal>{icon("doc", "big")}<div class="lines"><i></i><i></i><i></i><i></i></div></div>
-<div><h2 class="o-h2">{esc(h["specTitle"])}</h2><p class="o-lead">{esc(h["specLead"])}</p>
-<form class="o-form lead-form" id="specForm" data-kind="spec" novalidate>
-<div class="row"><label>{esc(t_cont["name"])} *<input name="name" autocomplete="name" required></label>
+    # one request form: specification file optional (home.js sends it as a specification when a file is attached)
+    dir_opts = "".join(f"<option>{esc(d)}</option>" for d in h["dirs"])
+    ask_steps = "".join(f'<li data-reveal><span class="n">{i}</span><b>{esc(x)}</b><p>{esc(y)}</p></li>' for i, (x, y) in enumerate(a["steps"], 1))
+    spec = f"""<section class="o-sec" id="contact"><span id="ariza" class="o-anchor"></span><div class="o-wrap ask">
+<div class="ask-copy"><h2 class="o-h2">{esc(a["title"])}</h2><p class="o-lead">{esc(a["lead"])}</p>
+<ol class="ask-steps">{ask_steps}</ol>
+<p class="ways-t">{esc(a["ways"])}</p>
+<ul class="ways"><li><a href="tel:+998880669722">{icon("phone", "si")}+998 88 066 97 22</a></li><li><a href="tel:+998980078824">{icon("phone", "si")}+998 98 007 88 24</a></li>
+<li><a href="mailto:info@eightdoors.uz">info@eightdoors.uz</a></li><li><a href="https://t.me/OSTIC_uz" target="_blank" rel="noopener">Telegram</a> · <a href="https://wa.me/998980078824" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
+<form class="o-form lead-form card-form" id="contactForm" data-kind="contact" novalidate data-reveal>
+<div class="row"><label>{esc(t_cont["name"])} *<input name="name" autocomplete="name" placeholder="{esc(t_cont["namePh"])}" required></label>
 <label>{esc(c["partners"]["phone"])} *<input name="phone" type="tel" autocomplete="tel" value="+998 " required></label></div>
-<label>{esc(c["partners"]["company"])}<input name="company" autocomplete="organization" placeholder="{esc(c["partners"]["companyPh"])}"></label>
-<label class="drop">{icon("upload")}<span><b>{esc(h["specFile"])}</b><small>{esc(h["specHint"])}</small><em data-file></em></span>
+<div class="row"><label>{esc(t_cont["dir"])}<select name="direction">{dir_opts}</select></label>
+<label>{esc(c["partners"]["company"])}<input name="company" autocomplete="organization" placeholder="{esc(c["partners"]["companyPh"])}"></label></div>
+<label class="drop">{icon("upload")}<span><b>{esc(a["file"])}</b><small>{esc(h["specHint"])}</small><em data-file></em></span>
 <input name="file" type="file" accept=".pdf,.xls,.xlsx,.doc,.docx,.dwg,.jpg,.jpeg,.png,.csv"></label>
-<label>{esc(h["specNote"])}<textarea name="project" rows="3" placeholder="{esc(h["specNotePh"])}"></textarea></label>
+<label>{esc(h["specNote"])}<textarea name="project" rows="3" placeholder="{esc(t_cont["projPh"])}"></textarea></label>
 <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-<p class="err" role="alert"></p><button class="o-btn sun" type="submit">{esc(h["specSend"])}</button>
-<p class="fine">{esc(t_cont["privacy"])}</p></form></div></div></section>"""
+<p class="err" role="alert"></p><button class="o-btn sun" type="submit">{esc(t_cont["submit"])} {icon("arrow", "si")}</button>
+<p class="fine">{esc(t_cont["privacy"])}</p></form></div></section>"""
 
     # projects
     projs = "".join(f'<figure class="proj" data-reveal><img src="/assets/projects/{p["img"]}" alt="{esc(p["name"][lang])}" width="800" height="560" loading="lazy" decoding="async">'
                     f'<figcaption><b>{esc(p["name"][lang])}</b><span>{esc(p["type"][lang])}</span></figcaption></figure>' for p in PROJECTS)
     logos = "".join(f'<span class="lg"><img src="{logo_src(s)}" alt="{esc(n)}" width="{logo_size(s)[0]}" height="{logo_size(s)[1]}" loading="lazy"></span>' for s, n in CLIENTS)
     logos_again = "".join(f'<span class="lg" aria-hidden="true"><img src="{logo_src(s)}" alt="" width="{logo_size(s)[0]}" height="{logo_size(s)[1]}" loading="lazy"></span>' for s, _ in CLIENTS)
-
-    # process (a real sequence: numbered)
-    steps = "".join(f'<li data-reveal><span class="n">{i}</span><b>{esc(a)}</b><p>{esc(b)}</p></li>' for i, (a, b) in enumerate(t_proc["steps"], 1))
 
     # showroom
     pics = [("lounge", 0), ("simon", 1), ("tica", 2), ("access", 3)]
@@ -436,25 +472,6 @@ def page(lang, products, counts, lead_cfg):
 <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
 <p class="err" role="alert"></p><button class="o-btn sun" type="submit">{esc(t_show["bookSend"])}</button></form></div>
 <div><div class="sgrid">{show_pics}</div><p class="small">{esc(h["visitNote"])}</p></div>
-</div></section>"""
-
-    # contact
-    dir_opts = "".join(f"<option>{esc(d)}</option>" for d in h["dirs"])
-    contact = f"""<section class="o-sec" id="contact"><div class="o-wrap contact">
-<div><h2 class="o-h2">{esc(h["contactTitle"])}</h2><p class="o-lead">{esc(h["contactLead"])}</p>
-<ul class="ways"><li><a href="tel:+998880669722">+998 88 066 97 22</a></li><li><a href="tel:+998980078824">+998 98 007 88 24</a></li>
-<li><a href="mailto:info@eightdoors.uz">info@eightdoors.uz</a></li><li><a href="https://t.me/OSTIC_uz" target="_blank" rel="noopener">Telegram</a> · <a href="https://wa.me/998980078824" target="_blank" rel="noopener">WhatsApp</a></li>
-<li>{esc(t_cont["officeVal"])}</li></ul></div>
-<form class="o-form lead-form card-form" id="contactForm" data-kind="contact" novalidate>
-<div class="row"><label>{esc(t_cont["name"])} *<input name="name" autocomplete="name" placeholder="{esc(t_cont["namePh"])}" required></label>
-<label>{esc(c["partners"]["phone"])} *<input name="phone" type="tel" autocomplete="tel" value="+998 " required></label></div>
-<label>{esc(t_cont["dir"])}<select name="direction">{dir_opts}</select></label>
-<label>{esc(t_cont["proj"])} <span class="opt">{esc(t_cont["optional"])}</span><textarea name="project" rows="4" placeholder="{esc(t_cont["projPh"])}"></textarea></label>
-<div class="row"><label>{esc(c["partners"]["company"])}<input name="company" autocomplete="organization"></label>
-<label>{esc(c["partners"]["loc"])}<input name="location" placeholder="{esc(c["partners"]["locPh"])}"></label></div>
-<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-<p class="err" role="alert"></p><button class="o-btn sun" type="submit">{esc(t_cont["submit"])}</button>
-<p class="fine">{esc(t_cont["privacy"])}</p></form>
 </div></section>"""
 
     tok, chat, hook = lead_cfg
@@ -503,25 +520,21 @@ def page(lang, products, counts, lead_cfg):
 {hero}
 <div class="o-wrap"><nav class="o-tiles" aria-label="{esc(h_["popAll"])}">{tiles}</nav></div>
 <section class="o-sec"><div class="o-wrap">
-<div class="o-sechead"><div><h2 class="o-h2">{esc(h_["popTitle"])}</h2><p class="o-lead">{esc(h_["popLead"])}</p></div><a class="o-more" href="{ombor.shop_url(lang)}">{esc(h_["popAll"])} →</a></div>
+<div class="o-sechead" data-reveal><div><h2 class="o-h2">{esc(h_["popTitle"])}</h2><p class="o-lead">{esc(h_["popLead"])}</p></div><a class="o-more" href="{ombor.shop_url(lang)}">{esc(h_["popAll"])} →</a></div>
 <div class="o-grid">{shelf}</div></div></section>
-<section class="o-sec pale"><div class="o-wrap">
-<div class="o-sechead"><div><h2 class="o-h2">{esc(t_cert["title"])}</h2><p class="o-lead">{esc(t_cert["lead"])}</p></div></div>
-<div class="certs">{certs}</div></div></section>
 {room(lang, counts)}
-{calc}
-{spec}
-<section class="o-sec pale"><div class="o-wrap">
-<div class="o-sechead"><div><h2 class="o-h2">{esc(h_["projTitle"])}</h2></div><a class="o-more" href="/projects/{lang}/">{esc(h_["projAll"])} →</a></div>
+<section class="o-sec pale certs-sec"><div class="o-wrap">
+<div class="o-sechead" data-reveal><div><h2 class="o-h2">{esc(t_cert["title"])}</h2><p class="o-lead">{esc(t_cert["lead"])}</p></div></div>
+<div class="certs">{certs}</div></div></section>
+<section class="o-sec"><div class="o-wrap">
+<div class="o-sechead" data-reveal><div><h2 class="o-h2">{esc(h_["projTitle"])}</h2></div><a class="o-more" href="/projects/{lang}/">{esc(h_["projAll"])} →</a></div>
 <div class="projs">{projs}</div>
 <p class="clients-label">{esc(h_["clientsTitle"])}</p>
 <div class="marquee" aria-label="{esc(h_["clientsTitle"])}"><div class="track">{logos}{logos_again}</div></div>
 </div></section>
-<section class="o-sec"><div class="o-wrap">
-<div class="o-sechead"><div><h2 class="o-h2">{esc(h_["procTitle"])}</h2><p class="o-lead">{esc(t_proc["lead"])}</p></div></div>
-<ol class="steps">{steps}</ol></div></section>
+{calc}
+{spec}
 {show}
-{contact}
 </main>
 {ombor.footer(lang)}
 <script type="application/json" id="home-cfg">{cfg_json}</script>

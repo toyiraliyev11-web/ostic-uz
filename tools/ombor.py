@@ -9,7 +9,7 @@ import re
 
 SITE = "https://ostic.uz"
 LANGS = ["ru", "uz", "en"]
-ASSET_V = "4"  # bump when ombor.css / ombor.js change, so browsers fetch them again
+ASSET_V = "5"  # bump when ombor.css / ombor.js change, so browsers fetch them again
 HOME = {"ru": "/", "uz": "/uz/", "en": "/en/"}
 PHONES = [("+998880669722", "+998 88 066 97 22"), ("+998980078824", "+998 98 007 88 24")]
 EMAIL = "info@eightdoors.uz"
