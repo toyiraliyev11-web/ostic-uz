@@ -137,6 +137,7 @@ H = {
     },
 }
 
+HOME_V = "3"  # bump when assets/home.css or home.js change (ombor.ASSET_V covers ombor.css / ombor.js)
 ICON, icon = ombor.ICON, ombor.icon
 
 
@@ -368,7 +369,7 @@ def page(lang, products, counts, lead_cfg):
         {"@type": "WebSite", "@id": f"{SITE}/#site", "url": f"{SITE}/", "name": "OSTIC", "inLanguage": lang,
          "potentialAction": {"@type": "SearchAction", "target": f"{SITE}/shop/?lang={lang}&q={{q}}", "query-input": "required name=q"}}]}
     head = B.head(lang, h["title"], h["desc"], path, alternates, jsonld)
-    head = head.replace("<style>", f'<link rel="stylesheet" href="/assets/home.css?v={ombor.ASSET_V}">\n<style>', 1)
+    head = head.replace("<style>", f'<link rel="stylesheet" href="/assets/home.css?v={HOME_V}">\n<style>', 1)
     redirect = ""
     if lang == "ru":  # old links: /?lang=uz, /?lang=en, /?brand=tica#catalog
         # old addresses of the one-page site: /?lang=uz, /?brand=tica#catalog, /#tools, /?lang=en#contact
@@ -411,7 +412,7 @@ def page(lang, products, counts, lead_cfg):
 </main>
 {ombor.footer(lang)}
 <script type="application/json" id="home-cfg">{cfg_json}</script>
-<script src="/assets/home.js?v={ombor.ASSET_V}" defer></script>
+<script src="/assets/home.js?v={HOME_V}" defer></script>
 </body>
 </html>
 """
