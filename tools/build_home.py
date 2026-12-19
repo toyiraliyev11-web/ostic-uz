@@ -36,6 +36,10 @@ def lead_config():
     """The Telegram chat and webhook the published home page sends requests to (never printed)."""
     with zipfile.ZipFile(ROOT / "zz-seo.zip") as z:
         page = z.read("index.html").decode("utf-8")
+    cfg = re.search(r'<script type="application/json" id="home-cfg">(.*?)</script>', page, flags=re.S)
+    if cfg:  # a home page this script built
+        c = json.loads(cfg.group(1))
+        return c.get("tg", ""), c.get("chat", ""), c.get("hook", "")
     tok = re.search(r"TG_TOKEN\s*[=:]\s*'([^']*)'", page)
     chat = re.search(r"TG_CHAT\s*[=:]\s*'([^']*)'", page)
     hook = re.search(r"LEAD_WEBHOOK\s*[=:]\s*'([^']*)'", page)
