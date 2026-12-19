@@ -218,7 +218,7 @@ def page(lang, products, counts, lead_cfg):
 <div class="o-sun" aria-hidden="true">{SUN_SVG}
 <figure class="fl f1"><img src="/shop/img/info/af60ed9261.jpg" alt="" width="400" height="400"></figure>
 <figure class="fl f2"><img src="/shop/img/frameless-round.jpg" alt="" width="400" height="400"></figure>
-<figure class="fl f3"><img src="/shop/img/info/46be92d140.jpg" alt="" width="400" height="400"></figure></div>
+<figure class="fl f3"><img src="/assets/hero/knx-ix4.jpg?v=2" alt="" width="400" height="400"></figure></div>
 <div class="o-wrap">
 <h1 class="o-h1">{esc(h["h1"])}</h1>
 <p class="o-lead hero-in d1">{esc(h["lead"].format(n=len(products)))}</p>
