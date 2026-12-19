@@ -137,14 +137,64 @@ H = {
     },
 }
 
-HOME_V = "3"  # bump when assets/home.css or home.js change (ombor.ASSET_V covers ombor.css / ombor.js)
+HOME_V = "4"  # bump when assets/home.css or home.js change (ombor.ASSET_V covers ombor.css / ombor.js)
 ICON, icon = ombor.ICON, ombor.icon
 
 
-# The hero picture: a sun with turning rays, and three products from the shop floating over it.
-SUN_SVG = ('<svg class="rays" viewBox="0 0 200 200" aria-hidden="true">'
-           + "".join(f'<rect x="98" y="2" width="4" height="22" rx="2" transform="rotate({a} 100 100)"/>' for a in range(0, 360, 15))
-           + '</svg>')
+# The banner slider under the search: one slide per thing a visitor comes for. Facts only: the counts come from the
+# shop catalogue, the texts name what the shop sections hold.
+# (theme, photo in assets/hero, product picture or None, link, count key or None)
+SLIDE_ART = [
+    ("sun", "hvac-ducted", "/shop/img/info/af60ed9261.jpg", "/shop/{l}/tica.html", "tica"),
+    ("sky", "led-sconces", "/shop/img/frameless-round.jpg", "/shop/{l}/led.html", "led"),
+    ("night", "simon-panel", "/assets/hero/knx-ix4.jpg?v=2", "/shop/{l}/interra.html", "smart"),
+    ("mint", "hotel-corridor", None, "{home}#kalkulyator", None),
+]
+SLIDES = {
+    "ru": {"label": "Предложения OSTIC", "prev": "Предыдущий слайд", "next": "Следующий слайд", "go": "Слайд", "items": [
+        ("TICA · официальный дилер", "Фанкойлы TICA со склада в Ташкенте", "Кассетные, канальные и напольно-потолочные: {n} моделей по цене шоурума с НДС.", "Смотреть фанкойлы"),
+        ("OSRAM · LEDVANCE", "LED-свет для офиса, склада и дома", "Панели, даунлайты, лампы и прожекторы: {n} товаров на складе.", "В раздел «Освещение»"),
+        ("Interra · Simon", "Умное здание на KNX", "Сенсорные панели Interra, выключатели и розетки Simon: {n} товаров.", "Смотреть KNX"),
+        ("Бесплатно", "Посчитаем свет и климат", "Укажите площадь: калькулятор подберёт число светильников и мощность охлаждения и положит товар в корзину.", "Открыть калькулятор"),
+    ]},
+    "uz": {"label": "OSTIC takliflari", "prev": "Oldingi slayd", "next": "Keyingi slayd", "go": "Slayd", "items": [
+        ("TICA · rasmiy diler", "TICA fankoyllari Toshkentdagi ombordan", "Kassetali, kanalli va pol-shift fankoyllar: {n} ta model, shourum narxi QQS bilan.", "Fankoyllarni ko‘rish"),
+        ("OSRAM · LEDVANCE", "Ofis, ombor va uy uchun LED yorug‘lik", "Panellar, daunlaytlar, lampalar va projektorlar: omborda {n} ta mahsulot.", "Yoritish bo‘limi"),
+        ("Interra · Simon", "KNX asosidagi aqlli bino", "Interra sensorli panellari, Simon rozetka va o‘chirgichlari: {n} ta mahsulot.", "KNX mahsulotlari"),
+        ("Bepul", "Yorug‘lik va iqlimni hisoblaymiz", "Maydonni kiriting: kalkulyator chiroqlar sonini va sovutish quvvatini topadi, mahsulotni savatga qo‘shadi.", "Kalkulyatorni ochish"),
+    ]},
+    "en": {"label": "OSTIC offers", "prev": "Previous slide", "next": "Next slide", "go": "Slide", "items": [
+        ("TICA · official dealer", "TICA fan coils from stock in Tashkent", "Cassette, ducted and floor-ceiling units: {n} models at showroom prices with VAT.", "See fan coils"),
+        ("OSRAM · LEDVANCE", "LED light for offices, warehouses and homes", "Panels, downlights, lamps and floodlights: {n} products in stock.", "Lighting section"),
+        ("Interra · Simon", "Smart building on KNX", "Interra touch panels, Simon switches and sockets: {n} products.", "KNX products"),
+        ("Free", "We work out light and climate", "Enter the area: the calculator finds the number of fittings and the cooling power, and puts the products in the cart.", "Open calculator"),
+    ]},
+}
+
+
+def slider(lang, counts):
+    t = SLIDES[lang]
+    n = len(t["items"])
+    slides, dots = [], []
+    for i, ((kicker, title, text, cta), (theme, photo, prod, href, ck)) in enumerate(zip(t["items"], SLIDE_ART)):
+        num = counts.get("simon", 0) + counts.get("interra", 0) if ck == "smart" else counts.get(ck, 0)
+        first = i == 0
+        load = ' fetchpriority="high"' if first else ' loading="lazy"'
+        hd = "h2"
+        card = (f'<figure class="hs-prod"><img src="{prod}" alt="" width="400" height="400"{load} decoding="async"></figure>' if prod else "")
+        slides.append(
+            f'<div class="hs-slide th-{theme}" role="group" aria-roledescription="slide" aria-label="{i + 1} / {n}"{"" if first else " aria-hidden=\"true\""}>'
+            f'<div class="hs-copy"><span class="hs-k">{esc(kicker)}</span><{hd} class="hs-t">{esc(title)}</{hd}>'
+            f'<p>{esc(text.replace("{n}", str(num)))}</p>'
+            f'<a class="hs-cta" href="{esc(href.format(l=lang, home=ombor.HOME[lang]))}"{"" if first else " tabindex=\"-1\""}>{esc(cta)} {icon("arrow", "si")}</a></div>'
+            f'<div class="hs-art"><img class="hs-photo" src="/assets/hero/{photo}.jpg?v=1" alt="" width="1600" height="1066"{load} decoding="async">'
+            f'<span class="hs-sun" aria-hidden="true"></span>{card}</div></div>')
+        dots.append(f'<button type="button" class="hs-dot" aria-label="{esc(t["go"])} {i + 1}"{" aria-current=\"true\"" if first else ""}></button>')
+    return (f'<section class="hs" aria-roledescription="carousel" aria-label="{esc(t["label"])}">'
+            f'<div class="hs-track" tabindex="-1">{"".join(slides)}</div>'
+            f'<div class="hs-nav"><button type="button" class="hs-arr prev" aria-label="{esc(t["prev"])}">{icon("arrow", "si")}</button>'
+            f'<div class="hs-dots">{"".join(dots)}</div>'
+            f'<button type="button" class="hs-arr next" aria-label="{esc(t["next"])}">{icon("arrow", "si")}</button></div></section>')
 
 
 # ---------------------------------------------------------------- calculator: luminaires as in the earlier page, linked to shop products
@@ -216,17 +266,14 @@ def page(lang, products, counts, lead_cfg):
     # hero
     chips = "".join(f'<a href="/shop/?lang={lang}&amp;q={esc(q)}">{esc(q)}</a>' for q in h["chips"])
     hero = f"""<section class="o-hero home-hero">
-<div class="o-sun" aria-hidden="true">{SUN_SVG}
-<figure class="fl f1"><img src="/shop/img/info/af60ed9261.jpg" alt="" width="400" height="400"></figure>
-<figure class="fl f2"><img src="/shop/img/frameless-round.jpg" alt="" width="400" height="400"></figure>
-<figure class="fl f3"><img src="/assets/hero/knx-ix4.jpg?v=2" alt="" width="400" height="400"></figure></div>
 <div class="o-wrap">
 <h1 class="o-h1">{esc(h["h1"])}</h1>
-<p class="o-lead hero-in d1">{esc(h["lead"].format(n=len(products)))}</p>
-<form class="o-bigsearch hero-in d2" role="search" action="/shop/" method="get"><label class="o-sr" for="hq">{esc(h["searchPh"])}</label>
+<p class="o-lead">{esc(h["lead"].format(n=len(products)))}</p>
+<form class="o-bigsearch" role="search" action="/shop/" method="get"><label class="o-sr" for="hq">{esc(h["searchPh"])}</label>
 <input id="hq" name="q" type="search" autocomplete="off" placeholder="{esc(h["searchPh"])}"><input type="hidden" name="lang" value="{lang}">
 <button type="submit">{esc(h["find"])}</button></form>
-<div class="o-quick hero-in d3">{chips}</div>
+<div class="o-quick">{chips}</div>
+{slider(lang, counts)}
 </div></section>"""
 
     # tiles
