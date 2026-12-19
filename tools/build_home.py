@@ -137,7 +137,7 @@ H = {
     },
 }
 
-HOME_V = "4"  # bump when assets/home.css or home.js change (ombor.ASSET_V covers ombor.css / ombor.js)
+HOME_V = "5"  # bump when assets/home.css or home.js change (ombor.ASSET_V covers ombor.css / ombor.js)
 ICON, icon = ombor.ICON, ombor.icon
 
 
@@ -195,6 +195,101 @@ def slider(lang, counts):
             f'<div class="hs-nav"><button type="button" class="hs-arr prev" aria-label="{esc(t["prev"])}">{icon("arrow", "si")}</button>'
             f'<div class="hs-dots">{"".join(dots)}</div>'
             f'<button type="button" class="hs-arr next" aria-label="{esc(t["next"])}">{icon("arrow", "si")}</button></div></section>')
+
+
+# One hotel room drawn in section. Scrolling past it switches its four systems on one by one: the ceiling
+# light, the fan coil in the ceiling void, the KNX panel by the bed and the card lock on the door. It replaces the
+# four "directions" photo cards: OSTIC's offer is that one warehouse supplies all four systems of the same room.
+# (system key, count key or None, link)
+ROOM_ART = [
+    ("light", "led", "/catalog/{l}/osram.html"),
+    ("air", "tica", "/solutions/{l}/tica-fan-coils.html"),
+    ("knx", "smart", "/shop/{l}/interra.html"),
+    ("lock", None, "/solutions/{l}/salto-hotel-locks.html"),
+]
+ROOM = {
+    "ru": {"title": "Номер отеля: свет, климат, управление и замок с одного склада",
+           "lead": "Прокрутите вниз: системы номера включаются по очереди. Все четыре поставляет OSTIC.",
+           "cta": "Отправить спецификацию объекта", "more": "Подробнее", "items": [
+        ("OSRAM / LEDVANCE", "Свет в потолке", "Даунлайты и панели LEDVANCE. На складе {n} товаров."),
+        ("TICA", "Фанкойл за подвесным потолком", "Кассетный фанкойл охлаждает и греет номер. {n} моделей TICA на складе."),
+        ("Interra · Simon", "Панель KNX у кровати", "С одной панели гость управляет светом и климатом. {n} товаров Interra и Simon."),
+        ("SALTO", "Замок на двери", "Электронный замок SALTO открывается картой гостя."),
+    ]},
+    "uz": {"title": "Mehmonxona xonasi: yorug‘lik, iqlim, boshqaruv va qulf bitta ombordan",
+           "lead": "Pastga aylantiring: xonaning tizimlari navbatma-navbat yonadi. To‘rttasini ham OSTIC yetkazadi.",
+           "cta": "Obyekt spetsifikatsiyasini yuborish", "more": "Batafsil", "items": [
+        ("OSRAM / LEDVANCE", "Shiftdagi yorug‘lik", "LEDVANCE daunlaytlari va panellari. Omborda {n} ta mahsulot."),
+        ("TICA", "Osma shift ortidagi fankoyl", "Kassetali fankoyl xonani sovutadi va isitadi. Omborda {n} ta TICA modeli."),
+        ("Interra · Simon", "Karavot yonidagi KNX panel", "Mehmon bitta paneldan chiroq va iqlimni boshqaradi. {n} ta Interra va Simon mahsuloti."),
+        ("SALTO", "Eshikdagi qulf", "SALTO elektron qulfi mehmon kartasi bilan ochiladi."),
+    ]},
+    "en": {"title": "A hotel room: light, climate, control and the lock from one warehouse",
+           "lead": "Scroll down: the room's systems switch on one by one. OSTIC supplies all four.",
+           "cta": "Send the project specification", "more": "More", "items": [
+        ("OSRAM / LEDVANCE", "Light in the ceiling", "LEDVANCE downlights and panels. {n} products in stock."),
+        ("TICA", "Fan coil above the false ceiling", "A cassette fan coil cools and heats the room. {n} TICA models in stock."),
+        ("Interra · Simon", "KNX panel by the bed", "From one panel the guest runs the light and the climate. {n} Interra and Simon products."),
+        ("SALTO", "The lock on the door", "The SALTO electronic lock opens with the guest's card."),
+    ]},
+}
+
+# The drawing: a section through the room (slab, false ceiling, walls, floor) with the back wall seen behind it.
+ROOM_SVG = """<svg viewBox="0 0 820 560" class="rm-svg" role="presentation" focusable="false">
+<defs>
+<pattern id="rmh" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#3A5BA8" stroke-width="1.4"/></pattern>
+<linearGradient id="rmb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD873" stop-opacity=".62"/><stop offset="1" stop-color="#FFD873" stop-opacity="0"/></linearGradient>
+<radialGradient id="rmg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3DDC84" stop-opacity=".9"/><stop offset="1" stop-color="#3DDC84" stop-opacity="0"/></radialGradient>
+</defs>
+<rect class="rm-wall" x="30" y="132" width="760" height="388"/>
+<g class="rm-cut"><rect x="0" y="0" width="820" height="44" fill="url(#rmh)"/><rect x="0" y="44" width="30" height="476" fill="url(#rmh)"/><rect x="790" y="44" width="30" height="476" fill="url(#rmh)"/><rect x="0" y="520" width="820" height="40" fill="url(#rmh)"/>
+<path d="M0 44H820M30 44V520M790 44V520M0 520H820"/></g>
+<path class="rm-ln thick" d="M30 132H790"/>
+<path class="rm-ln thin" d="M90 44V126M250 44V126M410 44V126M720 44V126"/>
+<g class="sys s1">
+<path class="beam" d="M136 136H164L262 520H38Z"/><path class="beam" d="M296 136H324L422 520H198Z"/><path class="beam" d="M456 136H484L582 520H358Z"/>
+<path class="rm-ln fx" d="M134 128H166V136H134ZM294 128H326V136H294ZM454 128H486V136H454Z"/>
+<path class="lens" d="M138 136H162M298 136H322M458 136H482"/>
+</g>
+<g class="sys s2">
+<path class="rm-ln" d="M560 72H690V128H560ZM470 84H560V104H470ZM690 90H790M690 102H790"/>
+<path class="rm-ln" d="M584 84H666V116H584Z"/><path class="rm-ln thin" d="M594 100A6 6 0 1 0 606 100A6 6 0 1 0 594 100M644 100A6 6 0 1 0 656 100A6 6 0 1 0 644 100"/>
+<path class="rm-ln fx" d="M552 128H698V138H552Z"/><path class="rm-ln thin" d="M566 128V138M580 128V138M670 128V138M684 128V138"/>
+<path class="air" d="M556 142C528 170 508 214 478 256"/><path class="air" d="M572 142C552 178 540 230 520 286"/><path class="air" d="M694 142C722 170 742 214 762 248"/><path class="air" d="M678 142C700 180 712 228 726 280"/>
+</g>
+<g class="rm-ln furn">
+<path d="M640 300H724V520M640 300V520"/>
+<path d="M176 372Q176 360 188 360H418Q430 360 430 372V444H176Z"/>
+<path d="M160 444H446V484H160ZM170 484V506M436 484V506"/>
+<path d="M190 432Q190 416 214 416H268Q290 416 290 432ZM304 432Q304 416 328 416H382Q404 416 404 432Z"/>
+<path d="M460 456H512V506H460ZM460 476H512"/>
+</g>
+<g class="sys s3">
+<path class="rm-ln" d="M466 322H506V362H466Z"/><path class="scr" d="M470 326H502V358H470Z"/>
+<path class="tiles" d="M474 330H484V340H474ZM488 330H498V340H488ZM474 344H484V354H474ZM488 344H498V354H488Z"/>
+</g>
+<g class="sys s4">
+<path class="leaf" d="M644 304H720V520H644Z"/>
+<path class="rm-ln" d="M650 398H664V444H650ZM664 418H684"/>
+<circle class="led-g" cx="657" cy="406" r="12" fill="url(#rmg)"/><circle class="led" cx="657" cy="406" r="3"/>
+</g>
+<g class="pings"><circle class="ping p1" cx="310" cy="140" r="22"/><circle class="ping p2" cx="625" cy="104" r="22"/><circle class="ping p3" cx="486" cy="342" r="22"/><circle class="ping p4" cx="657" cy="420" r="22"/></g>
+</svg>"""
+
+
+def room(lang, counts):
+    t = ROOM[lang]
+    steps = []
+    for i, ((brand, title, text), (key, ck, href)) in enumerate(zip(t["items"], ROOM_ART)):
+        num = counts.get("simon", 0) + counts.get("interra", 0) if ck == "smart" else counts.get(ck, 0) if ck else 0
+        steps.append(f'<li class="rm-step" data-i="{i + 1}"><span class="rm-b">{esc(brand)}</span><h3>{esc(title)}</h3>'
+                     f'<p>{esc(text.replace("{n}", str(num)))}</p><a href="{esc(href.format(l=lang))}">{esc(t["more"])} {icon("arrow", "si")}</a></li>')
+    return (f'<section class="rm" id="xona" data-step="4" aria-labelledby="rm-t"><div class="rm-pin"><div class="o-wrap rm-grid">'
+            f'<div class="rm-copy"><h2 class="o-h2" id="rm-t">{esc(t["title"])}</h2><p class="o-lead">{esc(t["lead"])}</p>'
+            f'<ol class="rm-steps">{"".join(steps)}</ol>'
+            f'<a class="rm-cta" href="#ariza">{esc(t["cta"])} {icon("arrow", "si")}</a></div>'
+            f'<figure class="rm-art" aria-hidden="true">{ROOM_SVG}<span class="rm-rail"><i></i></span></figure>'
+            f'</div></div></section>')
 
 
 # ---------------------------------------------------------------- calculator: luminaires as in the earlier page, linked to shop products
@@ -296,13 +391,6 @@ def page(lang, products, counts, lead_cfg):
                   f'<b>{esc(role)}</b><span>{esc(issuer)} · {esc(valid)}</span><div class="links">'
                   + (f'<a href="/assets/certs/{f}.jpg" target="_blank" rel="noopener">{esc(h["certOpen"])}</a>' if f else "")
                   + f'<a href="/catalog/{lang}/{slug}.html">{esc(h["brandPage"])}</a></div></article>')
-
-    # directions
-    dir_links = [("TICA", "/solutions/{l}/tica-fan-coils.html", "fancoil-room"), ("OSRAM", "/catalog/{l}/osram.html", "lighting"),
-                 ("SIMON", "/catalog/{l}/simon.html", "simon-panel"), ("SALTO", "/solutions/{l}/salto-hotel-locks.html", "salto-door")]
-    dirs = "".join(f'<a class="dir" href="{href.format(l=lang)}" data-reveal><img src="/assets/hero/{img}.jpg?v=1" alt="" width="640" height="420" loading="lazy" decoding="async">'
-                   f'<span class="cap"><b>{esc(b)}</b><span>{esc(txt)}</span></span></a>'
-                   for (b, txt), (_, href, img) in zip(c["lineup"]["items"], dir_links))
 
     # calculators
     room_opts = "".join(f'<option value="{k}">{esc(v)}</option>' for k, v in t_tools["rooms"].items())
@@ -440,9 +528,7 @@ def page(lang, products, counts, lead_cfg):
 <section class="o-sec pale"><div class="o-wrap">
 <div class="o-sechead"><div><h2 class="o-h2">{esc(t_cert["title"])}</h2><p class="o-lead">{esc(t_cert["lead"])}</p></div></div>
 <div class="certs">{certs}</div></div></section>
-<section class="o-sec"><div class="o-wrap">
-<div class="o-sechead"><div><h2 class="o-h2">{esc(h_["dirTitle"])}</h2><p class="o-lead">{esc(h_["dirLead"])}</p></div></div>
-<div class="dirs">{dirs}</div></div></section>
+{room(lang, counts)}
 {calc}
 {spec}
 <section class="o-sec pale"><div class="o-wrap">
