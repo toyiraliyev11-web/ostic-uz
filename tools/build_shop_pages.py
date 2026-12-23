@@ -27,7 +27,7 @@ API = "https://cloud.osticlinks.uz/api/v1/public"
 DIST, SITE, LANGS, esc = B.DIST, B.SITE, B.LANGS, B.esc
 OUT = DIST / "shop"
 TODAY = __import__("datetime").date.today().isoformat()
-TEL = "+998980078824"
+TEL = "+998909521664"
 
 SECTIONS = ["led", "tica", "chillers", "simon", "interra"]
 T = {
@@ -486,7 +486,7 @@ def need_html(lang):
             f'<input id="needPhone" type="tel" autocomplete="tel" value="+998 " aria-label="{esc(u["phone"])}">'
             f'<div class="acts"><button class="o-btn" type="submit">{esc(u["needSend"])}</button>'
             f'<a class="o-btn line" href="https://t.me/OSTIC_uz" target="_blank" rel="noopener">Telegram</a>'
-            f'<a class="o-btn line" href="tel:+998980078824">+998 98 007 88 24</a></div></form></section>')
+            f'<a class="o-btn line" href="tel:+998909521664">+998 90 952 16 64</a></div></form></section>')
 
 
 PAGE_JS = """<script>

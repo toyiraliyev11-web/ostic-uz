@@ -27,7 +27,7 @@ TODAY = "2026-11-25"
 LANGS = ["ru", "uz", "en"]
 BRANDS = ["tica", "osram", "simon", "salto"]
 SEO_PAGE = {"ru": "o-kompanii.html", "uz": "ostic-haqida.html", "en": "about.html"}
-PHONES = "+998 98 007 88 24"
+PHONES = "+998 90 952 16 64 · +998 98 007 88 24"
 
 UI = {
     "ru": {
@@ -363,7 +363,7 @@ def brand_page(lang, slug, data, blocks):
 <p class="crumbs"><a href="{ombor.HOME[lang]}">OSTIC</a> › <a href="/catalog/{lang}/">{u["catalogue"]}</a> › {esc(name)}</p>
 <p class="k">{esc(cat)}</p><h1>{esc(h1)}</h1>
 <p class="lead">{esc(desc_plain)}</p>{f'<p class="note">{esc(status)}</p>' if status else ''}
-<div class="cta">{f'<a class="btn primary" href="{shop_url}">{esc(F["shop"].format(b=name))}</a>' if shop_url else f'<a class="btn primary" href="{open_url}">{u["request"]}</a>'}<a class="btn" href="tel:+998980078824">{PHONES.split(" · ")[0]}</a></div>
+<div class="cta">{f'<a class="btn primary" href="{shop_url}">{esc(F["shop"].format(b=name))}</a>' if shop_url else f'<a class="btn primary" href="{open_url}">{u["request"]}</a>'}<a class="btn" href="tel:+998909521664">{PHONES.split(" · ")[0]}</a></div>
 <h2>{u["assortment"]}: {esc(name)} ({len(items_ld)} {u["series"]})</h2>
 {"".join(series_html)}
 {related_html(lang, slug)}

@@ -521,7 +521,7 @@ def page(lang, products, counts, lead_cfg):
 <div class="ask-copy"><h2 class="o-h2">{esc(a["title"])}</h2><p class="o-lead">{esc(a["lead"])}</p>
 <ol class="ask-steps">{ask_steps}</ol>
 <p class="ways-t">{esc(a["ways"])}</p>
-<ul class="ways"><li><a href="tel:+998980078824">{icon("phone", "si")}+998 98 007 88 24</a></li>
+<ul class="ways"><li><a href="tel:+998909521664">{icon("phone", "si")}+998 90 952 16 64</a></li><li><a href="tel:+998980078824">{icon("phone", "si")}+998 98 007 88 24</a></li>
 <li><a href="mailto:info@eightdoors.uz">info@eightdoors.uz</a></li><li><a href="https://t.me/OSTIC_uz" target="_blank" rel="noopener">Telegram</a> · <a href="https://wa.me/998980078824" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
 <form class="o-form lead-form card-form" id="contactForm" data-kind="contact" novalidate data-reveal>
 <div class="row"><label>{esc(t_cont["name"])} *<input name="name" autocomplete="name" placeholder="{esc(t_cont["namePh"])}" required></label>
@@ -575,10 +575,10 @@ def page(lang, products, counts, lead_cfg):
     path = home
     jsonld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": f"{SITE}/#org", "name": "OSTIC", "legalName": "EIGHT DOORS", "url": f"{SITE}/",
-         "logo": f"{SITE}/assets/ostic-logo.png", "email": "info@eightdoors.uz", "telephone": ["+998980078824"],
+         "logo": f"{SITE}/assets/ostic-logo.png", "email": "info@eightdoors.uz", "telephone": ["+998909521664", "+998980078824"],
          "sameAs": ["https://t.me/OSTIC_uz"]},
         {"@type": "Store", "@id": f"{SITE}/#store", "name": "OSTIC", "url": f"{SITE}{path}", "image": f"{SITE}/assets/og-cover.jpg",
-         "telephone": "+998980078824", "priceRange": "$$",
+         "telephone": "+998909521664", "priceRange": "$$",
          "address": {"@type": "PostalAddress", "streetAddress": "Nurafshon ko‘chasi, 51", "addressLocality": "Toshkent", "addressCountry": "UZ"},
          "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
                                         "opens": "09:00", "closes": "18:00"}]},
